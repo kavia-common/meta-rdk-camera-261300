@@ -1,0 +1,53 @@
+#RDK MANAGEMENT, LLC CONFIDENTIAL AND PROPRIETARY
+# ============================================================================
+# This file (and its contents) are the intellectual property of RDK Management, LLC.
+# It may not be used, copied, distributed or otherwise  disclosed in whole or in
+# part without the express written permission of RDK Management, LLC.
+# ============================================================================
+# Copyright (c) 2016 RDK Management, LLC. All rights reserved.
+# ============================================================================
+#
+
+SUMMARY = "This recipes is used to compile and install ems component"
+
+LICENSE = "CLOSED"
+
+SRC_URI = "git://${RDK_GIT}/rdk/components/cpc/ems/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=ems \
+	   file://CMakeLists.txt \
+	   file://sources \
+	   file://common.patch \
+	   file://thelib.patch \
+	   file://crtmpserver.patch \
+	  "
+
+SRCREV_ems = "${AUTOREV}"
+SRCREV_FORMAT = "ems"
+
+DEPENDS = "openssl luadev tinyxml usrsctplib httpclients-utility"
+
+S = "${WORKDIR}/git"
+
+do_configure_prepend() {
+
+cp ${WORKDIR}/CMakeLists.txt ${S}
+cp ${WORKDIR}/sources/common/CMakeLists.txt ${S}/sources/common/
+cp ${WORKDIR}/sources/thelib/CMakeLists.txt ${S}/sources/thelib/
+cp ${WORKDIR}/sources/applications/CMakeLists.txt ${S}/sources/applications/
+cp ${WORKDIR}/sources/applications/lminterface/CMakeLists.txt ${S}/sources/applications/lminterface/
+cp ${WORKDIR}/sources/applications/evorouter/CMakeLists.txt ${S}/sources/applications/evorouter/
+cp ${WORKDIR}/sources/crtmpserver/CMakeLists.txt ${S}/sources/crtmpserver/
+cp ${WORKDIR}/sources/tests/CMakeLists.txt ${S}/sources/tests/
+cp ${WORKDIR}/sources/hlstool/CMakeLists.txt ${S}/sources/hlstool/
+cp ${WORKDIR}/sources/mp4writer/CMakeLists.txt ${S}/sources/mp4writer/
+cp ${WORKDIR}/sources/v4l2dumper/CMakeLists.txt ${S}/sources/v4l2dumper/
+}
+
+inherit cmake coverity
+
+INSANE_SKIP_${PN}-dev += "dev-elf"
+INSANE_SKIP_${PN} += "build-deps"
+
+FILES_${PN} += "/usr/*"
+
+ALLOW_EMPTY_${PN} = "1"
+

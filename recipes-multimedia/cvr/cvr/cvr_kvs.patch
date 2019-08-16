@@ -1,0 +1,157 @@
+diff --git a/kvs/core/cvr_daemon.cpp b/kvs/core/cvr_daemon.cpp
+index a0b1a56..dbff9e0 100644
+--- a/kvs/core/cvr_daemon.cpp
++++ b/kvs/core/cvr_daemon.cpp
+@@ -12,7 +12,7 @@ extern "C"{
+ #define CVR_RESOLUTION                 "resolution"
+ #endif
+ 
+-
++#ifndef RPI_BUILD
+ int CVR::cvr_audio_status = CVR_AUDIO_UNKNOWN;
+ vai_result_t CVR::vai_result_recved_rtmsg;
+ vai_result_t CVR::vai_result_recved;
+@@ -2110,12 +2110,14 @@ void CVR::reload_config(int dummy)
+         CVR::reload_cvr_flag = 1;
+         CVR::reload_cvr_config = 1;
+ }
++#endif
+ 
+ /** @description: main
+  *  @return: int
+  */
+ int main(int argc, char *argv[])
+ {
++#ifndef RPI_BUILD
+ 
+ #ifdef XFINITY_SUPPORT
+         CloudRecorderConf CloudRecorderInfo;
+@@ -2158,5 +2160,6 @@ int main(int argc, char *argv[])
+ error_exit:
+ 	cvr_object.cvr_close(argv);
+         RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVR","%s(%d): %s exit! - sigterm flag - %d \n", __FILE__, __LINE__, argv[0],CVR::term_flag);
++#endif
+ 	return 0;
+ }
+diff --git a/kvs/core/cvr_daemon.h b/kvs/core/cvr_daemon.h
+index 7febf84..89f3262 100644
+--- a/kvs/core/cvr_daemon.h
++++ b/kvs/core/cvr_daemon.h
+@@ -40,10 +40,11 @@ extern "C"
+ #endif
+ 
+ #ifndef XFINITY_SUPPORT
+-#include "rdkc_config_sections.h"
++//#include "rdkc_config_sections.h"
+ #endif
+ 
+ //#include "video_analysis.h" //vai_result_t
++#ifndef RPI_BUILD
+ #include "event_config.h"   //EventType
+ #include "AUD_conf.h"	//AUD_Conf
+ #include "main.h"   //ReadAllConf
+@@ -51,6 +52,7 @@ extern "C"
+ #include "cgi_image.h"	//set_audio_mic_enable_2
+ #include "rdk_debug.h"
+ #include "dev_config.h"
++#endif
+ #ifdef __cplusplus
+ }
+ #endif
+@@ -118,6 +120,7 @@ static int enable_debug = 0;
+ #define RDK_LOG_DEBUG1 (enable_debug ? (RDK_LOG_INFO) : (RDK_LOG_DEBUG))
+ #define ENABLE_CVR_RDK_DEBUG_LOG_FILE     "/tmp/.enable_cvr_rdk_debug"
+ 
++#ifndef RPI_BUILD
+ typedef enum cvr_clip_status
+ {
+ 	CVR_CLIP_GEN_START = 0,
+@@ -310,3 +313,4 @@ class CVR {
+ 
+ };
+ #endif
++#endif
+diff --git a/kvs/upload/cvrUploadAPI.cpp b/kvs/upload/cvrUploadAPI.cpp
+index 668995c..cf52348 100644
+--- a/kvs/upload/cvrUploadAPI.cpp
++++ b/kvs/upload/cvrUploadAPI.cpp
+@@ -15,7 +15,9 @@
+ #include "rtConnection.h"
+ #include "rtLog.h"
+ #include "rtMessage.h"
++#ifndef RPI_BUILD
+ #include "event_config.h"   //EventType
++#endif
+ #include "kvsupload.h"
+ 
+ #define MAXSIZE			512
+@@ -188,6 +190,7 @@ static void PushMsg_kvs(cvr_upload_params_t msg)
+  */
+ static void * kvsUpload(void* args)
+ {
++#ifndef RPI_BUILD
+         cvr_upload_params_t upload_params;
+ 	memset(&upload_params, 0, sizeof(cvr_upload_params_t));
+         pid_t pid = 0;
+@@ -287,11 +290,13 @@ static void * kvsUpload(void* args)
+                         } else if ( 0 == ret ) { //success
+                                 cvr_upload_retry = false;
+                                 RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s(%d): kvs_stream_play : upload success : %s\n", __FILE__, __LINE__, p_file_name);
++                                #ifndef RPI_BUILD
+                                 if( upload_params.event_type == EVENT_TYPE_MOTION) {
+ 					RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s(%d): kvs Upload Successful with Motion\n", __FUNCTION__, __LINE__);
+ 				} else {
+ 					RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s(%d): kvs Upload Successful without Motion\n", __FUNCTION__, __LINE__);
+ 				}
++                                #endif
+                         	notify_smt_TN(CVR_UPLOAD_OK, p_file_name);
+                         } else if ( 1 == ret ) { //content change
+                                 cvr_upload_retry = true;
+@@ -324,6 +329,7 @@ static void * kvsUpload(void* args)
+                         unlink(upload_params.fpath);
+                 }
+         }
++#endif
+ }
+ 
+ /**
+diff --git a/kvs/upload/kvsupload.cpp b/kvs/upload/kvsupload.cpp
+index 3fd3670..c18f11e 100644
+--- a/kvs/upload/kvsupload.cpp
++++ b/kvs/upload/kvsupload.cpp
+@@ -4,21 +4,29 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <chrono>
++#ifndef RPI_BUILD
+ #include <Logger.h>
++#endif
+ #include <vector>
+ #include <thread>
+ #include <mutex>
+ #include <condition_variable>
++#ifndef RPI_BUILD
+ #include <PutFrameHelper.h>
++#endif
+ #include <atomic>
+ #include <iostream>
+ #include <iomanip>
+ #include <queue>
++#ifndef RPI_BUILD
+ #include "KinesisVideoProducer.h"
+ #include "CachingEndpointOnlyCallbackProvider.h"
+ #include <IotCertCredentialProvider.h>
++#endif
+ #include "rdk_debug.h"
+ 
++#ifndef RPI_BUILD
++
+ using namespace std;
+ using namespace com::amazonaws::kinesis::video;
+ using namespace log4cplus;
+@@ -1970,4 +1978,5 @@ int kvs_stream_play( char *clip, char* clipstarttime, char* clipendtime, unsigne
+     return 0;
+   }
+ }
++#endif
+ /************************************************* Wrapper api's end *************************************/

@@ -1,0 +1,43 @@
+--- git/sources/common/include/utils/misc/linkedlist.h	2019-08-14 07:34:07.956044352 +0000
++++ git1/sources/common/include/utils/misc/linkedlist.h	2019-08-14 07:35:19.330172214 +0000
+@@ -57,7 +57,7 @@
+ 	inline LinkedListNode<K, V> * AddHead(const K &key, const V &value) {
+ 		if (MAP_HAS1(_allNodes, key)) {
+ #ifndef ANDROID
+-			ASSERT("Item already present inside the list");
++//			ASSERT("Item already present inside the list");
+ #endif
+ 			return NULL;
+ 		}
+@@ -77,7 +77,7 @@
+ 	inline LinkedListNode<K, V> * AddTail(const K &key, const V &value) {
+ 		if (MAP_HAS1(_allNodes, key)) {
+ #ifndef ANDROID
+-			ASSERT("Item already present inside the list");
++//			ASSERT("Item already present inside the list");
+ #endif
+ 			return NULL;
+ 		}
+--- git/sources/common/include/utils/misc/socketaddress.h	2019-08-14 07:34:07.956044352 +0000
++++ git1/sources/common/include/utils/misc/socketaddress.h	2019-08-14 07:35:19.330172214 +0000
+@@ -18,6 +18,10 @@
+ #ifndef _SOCKETADDRESS_H
+ #define _SOCKETADDRESS_H
+ 
++#include "platform/platform.h"
++#include <sys/socket.h>
++#include <netinet/in.h>
++
+ typedef union {
+   struct sockaddr sa;
+   struct sockaddr_in s4;
+--- git/sources/common/src/utils/misc/socketaddress.cpp	2019-08-14 07:34:07.960044247 +0000
++++ git1/sources/common/src/utils/misc/socketaddress.cpp	2019-08-14 07:35:19.334172110 +0000
+@@ -15,6 +15,7 @@
+ **/
+ 
+ #include "utils/misc/socketaddress.h"
++#include "utils/misc/format.h"
+ 
+ bool SocketAddress::_ipv6Supported = false;
+ bool SocketAddress::_ipv6Only = false;

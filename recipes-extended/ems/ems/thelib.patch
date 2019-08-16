@@ -1,0 +1,31 @@
+--- git/sources/thelib/include/streaming/xmlelements.h	2019-08-14 09:39:06.947285020 +0000
++++ git1/sources/thelib/include/streaming/xmlelements.h	2019-08-14 09:22:15.501873867 +0000
+@@ -21,6 +21,8 @@
+ #include "common.h"
+ #endif
+ 
++#include "common.h"
++
+ /**
+  * XmlElemets class is responsible for representing each xml element on the
+  * manifest file. This class gets intantiated for each xml element/field and
+--- git/sources/thelib/src/streaming/streamcapabilities.cpp	2019-08-14 09:39:06.987283968 +0000
++++ git1/sources/thelib/src/streaming/streamcapabilities.cpp	2019-08-14 09:23:45.179519676 +0000
+@@ -26,7 +26,7 @@
+ 
+ #define CHECK_BA_LIMITS(name,length) \
+ if(ba.AvailableBits()<length) { \
+-	FATAL("Unable to read `"name"` value. Not enough bits. Wanted: %u; Have: %u", \
++	FATAL("Unable to read name value. Not enough bits. Wanted: %u; Have: %u", \
+ 		(uint32_t)length, ba.AvailableBits()); \
+ 	return false; \
+ }
+@@ -41,7 +41,7 @@
+ { \
+ 	uint64_t ___value___=0; \
+ 	if(!ba.ReadExpGolomb(___value___)) { \
+-		FATAL("Unable to read `"name"` value"); \
++		FATAL("Unable to read name value"); \
+ 		return false; \
+ 	} \
+ 	v[name]=(type)___value___; \

@@ -1,0 +1,20 @@
+diff --git a/RdkCPluginFactory.cpp b/RdkCPluginFactory.cpp
+index 2f1dca0..5555bd1 100644
+--- a/RdkCPluginFactory.cpp
++++ b/RdkCPluginFactory.cpp
+@@ -33,7 +33,7 @@ bool IsGSTEnabledInRFC(char* file );
+ 
+ 
+ /*************************       GLOBAL VARIABLES         *************************/
+-
++#ifndef RPI_BUILD
+ /* Pointer to store the PluginFactory Instance */
+ static RdkCPluginFactory* FactoryInstance = NULL;
+ 
+@@ -286,5 +286,6 @@ bool DestroyPluginFactoryInstance()
+ 
+     return false;
+ }
++#endif
+ 
+ /*************************       EOF         *************************/

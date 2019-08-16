@@ -1,0 +1,31 @@
+diff --git a/config/src/polling/polling_config.c b/config/src/polling/polling_config.c
+index 6cde141..f8427c6 100644
+--- a/config/src/polling/polling_config.c
++++ b/config/src/polling/polling_config.c
+@@ -1,8 +1,10 @@
+ #include "polling_config.h"
+ 
++#ifndef RPI_BUILD
+ #include "PRO_file.h"
+ #include "conf_sec.h"
+ #include "sc_tool.h"
++#endif
+ #include "RFCConfigAPI.h"
+ #include "RFCCommon.h"
+ 
+@@ -1453,6 +1455,7 @@ int writeUserCredentialInfo(usr_creds_info_t *crf)
+         
+         Rcrf = (usr_creds_info_t*)malloc (sizeof(usr_creds_info_t));
+         //open system config
++#ifndef RPI_BUILD
+         fp = fopen(SYSTEM_CONF,"r");
+         if (NULL != fp){
+           retVal = PRO_GetStr(SEC_USER, USER_ADMIN_NAME, Rcrf->user_name, sizeof(Rcrf->user_name),fp);
+@@ -1555,6 +1558,7 @@ int polling_config_init()
+ 	polling_inited = TRUE;
+ 	//printf("\nPolling Inited\n");
+ 	return RDKC_SUCCESS;
++#endif
+ }
+ 
+ int polling_config_exit()

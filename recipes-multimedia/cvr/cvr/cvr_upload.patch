@@ -1,0 +1,297 @@
+--- git/upload/cvrupload.h	2019-09-11 11:05:40.645295767 +0000
++++ git1/upload/cvrupload.h	2019-09-11 11:06:23.924167478 +0000
+@@ -1,7 +1,6 @@
+ #ifndef _CVR_UPLOAD_H_
+ #define _CVR_UPLOAD_H_
+ 
+-#include "conf_sec.h"
+ #include <stdio.h>
+ #include <string.h>
+ #include <unistd.h>
+@@ -14,14 +13,22 @@
+ extern "C" {
+ #endif
+ #include "dev_config.h"
++
++#ifdef XCAM2
+ #include "sc_md5.h"
+-#include "sc_tool.h"
+-#include "SYS_log.h"
+ #include "system_config.h"
+ #include "lan_config.h"
+ #include "base64ed.h"
+ #include "reset_to_default.h"
++#endif/* XCAM2 */
++
++#ifdef XW4_BLE
++#include "conf_sec.h"
++#include "sc_tool.h"
++#include "SYS_log.h"
+ #include "sc_debug.h"
++#endif/* XW4_BLE */
++
+ #include "rdk_debug.h"
+ #ifdef USE_MFRLIB
+ #include "mfrApi.h"
+@@ -35,10 +42,16 @@
+ #include "rtLog.h"
+ #include "rtMessage.h"
+ 
++#include "signal.h"
++
+ #ifdef __cplusplus
+ }
+ #endif
+ 
++#ifndef XW4_BLE
++#define XFINITY_MAC_STRING_LEN 15
++#endif/* XW4_BLE */
++
+ #define CVR_USER_LEN                            128
+ #define CVR_URL_LEN                             526
+ #define CVR_UPLOAD_TIMEOUT_INTERVAL             20
+--- git/upload/cvrUpload.cpp	2019-09-11 11:05:40.645295767 +0000
++++ git1/upload/cvrUpload.cpp	2019-09-11 11:06:23.924167478 +0000
+@@ -13,6 +13,15 @@
+  */
+ 
+ #include "cvrupload.h"
++#include <fcntl.h>
++
++#ifndef XW4_BLE
++#define MAC_ADDR_LEN    6
++#define  XFINITY_REQUEST_UUID_LEN       128
++#define  XFINITY_FW_VERSION_LEN         64
++#define XFINITY_RETRY                   "X-Retry"
++#define XFINITY_EVENT_STR_MOTION        "motion"
++#endif/* XW4_BLE */
+ 
+ CVRUpload *CVRUpload::cvrUpload = NULL;
+ volatile sig_atomic_t CVRUpload::term_flag = 0;
+@@ -79,6 +88,7 @@
+         unsigned char macaddr[MAC_ADDR_LEN];
+         memset(macaddr, 0, sizeof(macaddr));
+ 
++#ifdef XW4_BLE
+         if (0 == get_mac_address(macaddr)) {
+         memset(mac_string, 0, sizeof(mac_string));
+         transcode_mac_to_string_by_separator(macaddr, '\0', mac_string, XFINITY_MAC_STRING_LEN + 1, 0);
+@@ -87,6 +97,7 @@
+           RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.CVRUPLOAD","%s(%d): ERROR in reading camera mac\n", __FILE__, __LINE__);
+           strcpy(mac_string,"No MACADDR");
+         }
++#endif/* XW4_BLE */
+ 
+ }
+ 
+@@ -219,12 +230,16 @@
+ int CVRUpload::readCVRServerConfig()
+ {
+ #ifdef XFINITY_SUPPORT
++
++#ifdef XW4_BLE	
+ 	CloudRecorderConf CloudRecorderInfo;
+ 
+         // Read cloud recorder server info
+         memset(&CloudRecorderInfo, 0, sizeof(CloudRecorderConf));
+ 
+ 	if (ReadCloudRecorderInfo(&CloudRecorderInfo))
++#endif/* XW4_BLE */
++
+ #else
+         RdkCCloudRecorderConf CloudRecorderInfo;
+ 
+@@ -240,12 +255,15 @@
+         cvr_serv_conf = (struct CVRServConfig*)malloc(sizeof(struct CVRServConfig));
+         memset(cvr_serv_conf, 0, sizeof(struct CVRServConfig));
+ 
++#ifdef XW4_BLE
+         cvr_serv_conf->enable = CloudRecorderInfo.enable;
++
+         strcpy((char*)cvr_serv_conf->url, CloudRecorderInfo.video_address);
+         strcpy((char*)cvr_serv_conf->auth, CloudRecorderInfo.video_auth);
+         strcpy((char*)cvr_serv_conf->user, CloudRecorderInfo.video_username);
+         strcpy((char*)cvr_serv_conf->pass, CloudRecorderInfo.video_pass);
+         cvr_serv_conf->timeout = CloudRecorderInfo.timeout;
++ #endif/* XW4_BLE */
+ 
+         return RDKC_SUCCESS;
+ }
+@@ -391,7 +409,10 @@
+ 		memset(read_buf,0,CVR_UPLOAD_SEND_LEN);
+ 	}
+ 
++#ifdef XW4_BLE
+ 	current_time = sc_linear_time(NULL);
++#endif/* XW4_BLE */
++
+ 	if (CVR_UPLOAD_TIMEOUT_INTERVAL + start_upload_time <= current_time)
+ 	{
+ 		ret = CVR_UPLOAD_TIMEOUT;
+@@ -575,7 +596,9 @@
+ 		timeout = cvr_serv_conf->timeout;
+ 	}
+ 
++#ifdef XW4_BLE
+ 	start_upload_time = sc_linear_time(NULL);
++#endif/* XW4_BLE */
+ 
+         RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s: Post file %s to %s, len=%d!\n", __FILE__, cvr_serv_conf->file_name, cvr_serv_conf->url, file_len);
+         RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s: Posting cvr clip with size:%d\n", __FILE__,file_len);
+@@ -583,7 +606,11 @@
+ 	while (!term_flag)
+ 	{
+ 		// Start time
++
++#ifdef XW4_BLE
+ 		current_time = sc_linear_time(NULL);
++#endif/* XW4_BLE */
++
+ 		if (timeout + start_upload_time <= current_time)
+ 		{
+ 			ret = CVR_UPLOAD_TIMEOUT;
+@@ -618,7 +645,10 @@
+ 		if (sscanf(starttime, "%d.%d", &tv.tv_sec, &tv.tv_usec) == 2)
+ 		{
+ 			tv.tv_usec = tv.tv_usec/1000; //convert to micro seconds
++#ifdef XW4_BLE			
+ 			get_time_special_string_in(date_string, sizeof(date_string), &tv, NULL, TIME_FORMAT_ISO8601, 0);
++#endif/* XW4_BLE */
++
+ 			httpClient->addHeader(CVR_UPLOAD_CAPTURE_TIME_TAG, date_string);
+ 			RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s(%d): %s is [%s].\n", __FILE__, __LINE__, CVR_UPLOAD_CAPTURE_TIME_TAG, date_string);
+ 		}
+@@ -629,7 +659,10 @@
+ 		if (sscanf(endtime, "%d.%d", &end_tv.tv_sec, &end_tv.tv_usec) == 2)
+ 		{
+ 			end_tv.tv_usec = end_tv.tv_usec/1000; // covert to micro seconds
++#ifdef XW4_BLE
+ 			get_time_special_string_in(date_string, sizeof(date_string), &end_tv, NULL, TIME_FORMAT_ISO8601, 0);
++#endif/* XW4_BLE */
++
+ 			httpClient->addHeader(CVR_UPLOAD_CAPTURE_END_TAG, date_string);
+ 			 RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s(%d): %s is [%s].\n", __FILE__, __LINE__, CVR_UPLOAD_CAPTURE_END_TAG, date_string);
+ 		}
+@@ -659,7 +692,9 @@
+ 			memset(auth, 0, sizeof(auth));
+ 			memset(base64_auth, 0, sizeof(base64_auth));
+ 			snprintf(auth,sizeof(auth), "%s:%s", cvr_serv_conf->user, cvr_serv_conf->pass);
++#ifdef XCAM2
+ 			ret = base64encode(auth, strlen(auth), base64_auth, sizeof(base64_auth), NULL);
++#endif/* XCAM2 */
+ 			if (ret < 0)
+ 			{
+ 				ret = 0;
+@@ -698,7 +733,9 @@
+                 snprintf(pack_head, sizeof(pack_head), "Sercomm %s %s %s", modelName, fw_ver, mac_string);
+ 
+ #else
++#ifdef XW4_BLE
+ 		snprintf(pack_head, sizeof(pack_head), "Sercomm %s %s %s", SC_MODEL_NAME, fw_name, mac_string);
++#endif/* XW4_BLE */
+ #endif
+ 		httpClient->addHeader( "User-Agent", pack_head);
+ 
+@@ -708,6 +745,7 @@
+ 		stringifyEventDateTime(event_datetime_string, sizeof(event_datetime_string), eventDatetime);
+ 		switch (event_type)
+ 		{
++#ifdef _SUPPORT_OBJECT_DETECTION_
+ 			case EVENT_TYPE_MOTION:
+ 				httpClient->addHeader(CVR_UPLOAD_EVENT_TYPE_TAG, XFINITY_EVENT_STR_MOTION);
+ 				httpClient->addHeader(CVR_UPLOAD_EVENT_DATETIME_TAG,event_datetime_string);
+@@ -727,6 +765,8 @@
+                                 }
+ 
+ 				break;
++#endif/* _SUPPORT_OBJECT_DETECTION_ */
++
+ #ifdef _SUPPORT_OBJECT_DETECTION_
+ 			case EVENT_TYPE_PEOPLE:
+ 				httpClient->addHeader(CVR_UPLOAD_EVENT_TYPE_TAG, XFINITY_EVENT_STR_HUMAN);
+@@ -749,10 +789,14 @@
+ 				break;
+ 		}
+ 		memset(request_uuid, 0, sizeof(request_uuid));
++
++#ifdef XW4_BLE
+ 		if (0 == GenarateXfinityRequestUUID(request_uuid, sizeof(request_uuid), XFINITY_REQUEST_VIDEO_UPLOAD))
+ 		{
+ 			httpClient->addHeader(XFINITY_REQUEST_UUID, request_uuid);
+ 		}
++#endif/* XW4_BLE */
++
+ 		//Add X-MOTION-LEVELE
+ 		length_m_level_data = motion_level_idx; //get motion statistics info length
+ 		RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s(%d): m_level_path = %s, m_level_data_length = %d\n", __FILE__, __LINE__,m_level_path,length_m_level_data);
+@@ -773,7 +817,9 @@
+ 					m_level_ptr += sprintf(m_level_ptr,"%u ",m_level_data[motion_level_counter]);
+ 				}
+ 
++#ifdef XCAM2
+ 				ret = base64encode(m_level_data, count_read, base64_m_level_data, sizeof(base64_m_level_data), NULL);
++#endif/* XCAM2 */
+ 				if ((length_m_level_data == count_read) && (ret > 0))
+ 				{
+ 					httpClient->addHeader( CVR_UPLOAD_MOTION_LEVEL_TAG, base64_m_level_data);
+@@ -800,7 +846,10 @@
+ 
+ 		httpClient->addHeader( "Connection" ,"close");
+ 
++#ifdef XW4_BLE
+ 		current_time = sc_linear_time(NULL);
++#endif/* XW4_BLE */
++
+ 		if (CVR_UPLOAD_TIMEOUT_INTERVAL + start_upload_time <= current_time)
+ 		{
+ 			ret = CVR_UPLOAD_TIMEOUT;
+@@ -837,7 +886,9 @@
+ 		{
+ 			RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s(%d): Failed to send file to server,Response code=%ld\n",__FILE__, __LINE__, response_code);
+ 
++#ifdef XW4_BLE
+ 			current_time = sc_linear_time(NULL);
++#endif/* XW4_BLE */
+ 			if (waitingInterval > ((CVR_UPLOAD_TIMEOUT_INTERVAL + start_upload_time ) - current_time))
+ 			{
+ 				RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.CVRUPLOAD","%s(%d): Failed to send file to server exceeded the time with Response code=%ld.\n",__FILE__, __LINE__,response_code);
+@@ -865,7 +916,9 @@
+ 
+ 		if(!ret)
+ 		{
++#ifdef XW4_BLE
+ 			current_time = sc_linear_time(NULL);
++#endif/* XW4_BLE */
+ 			RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s(%d) Data has been sent %s and cvr time:%d secs\n",__FILE__, __LINE__, cvr_serv_conf->file_name, (current_time - start_upload_time)			);
+ 			notify_smt_TN(CVR_UPLOAD_OK, p_file_name);
+ 			ret = CVR_UPLOAD_OK;
+--- git/upload/cvrUploadAPI.h	2019-09-11 11:05:40.645295767 +0000
++++ git1/upload/cvrUploadAPI.h	2019-09-11 11:06:23.924167478 +0000
+@@ -5,7 +5,9 @@
+ extern "C" {
+ #endif
+ 
++#ifdef XCAM2
+ #include "system_config.h"
++#endif/* XCAM2 */
+ 
+ 	/* initialise cvr upload */
+         int cvr_upload_init();
+--- git/upload/cvrUploadAPI.cpp	2019-09-11 11:05:40.645295767 +0000
++++ git1/upload/cvrUploadAPI.cpp	2019-09-11 11:06:23.924167478 +0000
+@@ -121,12 +121,15 @@
+                 //Uploading  data to the server.
+                 ret = upload_cvr_clips(upload_params.fpath, upload_params.starttime, upload_params.endtime, upload_params.event_type, upload_params.event_datetime, upload_params.m_fpath, upload_params.motion_level_idx, upload_params.str_od_data, upload_params.va_engine_version, upload_params.smartTnEnabled);
+                 if (RDKC_SUCCESS == ret) {
++#ifdef _SUPPORT_OBJECT_DETECTION_		
+ 			if( upload_params.event_type == EVENT_TYPE_MOTION) {
+ 				RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s(%d): Upload Successful with Motion\n", __FUNCTION__, __LINE__);
+ 			}
+ 			else {
+ 				RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s(%d): Upload Successful without Motion\n", __FUNCTION__, __LINE__);
+ 			}
++#endif /* _SUPPORT_OBJECT_DETECTION_ */
++
+                         uploadfailcount = 0; //reset upon success
+                 }
+                 else {

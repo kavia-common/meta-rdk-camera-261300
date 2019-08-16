@@ -1,0 +1,46 @@
+--- git/sources/crtmpserver/src/crtmpserver.cpp	2019-08-14 10:25:29.406114914 +0000
++++ git1/sources/crtmpserver/src/crtmpserver.cpp	2019-08-14 10:24:17.348010235 +0000
+@@ -136,7 +136,9 @@
+ #endif
+ 	//1. Pick up the startup parameters and hold them inside the running status
+ 	if (argc < 2) {
++#ifdef COMPILE_STATIC
+ 		PRINTOUT("Invalid command line. Use --help\n");
++#endif /* COMPILE_STATIC */
+ 		return -1;
+ 	}
+ 
+@@ -159,7 +161,9 @@
+ 	}
+ 
+ 	if (configFile == "") {
++#ifdef COMPILE_STATIC
+ 		PRINTERR("Configuration file not found: `%s`\n", argv[argc - 1]);
++#endif /* COMPILE_STATIC */
+ 		return -1;
+ 	}
+ 
+@@ -639,6 +643,7 @@
+ }
+ 
+ void PrintHelp() {
++#ifdef COMPILE_STATIC
+ 	PRINTOUT("Usage: \n%s [OPTIONS] [config_file_path]\n\n", STR(gRs.commandLine["program"]));
+ 	PRINTOUT("OPTIONS:\n");
+ 	PRINTOUT("    --help\n");
+@@ -659,12 +664,15 @@
+ 	PRINTOUT("    --pid=<pid_file>\n");
+ 	PRINTOUT("      Create PID file.\n");
+ 	PRINTOUT("      Works only if --daemon option is specified\n\n");
++#endif /* COMPILE_STATIC */
+ }
+ 
+ void PrintVersion() {
++#ifdef COMPILE_STATIC
+ 	PRINTOUT("%s\n", STR(Version::GetBanner()));
+ 	if (Version::GetBuilderOSUname() != "")
+ 		PRINTOUT("Compiled on machine: `%s`\n", STR(Version::GetBuilderOSUname()));
++#endif /* COMPILE_STATIC */
+ }
+ 
+ void NormalizeCommandLine(string configFile) {

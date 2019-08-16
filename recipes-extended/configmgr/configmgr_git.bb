@@ -1,0 +1,39 @@
+#RDK MANAGEMENT, LLC CONFIDENTIAL AND PROPRIETARY
+# ============================================================================
+# This file (and its contents) are the intellectual property of RDK Management, LLC.
+# It may not be used, copied, distributed or otherwise  disclosed in whole or in
+# part without the express written permission of RDK Management, LLC.
+# ============================================================================
+# Copyright (c) 2016 RDK Management, LLC. All rights reserved.
+# ============================================================================
+#
+
+SUMMARY = "This recipes is used to compile and install configmgr component"
+
+LICENSE = "CLOSED"
+
+SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/configMgr/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=configmgr \
+           file://CMakeLists.txt \
+           file://configmgr.patch \
+          "
+
+DEPENDS = "httpclients-utility"
+
+SRCREV_configmgr = "${AUTOREV}"
+SRCREV_FORMAT = "configmgr"
+
+S = "${WORKDIR}/git"
+
+do_configure_prepend() {
+
+cp ${WORKDIR}/CMakeLists.txt ${S}
+
+}
+
+inherit cmake coverity
+
+INSANE_SKIP_${PN}-dev += "dev-elf"
+
+FILES_${PN} += "/usr/*"
+
+ALLOW_EMPTY_${PN} = "1"
