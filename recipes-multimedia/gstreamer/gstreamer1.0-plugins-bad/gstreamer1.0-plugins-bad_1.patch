@@ -1,0 +1,11 @@
+--- gst-plugins-bad-1.10.4/ext/hls/gsthlsdemux.h	2019-08-16 13:59:10.328298662 +0000
++++ gst-plugins-bad-1.10.4-modified/ext/hls/gsthlsdemux.h	2019-08-16 13:58:16.997698905 +0000
+@@ -101,7 +101,7 @@
+ 
+   /* decryption tooling */
+ #if defined(HAVE_OPENSSL)
+-  EVP_CIPHER_CTX aes_ctx;
++  EVP_CIPHER_CTX *aes_ctx;
+ #elif defined(HAVE_NETTLE)
+   struct CBC_CTX (struct aes_ctx, AES_BLOCK_SIZE) aes_ctx;
+ #else
