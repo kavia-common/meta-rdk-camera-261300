@@ -29,3 +29,220 @@
  		return false; \
  	} \
  	v[name]=(type)___value___; \
+--- git/sources/thelib/include/protocols/wrtc/wrtcappprotocolhandler.h	2019-11-21 14:03:44.187503636 +0000
++++ git_modify/sources/thelib/include/protocols/wrtc/wrtcappprotocolhandler.h	2019-11-21 14:04:22.031516217 +0000
+@@ -32,8 +32,11 @@
+ #endif
+ 
+ #include "sysUtils.h"
+-#ifdef USE_MFRLIB
++
++#if defined ( USE_MFRLIB )
+ #include "mfrApi.h"
++#elif defined ( RPI_BUILD )
++#define SC_MODEL_NAME "RPI"
+ #else
+ #include "sc_model.h"
+ #endif
+@@ -42,6 +45,15 @@
+ }
+ #endif
+ 
++#ifdef RPI_BUILD
++#define FW_NAME_MAX_LENGTH      256
++#define CAM_MAC_MAX_LENGTH      512
++#define VER_NUM_MAX_LENGTH      128
++int getDeviceMacValue(char *device_mac);
++
++int getCameraVersionNum(char* version_num);
++#endif
++
+ struct UserAgent {
+ 	string deviceMAC;
+ 	string versionNo;
+--- git/sources/thelib/src/protocols/wrtc/wrtcappprotocolhandler.cpp	2019-11-22 08:42:45.257982548 +0000
++++ git_modify/sources/thelib/src/protocols/wrtc/wrtcappprotocolhandler.cpp	2019-11-22 08:53:28.110285763 +0000
+@@ -20,6 +20,8 @@
+ #include "application/baseclientapplication.h"
+ #include "application/clientapplicationmanager.h"
+ 
++#define VERSION_FILE                    "/version.txt"
++
+ map<uint32_t, BaseProtocol *> WrtcAppProtocolHandler::_instances;
+ 
+ WrtcAppProtocolHandler::WrtcAppProtocolHandler(Variant &configuration)
+@@ -317,5 +319,174 @@
+ }
+ #endif
+ 
++#ifdef RPI_BUILD
++/*
++ * @brief API to get the MAC address of the device.
++ * @param[out] device_mac MAC of device
++ * @return Error code.
++ */
++int getDeviceMacValue(char *device_mac)
++{
++        int fd;
++        struct ifreq ifr;
++        unsigned char *mac;
++        char deviceMACValue[CAM_MAC_MAX_LENGTH] = {'\0'};
++
++        struct ifaddrs * ifAddrStruct = NULL;
++        struct ifaddrs * ifa = NULL;
++
++        /* Get all Network Interfaces*/
++        if (getifaddrs(&ifAddrStruct) == -1) {
++                printf("Network interface error: 0x%x", errno);
++                return RDKC_FAILURE;
++        }
++
++        printf("Available Interfaces are \n");
++        for (ifa = ifAddrStruct; ifa != NULL; ifa = ifa->ifa_next) {
++
++                printf("%s \n", ifa->ifa_name);
++        }
++
++        fd = socket(AF_INET, SOCK_DGRAM, 0);
++        if(fd >=0)
++        {
++                ifr.ifr_addr.sa_family = AF_INET;
++
++                /* Iterate through each interfaces */
++                for (ifa = ifAddrStruct; ifa != NULL; ifa = ifa->ifa_next) {
++
++                        if (!ifa->ifa_name) {
++                                continue;
++                        }
++
++                        if(0 == strcmp(ifa->ifa_name, "lo")) {
++                                printf("Skipping Loopback interface\n");
++                                continue;
++                        }
++
++                        if(0 == strcmp(ifa->ifa_name, "sit0")) {
++                                printf("Skipping tunnel interface\n");
++                                continue;
++                        }
++
++                        if(0 == strcmp(ifa->ifa_name, "macvlan0")) {
++                                printf("Skipping macvlan0 interface\n");
++                                continue;
++                        }
++                        strncpy(ifr.ifr_name , ifa->ifa_name , IFNAMSIZ-1);
++
++                        /* get the hw address */
++                        if(ioctl(fd, SIOCGIFHWADDR, &ifr)>=0)
++                        {
++                                if (!ifr.ifr_hwaddr.sa_data) {
++                                        continue;
++                                }
++
++                                close(fd);
++
++                                mac = (unsigned char *)ifr.ifr_hwaddr.sa_data;
++                                sprintf(deviceMACValue, "%.2x:%.2x:%.2x:%.2x:%.2x:%.2x", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
++
++                                if(device_mac)
++                                {
++                                        strcpy(device_mac,deviceMACValue);
++                                        printf("Successfully retrieved the MAC as %s\n", deviceMACValue);
++                                        return RDKC_SUCCESS;
++                                }
++                        }
++                        else
++                        {
++                                // No MAC available
++                                if(device_mac)
++                                {
++                                        strcpy(device_mac,"XX:XX:XX:XX:XX:XX");
++                                }
++
++                                close(fd);
++                                printf("Unable to get MAC as ioctl is failed\n");
++                                return RDKC_FAILURE;
++                        }
++                }
++
++                // No MAC available
++                if(device_mac)
++                {
++                        strcpy(device_mac,"XX:XX:XX:XX:XX:XX");
++                }
++
++                close(fd);
++                printf("Unable to get MAC even after going through all the interfaces\n");
++                return RDKC_FAILURE;
++        }
++        else
++        {
++                // No MAC available
++                if(device_mac)
++                {
++                        strcpy(device_mac,"XX:XX:XX:XX:XX:XX");
++                }
++
++                close(fd);
++                printf("Unable to get MAC as opening the socket is failed\n");
++                return RDKC_FAILURE;
++        }
++}
++
++/**
++ * @brief API to get the camera version number.
++ * @param[out] version number
++ * @return Error code.
++ */
++int getCameraVersionNum(char* version_num)
++{
++        size_t max_line_length = VER_NUM_MAX_LENGTH;
++        char *file_buffer;
++        char *locate_1 = NULL;
++        FILE* fp;
++
++        fp = fopen(VERSION_FILE,"r");
++        if (NULL ==fp)
++        {
++               printf("%s(%d): Error in opening /version.txt file\n", __FILE__, __LINE__);
++                return RDKC_FAILURE;
++        }
++
++        file_buffer = (char*)malloc(VER_NUM_MAX_LENGTH + 1);
++        if (NULL == file_buffer)
++        {
++               printf("%s(%d): dynamic allocation failed\n", __FILE__, __LINE__);
++                fclose(fp);
++                return RDKC_FAILURE;
++        }
++
++        while (getline(&file_buffer,&max_line_length,fp) != -1)
++        {
++                /* find the imagename string */
++                locate_1 = strstr(file_buffer,"VERSION");
++                if(locate_1)
++                {
++                        locate_1 += strlen("VERSION=");
++                        /* copy the contents till linefeed */
++                        while(*locate_1 != '\n') {
++                                *version_num++ = *locate_1++;
++                        }
++                        *version_num = '\0'; //terminate the string using null character
++
++                        free(file_buffer);
++                        fclose(fp);
++                        return RDKC_SUCCESS;
++                }
++        }
++
++        // Veersion is not available
++        strcpy(version_num,"x.x.x.x");
++        free(file_buffer);
++        fclose(fp);
++
++        return RDKC_FAILURE;
++}
++
++#endif // RPI_BUILD
++
+ #endif // HAS_PROTOCOL_WEBRTC
+ 

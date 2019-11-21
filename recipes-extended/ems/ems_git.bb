@@ -51,3 +51,4 @@ FILES_${PN} += "/usr/*"
 
 ALLOW_EMPTY_${PN} = "1"
 
+TARGET_CFLAGS_append_rpi += "-DRPI_BUILD"
