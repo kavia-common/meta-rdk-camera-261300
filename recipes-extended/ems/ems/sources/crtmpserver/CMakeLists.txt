@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 2.6)
 find_package(Threads)
-PROJECT(crtmpserver)
+PROJECT(evostreamms)
 
 #prepare the include directories
 INCLUDE_DIRECTORIES( 
@@ -28,7 +28,8 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME}
 	crypto
 	dl
 	usrsctplib
+	evorouter
 )
 
-INSTALL(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION sbin)
+INSTALL(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin/evo/bin)
 

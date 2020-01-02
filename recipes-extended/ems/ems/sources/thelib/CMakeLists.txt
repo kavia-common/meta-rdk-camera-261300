@@ -42,8 +42,14 @@ ENDFOREACH(CURRENT ${SOURCES})
 INCLUDE_DIRECTORIES( ${CMAKE_SOURCE_DIR}/sources/common/include
                      ${CMAKE_SOURCE_DIR}/sources/thelib/include )
 
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(PKG_gstreamer REQUIRED gstreamer-1.0)
+pkg_check_modules(PKG_gstapp REQUIRED gstreamer-app-1.0)
+
 #create the library
 ADD_LIBRARY(${PROJECT_NAME} ${LIB_TYPE} ${SOURCES})
+
+target_include_directories(${PROJECT_NAME} PUBLIC ${PKG_gstreamer_INCLUDE_DIRS} )
 
 IF(${LIB_TYPE} MATCHES "SHARED")
 	TARGET_LINK_LIBRARIES(${PROJECT_NAME}
@@ -54,6 +60,9 @@ IF(${LIB_TYPE} MATCHES "SHARED")
 		usrsctplib
 		pthread
 		sysUtils
+		${PKG_gstreamer_LIBRARIES}
+		${PKG_gstapp_LIBRARIES}
+		RFCConfig
 		)
 
 	INSTALL(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION ${CRTMPSERVER_ROOT})

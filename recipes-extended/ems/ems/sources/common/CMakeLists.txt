@@ -22,6 +22,7 @@ IF(${LIB_TYPE} MATCHES "SHARED")
 		ssl
 		crypto
 		pthread
+		rdkloggers
 		)
 
 	INSTALL(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION ${CRTMPSERVER_ROOT})

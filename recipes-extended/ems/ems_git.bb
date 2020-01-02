@@ -42,6 +42,11 @@ cp ${WORKDIR}/sources/mp4writer/CMakeLists.txt ${S}/sources/mp4writer/
 cp ${WORKDIR}/sources/v4l2dumper/CMakeLists.txt ${S}/sources/v4l2dumper/
 }
 
+do_configure_prepend_rpi() {
+cp ${WORKDIR}/sources/thelib/gst_emsframe.h ${S}/sources/thelib/include/api3rdparty/
+cp ${WORKDIR}/sources/thelib/gst_emsframe.cpp ${S}/sources/thelib/src/api3rdparty/
+}
+
 inherit cmake coverity
 
 INSANE_SKIP_${PN}-dev += "dev-elf"
@@ -52,3 +57,8 @@ FILES_${PN} += "/usr/*"
 ALLOW_EMPTY_${PN} = "1"
 
 TARGET_CFLAGS_append_rpi += "-DRPI_BUILD"
+
+do_install_append() {
+    cp -r ${S}/builders/make2/CCdist/evostream/config ${D}${bindir}/evo/config
+}
+

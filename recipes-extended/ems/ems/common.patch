@@ -41,3 +41,13 @@
  
  bool SocketAddress::_ipv6Supported = false;
  bool SocketAddress::_ipv6Only = false;
+--- git/sources/common/src/utils/logging/apiloglocation.cpp	2019-12-31 06:56:27.478778193 +0000
++++ git1/sources/common/src/utils/logging/apiloglocation.cpp	2019-12-31 09:51:54.569915729 +0000
+@@ -12,6 +12,7 @@
+ 
+ #ifdef HAS_PROTOCOL_API
+ #include "utils/logging/apiloglocation.h"
++#include "utils/logging/logging.h"
+ 
+ #define LOG_TAG "LOG.RDK.EVO"
+ 
