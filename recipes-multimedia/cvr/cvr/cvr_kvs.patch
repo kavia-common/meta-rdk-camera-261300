@@ -1,8 +1,21 @@
+From 36fb4ba5cbfddcf0ba7eef022d4ab0c0cb67e5ea Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.c.chung@accenture.com>
+Date: Thu, 30 Jan 2020 10:52:02 +0000
+Subject: [PATCH] cvr_kvs
+
+Change-Id: Iccfbca20a9f3bc8976de5494df349f381382d987
+---
+ kvs/core/cvr_daemon.cpp     | 5 ++++-
+ kvs/core/cvr_daemon.h       | 6 +++++-
+ kvs/upload/cvrUploadAPI.cpp | 6 ++++++
+ kvs/upload/kvsupload.cpp    | 9 +++++++++
+ 4 files changed, 24 insertions(+), 2 deletions(-)
+
 diff --git a/kvs/core/cvr_daemon.cpp b/kvs/core/cvr_daemon.cpp
-index a0b1a56..dbff9e0 100644
+index d9741de..bafacde 100644
 --- a/kvs/core/cvr_daemon.cpp
 +++ b/kvs/core/cvr_daemon.cpp
-@@ -12,7 +12,7 @@ extern "C"{
+@@ -32,7 +32,7 @@ extern "C"{
  #define CVR_RESOLUTION                 "resolution"
  #endif
  
@@ -11,7 +24,7 @@ index a0b1a56..dbff9e0 100644
  int CVR::cvr_audio_status = CVR_AUDIO_UNKNOWN;
  vai_result_t CVR::vai_result_recved_rtmsg;
  vai_result_t CVR::vai_result_recved;
-@@ -2110,12 +2110,14 @@ void CVR::reload_config(int dummy)
+@@ -2172,12 +2172,14 @@ void CVR::reload_config(int dummy)
          CVR::reload_cvr_flag = 1;
          CVR::reload_cvr_config = 1;
  }
@@ -26,7 +39,7 @@ index a0b1a56..dbff9e0 100644
  
  #ifdef XFINITY_SUPPORT
          CloudRecorderConf CloudRecorderInfo;
-@@ -2158,5 +2160,6 @@ int main(int argc, char *argv[])
+@@ -2220,5 +2222,6 @@ int main(int argc, char *argv[])
  error_exit:
  	cvr_object.cvr_close(argv);
          RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVR","%s(%d): %s exit! - sigterm flag - %d \n", __FILE__, __LINE__, argv[0],CVR::term_flag);
@@ -34,10 +47,10 @@ index a0b1a56..dbff9e0 100644
  	return 0;
  }
 diff --git a/kvs/core/cvr_daemon.h b/kvs/core/cvr_daemon.h
-index 7febf84..89f3262 100644
+index 1263af1..3cb0b41 100644
 --- a/kvs/core/cvr_daemon.h
 +++ b/kvs/core/cvr_daemon.h
-@@ -40,10 +40,11 @@ extern "C"
+@@ -60,10 +60,11 @@ extern "C"
  #endif
  
  #ifndef XFINITY_SUPPORT
@@ -50,7 +63,7 @@ index 7febf84..89f3262 100644
  #include "event_config.h"   //EventType
  #include "AUD_conf.h"	//AUD_Conf
  #include "main.h"   //ReadAllConf
-@@ -51,6 +52,7 @@ extern "C"
+@@ -71,6 +72,7 @@ extern "C"
  #include "cgi_image.h"	//set_audio_mic_enable_2
  #include "rdk_debug.h"
  #include "dev_config.h"
@@ -58,7 +71,7 @@ index 7febf84..89f3262 100644
  #ifdef __cplusplus
  }
  #endif
-@@ -118,6 +120,7 @@ static int enable_debug = 0;
+@@ -138,6 +140,7 @@ static int enable_debug = 0;
  #define RDK_LOG_DEBUG1 (enable_debug ? (RDK_LOG_INFO) : (RDK_LOG_DEBUG))
  #define ENABLE_CVR_RDK_DEBUG_LOG_FILE     "/tmp/.enable_cvr_rdk_debug"
  
@@ -66,16 +79,16 @@ index 7febf84..89f3262 100644
  typedef enum cvr_clip_status
  {
  	CVR_CLIP_GEN_START = 0,
-@@ -310,3 +313,4 @@ class CVR {
+@@ -330,3 +333,4 @@ class CVR {
  
  };
  #endif
 +#endif
 diff --git a/kvs/upload/cvrUploadAPI.cpp b/kvs/upload/cvrUploadAPI.cpp
-index 668995c..cf52348 100644
+index b018b54..5e5245d 100644
 --- a/kvs/upload/cvrUploadAPI.cpp
 +++ b/kvs/upload/cvrUploadAPI.cpp
-@@ -15,7 +15,9 @@
+@@ -35,7 +35,9 @@
  #include "rtConnection.h"
  #include "rtLog.h"
  #include "rtMessage.h"
@@ -85,7 +98,7 @@ index 668995c..cf52348 100644
  #include "kvsupload.h"
  
  #define MAXSIZE			512
-@@ -188,6 +190,7 @@ static void PushMsg_kvs(cvr_upload_params_t msg)
+@@ -208,6 +210,7 @@ static void PushMsg_kvs(cvr_upload_params_t msg)
   */
  static void * kvsUpload(void* args)
  {
@@ -93,7 +106,7 @@ index 668995c..cf52348 100644
          cvr_upload_params_t upload_params;
  	memset(&upload_params, 0, sizeof(cvr_upload_params_t));
          pid_t pid = 0;
-@@ -287,11 +290,13 @@ static void * kvsUpload(void* args)
+@@ -307,11 +310,13 @@ static void * kvsUpload(void* args)
                          } else if ( 0 == ret ) { //success
                                  cvr_upload_retry = false;
                                  RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s(%d): kvs_stream_play : upload success : %s\n", __FILE__, __LINE__, p_file_name);
@@ -107,7 +120,7 @@ index 668995c..cf52348 100644
                          	notify_smt_TN(CVR_UPLOAD_OK, p_file_name);
                          } else if ( 1 == ret ) { //content change
                                  cvr_upload_retry = true;
-@@ -324,6 +329,7 @@ static void * kvsUpload(void* args)
+@@ -344,6 +349,7 @@ static void * kvsUpload(void* args)
                          unlink(upload_params.fpath);
                  }
          }
@@ -116,10 +129,10 @@ index 668995c..cf52348 100644
  
  /**
 diff --git a/kvs/upload/kvsupload.cpp b/kvs/upload/kvsupload.cpp
-index 3fd3670..c18f11e 100644
+index d528515..331d721 100644
 --- a/kvs/upload/kvsupload.cpp
 +++ b/kvs/upload/kvsupload.cpp
-@@ -4,21 +4,29 @@
+@@ -24,21 +24,29 @@
  #include <stdlib.h>
  #include <string.h>
  #include <chrono>
@@ -149,9 +162,12 @@ index 3fd3670..c18f11e 100644
  using namespace std;
  using namespace com::amazonaws::kinesis::video;
  using namespace log4cplus;
-@@ -1970,4 +1978,5 @@ int kvs_stream_play( char *clip, char* clipstarttime, char* clipendtime, unsigne
+@@ -1953,4 +1961,5 @@ int kvs_stream_play( char *clip, unsigned short& clip_audio, unsigned short& cli
      return 0;
    }
  }
 +#endif
  /************************************************* Wrapper api's end *************************************/
+-- 
+2.22.0
+

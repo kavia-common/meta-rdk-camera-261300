@@ -1,8 +1,19 @@
+From 3f28572a9c4e55ef2b17c69330ef83ffb83911d3 Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.c.chung@accenture.com>
+Date: Thu, 30 Jan 2020 10:49:21 +0000
+Subject: [PATCH] cvr_core
+
+Change-Id: I42d2816229aa87f29116a8b957c5def7f14d8fa5
+---
+ core/cvr_daemon.cpp |  4 ++++
+ core/cvr_daemon.h   | 14 +++++++++++++-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
 diff --git a/core/cvr_daemon.cpp b/core/cvr_daemon.cpp
-index ee59cd2..ba9e057 100644
+index de186c5..ab07156 100644
 --- a/core/cvr_daemon.cpp
 +++ b/core/cvr_daemon.cpp
-@@ -13,6 +13,7 @@ extern "C"{
+@@ -33,6 +33,7 @@ extern "C"{
  #define CVR_RESOLUTION 		"resolution"
  #endif
  
@@ -10,7 +21,7 @@ index ee59cd2..ba9e057 100644
  int CVR::cvr_audio_status = CVR_AUDIO_UNKNOWN;
  vai_result_t CVR::vai_result_recved_rtmsg;
  vai_result_t CVR::vai_result_recved;
-@@ -2031,6 +2032,7 @@ void CVR::reload_config(int dummy)
+@@ -2054,6 +2055,7 @@ void CVR::reload_config(int dummy)
          CVR::reload_cvr_flag = 1;
          CVR::reload_cvr_config = 1;
  }
@@ -18,7 +29,7 @@ index ee59cd2..ba9e057 100644
  
  /** @description: main
   *  @return: int
-@@ -2038,6 +2040,7 @@ void CVR::reload_config(int dummy)
+@@ -2061,6 +2063,7 @@ void CVR::reload_config(int dummy)
  int main(int argc, char *argv[])
  {
  
@@ -26,7 +37,7 @@ index ee59cd2..ba9e057 100644
  #ifdef XFINITY_SUPPORT
          CloudRecorderConf CloudRecorderInfo;
  #else
-@@ -2078,5 +2081,6 @@ int main(int argc, char *argv[])
+@@ -2101,5 +2104,6 @@ int main(int argc, char *argv[])
  error_exit:
  	cvr_object.cvr_close(argv[0]);
          RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVR","%s(%d): %s exit! - sigterm flag - %d \n", __FILE__, __LINE__, *argv,CVR::term_flag);
@@ -34,10 +45,10 @@ index ee59cd2..ba9e057 100644
  	return 0;
  }
 diff --git a/core/cvr_daemon.h b/core/cvr_daemon.h
-index 1402a83..368a3c3 100644
+index 9b6871b..e401bd9 100644
 --- a/core/cvr_daemon.h
 +++ b/core/cvr_daemon.h
-@@ -24,10 +24,11 @@
+@@ -44,10 +44,11 @@
  #include <list>
  #include <thread>
  #include "RFCCommon.h"
@@ -50,7 +61,7 @@ index 1402a83..368a3c3 100644
  #ifdef RTMSG
  #include "rtConnection.h"
  #include "rtLog.h"
-@@ -39,10 +40,13 @@ extern "C"
+@@ -59,10 +60,13 @@ extern "C"
  {
  #endif
  
@@ -64,7 +75,7 @@ index 1402a83..368a3c3 100644
  //#include "video_analysis.h" //vai_result_t
  #include "event_config.h"   //EventType
  #include "AUD_conf.h"	//AUD_Conf
-@@ -51,6 +55,7 @@ extern "C"
+@@ -71,6 +75,7 @@ extern "C"
  #include "cgi_image.h"	//set_audio_mic_enable_2
  #include "rdk_debug.h"
  #include "dev_config.h"
@@ -72,7 +83,7 @@ index 1402a83..368a3c3 100644
  #ifdef __cplusplus
  }
  #endif
-@@ -113,6 +118,12 @@ extern "C"
+@@ -133,6 +138,12 @@ extern "C"
  
  #define OPTIMIZED_VIDEO_PROFILE_FILE      "/opt/usr_config/OptimizedVideoProfile_Enable.txt"
  
@@ -85,8 +96,11 @@ index 1402a83..368a3c3 100644
  /* Enable run time debug logging */
  static int enable_debug = 0;
  #define RDK_LOG_DEBUG1 (enable_debug ? (RDK_LOG_INFO) : (RDK_LOG_DEBUG))
-@@ -306,3 +317,4 @@ class CVR {
+@@ -326,3 +337,4 @@ class CVR {
        int getCVRStreamId();
  };
  #endif
 +#endif
+-- 
+2.22.0
+

@@ -1,8 +1,18 @@
+From f1f0c788ea94f56ba680f0dbf28694abf2caa9be Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.c.chung@accenture.com>
+Date: Thu, 30 Jan 2020 11:08:47 +0000
+Subject: [PATCH] plugins
+
+Change-Id: Ie06333a68857b33527ffb63200d621fa1944b112
+---
+ RdkCPluginFactory.cpp | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
 diff --git a/RdkCPluginFactory.cpp b/RdkCPluginFactory.cpp
-index 2f1dca0..5555bd1 100644
+index 2da9b47..6c32502 100644
 --- a/RdkCPluginFactory.cpp
 +++ b/RdkCPluginFactory.cpp
-@@ -33,7 +33,7 @@ bool IsGSTEnabledInRFC(char* file );
+@@ -53,7 +53,7 @@ bool IsGSTEnabledInRFC(char* file );
  
  
  /*************************       GLOBAL VARIABLES         *************************/
@@ -11,10 +21,13 @@ index 2f1dca0..5555bd1 100644
  /* Pointer to store the PluginFactory Instance */
  static RdkCPluginFactory* FactoryInstance = NULL;
  
-@@ -286,5 +286,6 @@ bool DestroyPluginFactoryInstance()
+@@ -306,5 +306,6 @@ bool DestroyPluginFactoryInstance()
  
      return false;
  }
 +#endif
  
  /*************************       EOF         *************************/
+-- 
+2.22.0
+

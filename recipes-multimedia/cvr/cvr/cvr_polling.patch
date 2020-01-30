@@ -1,8 +1,20 @@
+From cc525553117642273fbc249a3241c96cd9ca2c75 Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.c.chung@accenture.com>
+Date: Thu, 30 Jan 2020 10:53:52 +0000
+Subject: [PATCH] cvr_polling
+
+Change-Id: I43c150e5d02eec81c5e3dead2364aa86771af454
+---
+ polling/xfinity_polling_config.cpp |  6 +++++-
+ polling/xfinity_polling_config.h   | 13 +++++++++----
+ polling/xmlParser.cpp              |  4 ++--
+ 3 files changed, 16 insertions(+), 7 deletions(-)
+
 diff --git a/polling/xfinity_polling_config.cpp b/polling/xfinity_polling_config.cpp
-index 3a06a55..afb426f 100644
+index 95adcc8..7f33292 100644
 --- a/polling/xfinity_polling_config.cpp
 +++ b/polling/xfinity_polling_config.cpp
-@@ -6,6 +6,8 @@ using namespace std;
+@@ -26,6 +26,8 @@ using namespace std;
  
  #define LOCK_FILENAME_XPC		"/tmp/xfinity_polling_config.lock"
  
@@ -11,7 +23,7 @@ index 3a06a55..afb426f 100644
  volatile sig_atomic_t XfinityPollingConfig::term_flag = 0 ;
  volatile sig_atomic_t XfinityPollingConfig::forced_polling = 0 ;
  double XfinityPollingConfig::waitingInterval = DEFAULT_MIN_INTERVAL ;
-@@ -3245,9 +3247,11 @@ void XfinityPollingConfig::XPC_exit()
+@@ -3265,9 +3267,11 @@ void XfinityPollingConfig::XPC_exit()
          unlink(LOCK_FILENAME_XPC);
          RDK_LOG(RDK_LOG_WARN,"LOG.RDK.CVRPOLL","%s(%d): xfinity_polling_config exit.\n", __FILE__, __LINE__);
  }
@@ -23,7 +35,7 @@ index 3a06a55..afb426f 100644
          /* ENABLING RDK LOGGER */
          rdk_logger_init("/etc/debug.ini");
  
-@@ -3283,7 +3287,7 @@ int main(int argc, char *argv[]) {
+@@ -3303,7 +3307,7 @@ int main(int argc, char *argv[]) {
  		delete xpc;
  		xpc = NULL;
  	}
@@ -33,10 +45,10 @@ index 3a06a55..afb426f 100644
  
  }
 diff --git a/polling/xfinity_polling_config.h b/polling/xfinity_polling_config.h
-index c8d32c6..fbf80a9 100644
+index d4e9b2a..f8d664c 100644
 --- a/polling/xfinity_polling_config.h
 +++ b/polling/xfinity_polling_config.h
-@@ -20,13 +20,14 @@
+@@ -40,13 +40,14 @@
  extern "C" {
  #endif
  #include "dev_config.h"
@@ -52,7 +64,7 @@ index c8d32c6..fbf80a9 100644
  
  #ifndef XFINITY_SUPPORT
  #include "rdkc_config_sections.h"
-@@ -39,6 +40,8 @@ extern "C" {
+@@ -59,6 +60,8 @@ extern "C" {
  }
  #endif
  
@@ -61,7 +73,7 @@ index c8d32c6..fbf80a9 100644
  #define DEFAULT_POLLING_URL   "https://config-cvr.g.xfinityhome.com/config"
  #define XPC_MAX_ERROR_COUNT			5
  #define XPC_PARAM_LEN				128
-@@ -150,13 +153,14 @@ private:
+@@ -170,13 +173,14 @@ private:
          int XPC_process_control(char* process);
          int XPC_check_filelock(char *fname);
  #ifdef XFINITY_SUPPORT
@@ -79,7 +91,7 @@ index c8d32c6..fbf80a9 100644
  	int XPC_parse_config_attr(All_Conf *pconf, xmlNodePtr tag);
  	int XPC_apply_config();
  	static int XPC_read_polling_seq();
-@@ -183,6 +187,7 @@ private:
+@@ -203,6 +207,7 @@ private:
  	int XPC_parse_events_tamper_attr(All_Conf *pconf, xmlNodePtr tag, int *enabled);
  	int XPC_parse_threshold_attr(All_Conf *pconf, xmlNodePtr tag);
  	int XPC_parse_firmware_attr(All_Conf *pconf, xmlNodePtr tag);
@@ -88,10 +100,11 @@ index c8d32c6..fbf80a9 100644
  	void retryAtExpRate();
  	void freeResource(char *receiveData);
 diff --git a/polling/xmlParser.cpp b/polling/xmlParser.cpp
-index fa418dd..bcaab06 100644
+index 1bd596e..32e144e 100644
 --- a/polling/xmlParser.cpp
 +++ b/polling/xmlParser.cpp
-@@ -1,6 +1,6 @@
+@@ -20,7 +20,7 @@
+ **/
  #include "xmlParser.h"
  
 -
@@ -99,9 +112,12 @@ index fa418dd..bcaab06 100644
  /*@description: XmlParser Constructor*/
  XmlParser::XmlParser():doc(NULL), root(NULL) {
  
-@@ -180,4 +180,4 @@ void XmlParser::freeXML() {
+@@ -200,4 +200,4 @@ void XmlParser::freeXML() {
  		doc = NULL;
  	}
  }
 -
 +#endif
+-- 
+2.22.0
+

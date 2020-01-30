@@ -1,6 +1,18 @@
---- git/sources/crtmpserver/src/crtmpserver.cpp	2019-08-14 10:25:29.406114914 +0000
-+++ git1/sources/crtmpserver/src/crtmpserver.cpp	2019-08-14 10:24:17.348010235 +0000
-@@ -136,7 +136,9 @@
+From e4ea9bbeac8b37c579ead60b798a7113a91db421 Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.c.chung@accenture.com>
+Date: Thu, 30 Jan 2020 11:24:26 +0000
+Subject: [PATCH] crtmpserver
+
+Change-Id: I5a6549edc5551aaac231d9a78c3df9dbdb6e6c3c
+---
+ sources/crtmpserver/src/crtmpserver.cpp | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/sources/crtmpserver/src/crtmpserver.cpp b/sources/crtmpserver/src/crtmpserver.cpp
+index 74af061..3dd63b0 100644
+--- a/sources/crtmpserver/src/crtmpserver.cpp
++++ b/sources/crtmpserver/src/crtmpserver.cpp
+@@ -147,7 +147,9 @@ int startEvostreamms(int argc, const char **argv) {
  #endif
  	//1. Pick up the startup parameters and hold them inside the running status
  	if (argc < 2) {
@@ -10,7 +22,7 @@
  		return -1;
  	}
  
-@@ -159,7 +161,9 @@
+@@ -170,7 +172,9 @@ int startEvostreamms(int argc, const char **argv) {
  	}
  
  	if (configFile == "") {
@@ -20,7 +32,7 @@
  		return -1;
  	}
  
-@@ -639,6 +643,7 @@
+@@ -650,6 +654,7 @@ void QuitSignalHandler(void) {
  }
  
  void PrintHelp() {
@@ -28,7 +40,7 @@
  	PRINTOUT("Usage: \n%s [OPTIONS] [config_file_path]\n\n", STR(gRs.commandLine["program"]));
  	PRINTOUT("OPTIONS:\n");
  	PRINTOUT("    --help\n");
-@@ -659,12 +664,15 @@
+@@ -670,12 +675,15 @@ void PrintHelp() {
  	PRINTOUT("    --pid=<pid_file>\n");
  	PRINTOUT("      Create PID file.\n");
  	PRINTOUT("      Works only if --daemon option is specified\n\n");
@@ -44,3 +56,6 @@
  }
  
  void NormalizeCommandLine(string configFile) {
+-- 
+2.22.0
+

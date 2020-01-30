@@ -1,8 +1,21 @@
+From 5be2b2c2bc78308e7635694dc97cf8dc3faa9528 Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.c.chung@accenture.com>
+Date: Thu, 30 Jan 2020 11:14:52 +0000
+Subject: [PATCH] thumbnail
+
+Change-Id: Ib57a3831f5ca42b2d4ef0371137c51b5c641ce11
+---
+ smart_thumbnail/smart_thumbnail.cpp          | 16 +++++---
+ smart_thumbnail_cvr_lite/smart_thumbnail.cpp | 19 ++++++----
+ src/thumbnailUpload.cpp                      | 39 +++++++++++++-------
+ src/thumbnailUpload.h                        |  2 +
+ 4 files changed, 50 insertions(+), 26 deletions(-)
+
 diff --git a/smart_thumbnail/smart_thumbnail.cpp b/smart_thumbnail/smart_thumbnail.cpp
-index 48c72eb..c0749e9 100644
+index 6c1e3d7..98764bd 100644
 --- a/smart_thumbnail/smart_thumbnail.cpp
 +++ b/smart_thumbnail/smart_thumbnail.cpp
-@@ -136,6 +136,7 @@ STH_STATUS SmartThumbnail::init()
+@@ -157,6 +157,7 @@ STH_STATUS SmartThumbnail::init()
      RDK_LOG( RDK_LOG_INFO,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): smart_thumbnail height: %d \n",__FUNCTION__, __LINE__,sTnHeight);
      RDK_LOG( RDK_LOG_INFO,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): smart_thumbnail width: %d \n",__FUNCTION__, __LINE__,sTnWidth);
  
@@ -10,7 +23,7 @@ index 48c72eb..c0749e9 100644
      //creating plugin factory instance.
      pluginFactory = CreatePluginFactoryInstance();
      if (!pluginFactory) {
-@@ -149,7 +150,7 @@ STH_STATUS SmartThumbnail::init()
+@@ -170,7 +171,7 @@ STH_STATUS SmartThumbnail::init()
  	RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error creating instance of plugin recorder.\n", __FUNCTION__, __LINE__);
  	return STH_ERROR;
      }
@@ -19,7 +32,7 @@ index 48c72eb..c0749e9 100644
      //allocate memory for yuv high resolution buffer
      hres_frame_info = (RDKC_PLUGIN_YUVInfo *) malloc(sizeof(RDKC_PLUGIN_YUVInfo));
      if (NULL == hres_frame_info) {
-@@ -228,7 +229,7 @@ STH_STATUS SmartThumbnail::getTnUploadConf()
+@@ -249,7 +250,7 @@ STH_STATUS SmartThumbnail::getTnUploadConf()
  	RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error allocating memory.\n", __FILE__, __LINE__);
  	return STH_ERROR;
      }
@@ -28,7 +41,7 @@ index 48c72eb..c0749e9 100644
      if (STH_SUCCESS != polling_config_init()) {
  	RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error initializing polling config.\n", __FILE__, __LINE__);
  	if (stnCfg) {
-@@ -236,7 +237,7 @@ STH_STATUS SmartThumbnail::getTnUploadConf()
+@@ -257,7 +258,7 @@ STH_STATUS SmartThumbnail::getTnUploadConf()
          }
         	return STH_ERROR;
      }
@@ -37,7 +50,7 @@ index 48c72eb..c0749e9 100644
      while (retry) {
          if (STH_SUCCESS != readTNConfig(stnCfg)) {
              RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error reading TNConfig.\n", __FILE__, __LINE__);
-@@ -279,7 +280,7 @@ STH_STATUS SmartThumbnail::getEventConf()
+@@ -300,7 +301,7 @@ STH_STATUS SmartThumbnail::getEventConf()
          RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error allocating memory.\n", __FILE__, __LINE__);
          return STH_ERROR;
      }
@@ -46,7 +59,7 @@ index 48c72eb..c0749e9 100644
      if (STH_SUCCESS != polling_config_init()) {
          RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error initializing polling config.\n", __FILE__, __LINE__);
          if (eventsCfg) {
-@@ -287,7 +288,7 @@ STH_STATUS SmartThumbnail::getEventConf()
+@@ -308,7 +309,7 @@ STH_STATUS SmartThumbnail::getEventConf()
          }
          return STH_ERROR;
      }
@@ -55,7 +68,7 @@ index 48c72eb..c0749e9 100644
      while (retry) {
  	if (STH_SUCCESS != readEventConfig(eventsCfg)) {
       	    RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error reading EVENTS Config.\n", __FILE__, __LINE__);
-@@ -343,9 +344,10 @@ STH_STATUS SmartThumbnail::saveSTN()
+@@ -364,9 +365,10 @@ STH_STATUS SmartThumbnail::saveSTN()
  
  	    // matrix to store color image
  	    lHresRGBMat = cv::Mat(hres_y_height, hres_y_width, CV_8UC4);
@@ -67,7 +80,7 @@ index 48c72eb..c0749e9 100644
  	    unionBox.x = ofData.boundingBoxXOrd;
  	    unionBox.y = ofData.boundingBoxYOrd;
  	    unionBox.width = ofData.boundingBoxWidth;
-@@ -356,7 +358,9 @@ STH_STATUS SmartThumbnail::saveSTN()
+@@ -377,7 +379,9 @@ STH_STATUS SmartThumbnail::saveSTN()
  	    cv::Point2f orgCenter = getActualCentroid(unionBox);
  	    cv::Size cropSize = getCropSize(unionBox, sTnWidth, sTnHeight);
  	    cv::Point2f allignedCenter =  alignCentroid(orgCenter, lHresRGBMat, cropSize);
@@ -78,10 +91,10 @@ index 48c72eb..c0749e9 100644
  #if 0
  	    // create cropped object
 diff --git a/smart_thumbnail_cvr_lite/smart_thumbnail.cpp b/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
-index a6c291c..9f1442a 100644
+index cdc62e7..f9e738e 100644
 --- a/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
 +++ b/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
-@@ -166,7 +166,7 @@ STH_STATUS SmartThumbnail::init()
+@@ -187,7 +187,7 @@ STH_STATUS SmartThumbnail::init()
      RDK_LOG( RDK_LOG_INFO,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): smart_thumbnail event quiet time: %d \n",__FUNCTION__, __LINE__,smartThInst -> event_quiet_time);
      RDK_LOG( RDK_LOG_INFO,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): smart_thumbnail height: %d \n",__FUNCTION__, __LINE__,sTnHeight);
      RDK_LOG( RDK_LOG_INFO,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): smart_thumbnail width: %d \n",__FUNCTION__, __LINE__,sTnWidth);
@@ -90,7 +103,7 @@ index a6c291c..9f1442a 100644
      //creating plugin factory instance.
      pluginFactory = CreatePluginFactoryInstance();
      if (!pluginFactory) {
-@@ -180,7 +180,7 @@ STH_STATUS SmartThumbnail::init()
+@@ -201,7 +201,7 @@ STH_STATUS SmartThumbnail::init()
  	RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error creating instance of plugin recorder.\n", __FUNCTION__, __LINE__);
  	return STH_ERROR;
      }
@@ -99,7 +112,7 @@ index a6c291c..9f1442a 100644
      //allocate memory for yuv high resolution buffer
      smartThInst -> hres_frame_info = (RDKC_PLUGIN_YUVInfo *) malloc(sizeof(RDKC_PLUGIN_YUVInfo));
      if (NULL == smartThInst -> hres_frame_info) {
-@@ -228,7 +228,7 @@ STH_STATUS SmartThumbnail::getTnUploadConf()
+@@ -249,7 +249,7 @@ STH_STATUS SmartThumbnail::getTnUploadConf()
  	RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error allocating memory.\n", __FILE__, __LINE__);
  	return STH_ERROR;
      }
@@ -108,7 +121,7 @@ index a6c291c..9f1442a 100644
      if (STH_SUCCESS != polling_config_init()) {
  	RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error initializing polling config.\n", __FILE__, __LINE__);
  	if (stnCfg) {
-@@ -236,7 +236,7 @@ STH_STATUS SmartThumbnail::getTnUploadConf()
+@@ -257,7 +257,7 @@ STH_STATUS SmartThumbnail::getTnUploadConf()
          }
         	return STH_ERROR;
      }
@@ -117,7 +130,7 @@ index a6c291c..9f1442a 100644
      while (retry) {
          if (STH_SUCCESS != readTNConfig(stnCfg)) {
              RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error reading TNConfig.\n", __FILE__, __LINE__);
-@@ -279,7 +279,7 @@ STH_STATUS SmartThumbnail::getEventConf()
+@@ -300,7 +300,7 @@ STH_STATUS SmartThumbnail::getEventConf()
          RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error allocating memory.\n", __FILE__, __LINE__);
          return STH_ERROR;
      }
@@ -126,7 +139,7 @@ index a6c291c..9f1442a 100644
      if (STH_SUCCESS != polling_config_init()) {
          RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error initializing polling config.\n", __FILE__, __LINE__);
          if (eventsCfg) {
-@@ -287,7 +287,7 @@ STH_STATUS SmartThumbnail::getEventConf()
+@@ -308,7 +308,7 @@ STH_STATUS SmartThumbnail::getEventConf()
          }
          return STH_ERROR;
      }
@@ -135,7 +148,7 @@ index a6c291c..9f1442a 100644
      while (retry) {
  	if (STH_SUCCESS != readEventConfig(eventsCfg)) {
       	    RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error reading EVENTS Config.\n", __FILE__, __LINE__);
-@@ -342,9 +342,10 @@ STH_STATUS SmartThumbnail::createPayload()
+@@ -363,9 +363,10 @@ STH_STATUS SmartThumbnail::createPayload()
  
  	    // matrix to store color image
  	    lHresRGBMat = cv::Mat(hres_y_height, hres_y_width, CV_8UC4);
@@ -147,7 +160,7 @@ index a6c291c..9f1442a 100644
  	    unionBox.x = smartThInst -> ofData.boundingBoxXOrd;
  	    unionBox.y = smartThInst -> ofData.boundingBoxYOrd;
  	    unionBox.width = smartThInst -> ofData.boundingBoxWidth;
-@@ -355,7 +356,9 @@ STH_STATUS SmartThumbnail::createPayload()
+@@ -376,7 +377,9 @@ STH_STATUS SmartThumbnail::createPayload()
  	    cv::Point2f orgCenter = getActualCentroid(unionBox);
  	    cv::Size cropSize = getCropSize(unionBox, sTnWidth, sTnHeight);
  	    cv::Point2f allignedCenter =  alignCentroid(orgCenter, lHresRGBMat, cropSize);
@@ -157,7 +170,7 @@ index a6c291c..9f1442a 100644
  
  #if 0
  	    // create cropped object
-@@ -373,7 +376,9 @@ STH_STATUS SmartThumbnail::createPayload()
+@@ -394,7 +397,9 @@ STH_STATUS SmartThumbnail::createPayload()
  	    payload.objFrame = resizedRGBMat.clone();
  #endif
              RDK_LOG( RDK_LOG_INFO,"LOG.RDK.SMARTTHUMBNAIL","%s(%d):Resized the cropped object frame.\n", __FILE__, __LINE__);
@@ -168,10 +181,10 @@ index a6c291c..9f1442a 100644
  
  #ifdef USE_FILE_UPLOAD
 diff --git a/src/thumbnailUpload.cpp b/src/thumbnailUpload.cpp
-index b875795..b778fc2 100644
+index 2bb731a..ba4587d 100644
 --- a/src/thumbnailUpload.cpp
 +++ b/src/thumbnailUpload.cpp
-@@ -143,10 +143,12 @@ int ThumbnailUpload::checkTNUploadfilelock(char *fname)
+@@ -163,10 +163,12 @@ int ThumbnailUpload::checkTNUploadfilelock(char *fname)
                          kill(pid, SIGTERM);
                          close(fd);
                          sleep(1);
@@ -184,7 +197,7 @@ index b875795..b778fc2 100644
                  }
                  unlink(fname);
                  return -2;
-@@ -201,7 +203,7 @@ bool ThumbnailUpload::getTNUploadProvAttr()
+@@ -221,7 +223,7 @@ bool ThumbnailUpload::getTNUploadProvAttr()
  {
  	bool ret = true;
  	char json_prov_enabled[6] = {0};
@@ -193,7 +206,7 @@ index b875795..b778fc2 100644
  	if(!liveCacheConf)
  	{
  		ret = false;
-@@ -241,7 +243,6 @@ bool ThumbnailUpload::getTNUploadProvAttr()
+@@ -261,7 +263,6 @@ bool ThumbnailUpload::getTNUploadProvAttr()
  		ret = false;
  		return ret;
          }
@@ -201,7 +214,7 @@ index b875795..b778fc2 100644
  	/* Check if RFC configuration file exists */
          if(RDKC_SUCCESS == IsRFCFileAvailable((char*)RFC_FILE))
          {	
-@@ -294,8 +295,8 @@ bool ThumbnailUpload::getTNUploadProvAttr()
+@@ -314,8 +315,8 @@ bool ThumbnailUpload::getTNUploadProvAttr()
  	polling_config_exit();
  
  	RDK_LOG(RDK_LOG_INFO ,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): Thumbnail Configuration: URL %s, %s %s, enabled %d\n", __FILE__, __LINE__, tn_upload_server_url, RFC_JSON_FLAG, json_prov_enabled, json_prov_tn_upload_enabled);
@@ -211,7 +224,7 @@ index b875795..b778fc2 100644
  }
  
  /** @description: This function is to get thumbnail upload attribute via RFC
-@@ -390,7 +391,7 @@ ThumbnailUpload *ThumbnailUpload::getTNUploadInstance()
+@@ -410,7 +411,7 @@ ThumbnailUpload *ThumbnailUpload::getTNUploadInstance()
          int ret1 = getCameraVersionNum(ver_num);
          if (ret1 == RDKC_FAILURE)
  		RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): ERROR in reading camera version num\n", __FILE__, __LINE__);
@@ -220,7 +233,7 @@ index b875795..b778fc2 100644
  	unsigned char macaddr[MAC_ADDR_LEN];
  
  	if (0 == get_mac_address(macaddr)) {
-@@ -401,7 +402,7 @@ ThumbnailUpload *ThumbnailUpload::getTNUploadInstance()
+@@ -421,7 +422,7 @@ ThumbnailUpload *ThumbnailUpload::getTNUploadInstance()
  		RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): ERROR in reading camera mac address\n", __FILE__, __LINE__);
  		strcpy(mac_string,"No MACADDR");
  	}
@@ -229,7 +242,7 @@ index b875795..b778fc2 100644
  	return thumbnailUpload;
  }
  
-@@ -451,9 +452,9 @@ void ThumbnailUpload::setActiveInterval(void)
+@@ -471,9 +472,9 @@ void ThumbnailUpload::setActiveInterval(void)
  	char  duration[THUMBNAIL_UPLOAD_PARAM_MAX_LENGTH];
  	char* thumbnail_upload_interval_value = NULL ;
  	char* duration_value = NULL;
@@ -241,7 +254,7 @@ index b875795..b778fc2 100644
    	// Reset the upload count only if the mode moves from passive to active.
  	if(false == isActiveInterval) {
  	        RDK_LOG(RDK_LOG_DEBUG,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): Moving to Active mode. Resetting the Upload Count to 0\n", __FILE__, __LINE__);
-@@ -511,7 +512,9 @@ int ThumbnailUpload::updateActiveUploadDuration()
+@@ -531,7 +532,9 @@ int ThumbnailUpload::updateActiveUploadDuration()
          int ret = RDKC_SUCCESS;
  	int uploadDuration = 0;
  	char* duration_value = NULL;
@@ -251,7 +264,7 @@ index b875795..b778fc2 100644
  	uploadDuration = activeUploadDuration - currentTime;
  
  	duration = (char*)malloc(SIZE);
-@@ -636,6 +639,7 @@ void ThumbnailUpload::getTNUploadAttr()
+@@ -656,6 +659,7 @@ void ThumbnailUpload::getTNUploadAttr()
  		}
  
  	}
@@ -259,7 +272,7 @@ index b875795..b778fc2 100644
  	else {
  		if(RDKC_SUCCESS != polling_config_init()) {
  			RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): polling config init failure.\n", __FILE__, __LINE__);
-@@ -666,7 +670,7 @@ void ThumbnailUpload::getTNUploadAttr()
+@@ -686,7 +690,7 @@ void ThumbnailUpload::getTNUploadAttr()
  			polling_config_exit();
  		}
  	}
@@ -268,7 +281,7 @@ index b875795..b778fc2 100644
  	memset(thumbnail_upload_interval,0,THUMBNAIL_UPLOAD_PARAM_MAX_LENGTH);
  	if(RDKC_SUCCESS != rdkc_get_user_setting((isActiveInterval ? THUMBNAIL_UPLOAD_ACTIVE_INTERVAL:THUMBNAIL_UPLOAD_PASSIVE_INTERVAL), thumbnail_upload_interval))
  	{
-@@ -872,7 +876,9 @@ int ThumbnailUpload::uploadThumbnailImage()
+@@ -892,7 +896,9 @@ int ThumbnailUpload::uploadThumbnailImage()
  	int file_len = 0;
  	struct stat file_stat;
  	char pack_head[THUMBNAIL_UPLOAD_SEND_LEN+1];
@@ -278,7 +291,7 @@ index b875795..b778fc2 100644
  	char url_string[THUMBNAIL_UPLOAD_PARAM_MAX_LENGTH+1];
  	long response_code = 0;
  	int ret_jpeg = 0;
-@@ -1002,8 +1008,9 @@ int ThumbnailUpload::uploadThumbnailImage()
+@@ -1022,8 +1028,9 @@ int ThumbnailUpload::uploadThumbnailImage()
           	RDK_LOG( RDK_LOG_INFO,"LOG.RDK.THUMBNAILUPLOAD","%s(%d):GET ModelName failed : %d\n", __FILE__, __LINE__);
          }
  #else
@@ -289,7 +302,7 @@ index b875795..b778fc2 100644
  #endif
  	http_client->addHeader( "User-Agent", pack_head);
  
-@@ -1186,8 +1193,9 @@ void *ThumbnailUpload::doTNUpload()
+@@ -1206,8 +1213,9 @@ void *ThumbnailUpload::doTNUpload()
  
  		//Getting Upload Attribute
  		ThumbnailUpload::getTNUploadInstance()->getTNUploadAttr();
@@ -300,7 +313,7 @@ index b875795..b778fc2 100644
  		if((0 != start_upload_time) && ((tn_upload_interval + start_upload_time) > current_time))
  		{
  			waitingInterval = ((tn_upload_interval + start_upload_time) - current_time);
-@@ -1197,7 +1205,9 @@ void *ThumbnailUpload::doTNUpload()
+@@ -1217,7 +1225,9 @@ void *ThumbnailUpload::doTNUpload()
  			{
  				if(0 != start_upload_time)
  				{
@@ -310,7 +323,7 @@ index b875795..b778fc2 100644
  					while(0 < durationLeft)
  					{
  						if(NULL != ThumbnailUpload::getTNUploadInstance())
-@@ -1217,7 +1227,9 @@ void *ThumbnailUpload::doTNUpload()
+@@ -1237,7 +1247,9 @@ void *ThumbnailUpload::doTNUpload()
  							}
  						}
  						sleep(1);
@@ -320,7 +333,7 @@ index b875795..b778fc2 100644
  						durationLeft = waitingInterval + start_active_time - current_time;
  					}
  
-@@ -1238,10 +1250,10 @@ void *ThumbnailUpload::doTNUpload()
+@@ -1258,10 +1270,10 @@ void *ThumbnailUpload::doTNUpload()
  		if(term_flag) {
  			break;
  		}
@@ -333,7 +346,7 @@ index b875795..b778fc2 100644
  		if(NULL == ThumbnailUpload::getTNUploadInstance())
  		{
  			RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): Failed to get thumbnail instance!\n", __FILE__, __LINE__);
-@@ -1249,7 +1261,7 @@ void *ThumbnailUpload::doTNUpload()
+@@ -1269,7 +1281,7 @@ void *ThumbnailUpload::doTNUpload()
  			continue;
  		}
  
@@ -342,7 +355,7 @@ index b875795..b778fc2 100644
  		/* Check whether thumbnail upload is enabled */
  		if (true == tn_upload_enable)
  		{
-@@ -1327,6 +1339,7 @@ void *ThumbnailUpload::doTNUpload()
+@@ -1347,6 +1359,7 @@ void *ThumbnailUpload::doTNUpload()
                  {
  			 start_active_time = sc_linear_time(NULL);
                  }
@@ -351,10 +364,10 @@ index b875795..b778fc2 100644
  
  	return NULL;
 diff --git a/src/thumbnailUpload.h b/src/thumbnailUpload.h
-index a48ee76..aab16d4 100644
+index 90ef88c..dedb995 100644
 --- a/src/thumbnailUpload.h
 +++ b/src/thumbnailUpload.h
-@@ -20,8 +20,10 @@ extern "C" {
+@@ -40,8 +40,10 @@ extern "C" {
  #endif
  #include "dev_config.h"
  #include "polling_config.h"
@@ -365,3 +378,6 @@ index a48ee76..aab16d4 100644
  #ifdef USE_MFRLIB
  #include "mfrApi.h"
  #endif
+-- 
+2.22.0
+

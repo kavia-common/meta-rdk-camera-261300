@@ -1,8 +1,19 @@
+From b47bd7f3ad4fc7c90eedef6d887b13b9c7d196bd Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.c.chung@accenture.com>
+Date: Thu, 30 Jan 2020 11:00:25 +0000
+Subject: [PATCH] configmgr
+
+Change-Id: I2a2cf536b6b17e9d96e6b7dc2219f78551309c31
+---
+ config/src/polling/polling_config.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
 diff --git a/config/src/polling/polling_config.c b/config/src/polling/polling_config.c
-index 6cde141..f8427c6 100644
+index 9ea3ea9..e79449b 100644
 --- a/config/src/polling/polling_config.c
 +++ b/config/src/polling/polling_config.c
-@@ -1,8 +1,10 @@
+@@ -19,9 +19,11 @@
+ 
  #include "polling_config.h"
  
 +#ifndef RPI_BUILD
@@ -13,7 +24,7 @@ index 6cde141..f8427c6 100644
  #include "RFCConfigAPI.h"
  #include "RFCCommon.h"
  
-@@ -1453,6 +1455,7 @@ int writeUserCredentialInfo(usr_creds_info_t *crf)
+@@ -1472,6 +1474,7 @@ int writeUserCredentialInfo(usr_creds_info_t *crf)
          
          Rcrf = (usr_creds_info_t*)malloc (sizeof(usr_creds_info_t));
          //open system config
@@ -21,7 +32,7 @@ index 6cde141..f8427c6 100644
          fp = fopen(SYSTEM_CONF,"r");
          if (NULL != fp){
            retVal = PRO_GetStr(SEC_USER, USER_ADMIN_NAME, Rcrf->user_name, sizeof(Rcrf->user_name),fp);
-@@ -1555,6 +1558,7 @@ int polling_config_init()
+@@ -1574,6 +1577,7 @@ int polling_config_init()
  	polling_inited = TRUE;
  	//printf("\nPolling Inited\n");
  	return RDKC_SUCCESS;
@@ -29,3 +40,6 @@ index 6cde141..f8427c6 100644
  }
  
  int polling_config_exit()
+-- 
+2.22.0
+
