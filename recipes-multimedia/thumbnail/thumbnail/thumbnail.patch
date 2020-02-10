@@ -1,9 +1,9 @@
-From 5be2b2c2bc78308e7635694dc97cf8dc3faa9528 Mon Sep 17 00:00:00 2001
+From 42cbb01dcea2ab0e1e7e371d96f421b9b01e8ece Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Thu, 30 Jan 2020 11:14:52 +0000
+Date: Mon, 10 Feb 2020 10:19:26 +0000
 Subject: [PATCH] thumbnail
 
-Change-Id: Ib57a3831f5ca42b2d4ef0371137c51b5c641ce11
+Change-Id: I94a34e85e8c3c713d08bc4820141c0622bd2b7f0
 ---
  smart_thumbnail/smart_thumbnail.cpp          | 16 +++++---
  smart_thumbnail_cvr_lite/smart_thumbnail.cpp | 19 ++++++----
@@ -12,7 +12,7 @@ Change-Id: Ib57a3831f5ca42b2d4ef0371137c51b5c641ce11
  4 files changed, 50 insertions(+), 26 deletions(-)
 
 diff --git a/smart_thumbnail/smart_thumbnail.cpp b/smart_thumbnail/smart_thumbnail.cpp
-index 6c1e3d7..98764bd 100644
+index 4f9442c..aa50aa3 100644
 --- a/smart_thumbnail/smart_thumbnail.cpp
 +++ b/smart_thumbnail/smart_thumbnail.cpp
 @@ -157,6 +157,7 @@ STH_STATUS SmartThumbnail::init()
@@ -85,11 +85,11 @@ index 6c1e3d7..98764bd 100644
  	    cv::Size cropSize = getCropSize(unionBox, sTnWidth, sTnHeight);
  	    cv::Point2f allignedCenter =  alignCentroid(orgCenter, lHresRGBMat, cropSize);
 +#ifndef RPI_BUILD
- 	    getRectSubPix(lHresRGBMat, cropSize, allignedCenter, croppedObj); 
+ 	    getRectSubPix(lHresRGBMat, cropSize, allignedCenter, croppedObj);
 +#endif
+ 	    relativeBBox = getRelativeBoundingBox(unionBox, cropSize, allignedCenter);
  
  #if 0
- 	    // create cropped object
 diff --git a/smart_thumbnail_cvr_lite/smart_thumbnail.cpp b/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
 index cdc62e7..f9e738e 100644
 --- a/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
