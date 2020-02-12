@@ -1,15 +1,15 @@
-From 42cbb01dcea2ab0e1e7e371d96f421b9b01e8ece Mon Sep 17 00:00:00 2001
+From 2ca68dc7ff78d28caf0804357e27d16f7e35377e Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Mon, 10 Feb 2020 10:19:26 +0000
+Date: Wed, 12 Feb 2020 10:49:44 +0000
 Subject: [PATCH] thumbnail
 
-Change-Id: I94a34e85e8c3c713d08bc4820141c0622bd2b7f0
+Change-Id: Ic152a60ea8d96276c504b03d3e4ce527fe6d1191
 ---
- smart_thumbnail/smart_thumbnail.cpp          | 16 +++++---
- smart_thumbnail_cvr_lite/smart_thumbnail.cpp | 19 ++++++----
- src/thumbnailUpload.cpp                      | 39 +++++++++++++-------
- src/thumbnailUpload.h                        |  2 +
- 4 files changed, 50 insertions(+), 26 deletions(-)
+ smart_thumbnail/smart_thumbnail.cpp          | 16 +++++----
+ smart_thumbnail_cvr_lite/smart_thumbnail.cpp | 19 +++++++----
+ src/thumbnailUpload.cpp                      | 36 ++++++++++++++------
+ src/thumbnailUpload.h                        |  2 ++
+ 4 files changed, 50 insertions(+), 23 deletions(-)
 
 diff --git a/smart_thumbnail/smart_thumbnail.cpp b/smart_thumbnail/smart_thumbnail.cpp
 index 4f9442c..aa50aa3 100644
@@ -181,7 +181,7 @@ index cdc62e7..f9e738e 100644
  
  #ifdef USE_FILE_UPLOAD
 diff --git a/src/thumbnailUpload.cpp b/src/thumbnailUpload.cpp
-index 2bb731a..ba4587d 100644
+index 6fb820b..3d9c9cf 100644
 --- a/src/thumbnailUpload.cpp
 +++ b/src/thumbnailUpload.cpp
 @@ -163,10 +163,12 @@ int ThumbnailUpload::checkTNUploadfilelock(char *fname)
@@ -197,34 +197,23 @@ index 2bb731a..ba4587d 100644
                  }
                  unlink(fname);
                  return -2;
-@@ -221,7 +223,7 @@ bool ThumbnailUpload::getTNUploadProvAttr()
+@@ -221,6 +223,7 @@ bool ThumbnailUpload::getTNUploadProvAttr()
  {
  	bool ret = true;
- 	char json_prov_enabled[6] = {0};
--
+ 
 +#ifndef RPI_BUILD
  	if(!liveCacheConf)
  	{
  		ret = false;
-@@ -261,7 +263,6 @@ bool ThumbnailUpload::getTNUploadProvAttr()
- 		ret = false;
- 		return ret;
-         }
--
- 	/* Check if RFC configuration file exists */
-         if(RDKC_SUCCESS == IsRFCFileAvailable((char*)RFC_FILE))
-         {	
-@@ -314,8 +315,8 @@ bool ThumbnailUpload::getTNUploadProvAttr()
- 	polling_config_exit();
+@@ -258,6 +261,7 @@ bool ThumbnailUpload::getTNUploadProvAttr()
+ 	RDK_LOG(RDK_LOG_INFO ,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): Thumbnail Configuration: URL %s, enable %d\n", __FILE__, __LINE__, tn_upload_server_url, json_prov_tn_upload_enabled);
  
- 	RDK_LOG(RDK_LOG_INFO ,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): Thumbnail Configuration: URL %s, %s %s, enabled %d\n", __FILE__, __LINE__, tn_upload_server_url, RFC_JSON_FLAG, json_prov_enabled, json_prov_tn_upload_enabled);
--
  	return ret;
 +#endif
  }
  
- /** @description: This function is to get thumbnail upload attribute via RFC
-@@ -410,7 +411,7 @@ ThumbnailUpload *ThumbnailUpload::getTNUploadInstance()
+ 
+@@ -283,7 +287,7 @@ ThumbnailUpload *ThumbnailUpload::getTNUploadInstance()
          int ret1 = getCameraVersionNum(ver_num);
          if (ret1 == RDKC_FAILURE)
  		RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): ERROR in reading camera version num\n", __FILE__, __LINE__);
@@ -233,7 +222,7 @@ index 2bb731a..ba4587d 100644
  	unsigned char macaddr[MAC_ADDR_LEN];
  
  	if (0 == get_mac_address(macaddr)) {
-@@ -421,7 +422,7 @@ ThumbnailUpload *ThumbnailUpload::getTNUploadInstance()
+@@ -294,7 +298,7 @@ ThumbnailUpload *ThumbnailUpload::getTNUploadInstance()
  		RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): ERROR in reading camera mac address\n", __FILE__, __LINE__);
  		strcpy(mac_string,"No MACADDR");
  	}
@@ -242,7 +231,7 @@ index 2bb731a..ba4587d 100644
  	return thumbnailUpload;
  }
  
-@@ -471,9 +472,9 @@ void ThumbnailUpload::setActiveInterval(void)
+@@ -344,9 +348,9 @@ void ThumbnailUpload::setActiveInterval(void)
  	char  duration[THUMBNAIL_UPLOAD_PARAM_MAX_LENGTH];
  	char* thumbnail_upload_interval_value = NULL ;
  	char* duration_value = NULL;
@@ -254,7 +243,7 @@ index 2bb731a..ba4587d 100644
    	// Reset the upload count only if the mode moves from passive to active.
  	if(false == isActiveInterval) {
  	        RDK_LOG(RDK_LOG_DEBUG,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): Moving to Active mode. Resetting the Upload Count to 0\n", __FILE__, __LINE__);
-@@ -531,7 +532,9 @@ int ThumbnailUpload::updateActiveUploadDuration()
+@@ -404,7 +408,9 @@ int ThumbnailUpload::updateActiveUploadDuration()
          int ret = RDKC_SUCCESS;
  	int uploadDuration = 0;
  	char* duration_value = NULL;
@@ -264,15 +253,15 @@ index 2bb731a..ba4587d 100644
  	uploadDuration = activeUploadDuration - currentTime;
  
  	duration = (char*)malloc(SIZE);
-@@ -656,6 +659,7 @@ void ThumbnailUpload::getTNUploadAttr()
- 		}
+@@ -459,6 +465,7 @@ void ThumbnailUpload::getTNUploadAttr()
+ 	RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.THUMBNAILUPLOAD","%s: %d: json_prov_tn_upload_enabled = %d Thumbnail Upload parameters : URL = %s, Interval = %d, Enabled = %s\n"
+ 		, __FILE__, __LINE__,json_prov_tn_upload_enabled, tn_upload_server_url, tn_upload_interval, tn_upload_enable ? "true":"false");
  
- 	}
 +#ifndef RPI_BUILD
- 	else {
- 		if(RDKC_SUCCESS != polling_config_init()) {
- 			RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): polling config init failure.\n", __FILE__, __LINE__);
-@@ -686,7 +690,7 @@ void ThumbnailUpload::getTNUploadAttr()
+ 	if(RDKC_SUCCESS != polling_config_init()) {
+ 		RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): polling config init failure.\n", __FILE__, __LINE__);
+ 	} else {
+@@ -488,7 +495,7 @@ void ThumbnailUpload::getTNUploadAttr()
  			polling_config_exit();
  		}
  	}
@@ -281,7 +270,7 @@ index 2bb731a..ba4587d 100644
  	memset(thumbnail_upload_interval,0,THUMBNAIL_UPLOAD_PARAM_MAX_LENGTH);
  	if(RDKC_SUCCESS != rdkc_get_user_setting((isActiveInterval ? THUMBNAIL_UPLOAD_ACTIVE_INTERVAL:THUMBNAIL_UPLOAD_PASSIVE_INTERVAL), thumbnail_upload_interval))
  	{
-@@ -892,7 +896,9 @@ int ThumbnailUpload::uploadThumbnailImage()
+@@ -694,7 +701,9 @@ int ThumbnailUpload::uploadThumbnailImage()
  	int file_len = 0;
  	struct stat file_stat;
  	char pack_head[THUMBNAIL_UPLOAD_SEND_LEN+1];
@@ -291,7 +280,7 @@ index 2bb731a..ba4587d 100644
  	char url_string[THUMBNAIL_UPLOAD_PARAM_MAX_LENGTH+1];
  	long response_code = 0;
  	int ret_jpeg = 0;
-@@ -1022,8 +1028,9 @@ int ThumbnailUpload::uploadThumbnailImage()
+@@ -811,8 +820,9 @@ int ThumbnailUpload::uploadThumbnailImage()
           	RDK_LOG( RDK_LOG_INFO,"LOG.RDK.THUMBNAILUPLOAD","%s(%d):GET ModelName failed : %d\n", __FILE__, __LINE__);
          }
  #else
@@ -302,7 +291,7 @@ index 2bb731a..ba4587d 100644
  #endif
  	http_client->addHeader( "User-Agent", pack_head);
  
-@@ -1206,8 +1213,9 @@ void *ThumbnailUpload::doTNUpload()
+@@ -943,8 +953,9 @@ void *ThumbnailUpload::doTNUpload()
  
  		//Getting Upload Attribute
  		ThumbnailUpload::getTNUploadInstance()->getTNUploadAttr();
@@ -313,7 +302,7 @@ index 2bb731a..ba4587d 100644
  		if((0 != start_upload_time) && ((tn_upload_interval + start_upload_time) > current_time))
  		{
  			waitingInterval = ((tn_upload_interval + start_upload_time) - current_time);
-@@ -1217,7 +1225,9 @@ void *ThumbnailUpload::doTNUpload()
+@@ -954,7 +965,9 @@ void *ThumbnailUpload::doTNUpload()
  			{
  				if(0 != start_upload_time)
  				{
@@ -323,7 +312,7 @@ index 2bb731a..ba4587d 100644
  					while(0 < durationLeft)
  					{
  						if(NULL != ThumbnailUpload::getTNUploadInstance())
-@@ -1237,7 +1247,9 @@ void *ThumbnailUpload::doTNUpload()
+@@ -974,7 +987,9 @@ void *ThumbnailUpload::doTNUpload()
  							}
  						}
  						sleep(1);
@@ -333,7 +322,7 @@ index 2bb731a..ba4587d 100644
  						durationLeft = waitingInterval + start_active_time - current_time;
  					}
  
-@@ -1258,10 +1270,10 @@ void *ThumbnailUpload::doTNUpload()
+@@ -995,10 +1010,10 @@ void *ThumbnailUpload::doTNUpload()
  		if(term_flag) {
  			break;
  		}
@@ -346,7 +335,7 @@ index 2bb731a..ba4587d 100644
  		if(NULL == ThumbnailUpload::getTNUploadInstance())
  		{
  			RDK_LOG( RDK_LOG_ERROR,"LOG.RDK.THUMBNAILUPLOAD","%s(%d): Failed to get thumbnail instance!\n", __FILE__, __LINE__);
-@@ -1269,7 +1281,7 @@ void *ThumbnailUpload::doTNUpload()
+@@ -1006,7 +1021,7 @@ void *ThumbnailUpload::doTNUpload()
  			continue;
  		}
  
@@ -355,7 +344,7 @@ index 2bb731a..ba4587d 100644
  		/* Check whether thumbnail upload is enabled */
  		if (true == tn_upload_enable)
  		{
-@@ -1347,6 +1359,7 @@ void *ThumbnailUpload::doTNUpload()
+@@ -1084,6 +1099,7 @@ void *ThumbnailUpload::doTNUpload()
                  {
  			 start_active_time = sc_linear_time(NULL);
                  }
@@ -364,7 +353,7 @@ index 2bb731a..ba4587d 100644
  
  	return NULL;
 diff --git a/src/thumbnailUpload.h b/src/thumbnailUpload.h
-index 90ef88c..dedb995 100644
+index 964d92e..3694cc4 100644
 --- a/src/thumbnailUpload.h
 +++ b/src/thumbnailUpload.h
 @@ -40,8 +40,10 @@ extern "C" {
