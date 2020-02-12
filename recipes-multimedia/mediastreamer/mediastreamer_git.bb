@@ -10,7 +10,8 @@
 
 SUMMARY = "This recipes is used to compile and install mediastreamer component"
 
-LICENSE = "CLOSED"
+LICENSE = "Apache-2.0"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=ac36d4e29a597ba2801ea166a234abdb"
 
 SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/mediastreamer/devices/rpi;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=mediastreamer \
           "

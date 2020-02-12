@@ -1,4 +1,4 @@
-#include "api3rdparty/gst_emsframe.h"
+#include "api3rdparty/gst_rmsframe.h"
 
 #ifdef RPI_BUILD
 #include <netinet/in.h>
@@ -189,7 +189,7 @@ int gst_ReadFrameData( GST_FrameInfo *frame_info )
 		frame_info->stream_type = stream_type;  // Video or Audio frame
 		frame_info->width = buffer_width;
 		frame_info->height = buffer_height;
-		if(FrameDebug) DEBUG("%s(%d): EMS frame data Read \n",__FILE__, __LINE__);
+		if(FrameDebug) DEBUG("%s(%d): RMS frame data Read \n",__FILE__, __LINE__);
 	}
 	else
 	{
@@ -271,7 +271,7 @@ int gst_InitFrame ( char *in_appName_Video, char *in_appName_Audio )
 	sockfd = getSocket();
 	pthread_create( &thread_id, NULL, UdpServer, NULL );
 
-	if(FrameDebug) INFO("%s(%d): Entering Gstreamer based emsframe enable...\n", __FILE__, __LINE__);
+	if(FrameDebug) INFO("%s(%d): Entering Gstreamer based rmsframe enable...\n", __FILE__, __LINE__);
 
 	strcpy(appName_Video, in_appName_Video);
 	strcpy(appName_Audio, in_appName_Audio);
@@ -349,7 +349,7 @@ int gst_InitFrame ( char *in_appName_Video, char *in_appName_Audio )
 		return -1;
 	}
 #endif
-	if(FrameDebug) DEBUG("%s(%d): Exiting Gstreamer based gstemsframe enabled...\n", __FILE__, __LINE__);
+	if(FrameDebug) DEBUG("%s(%d): Exiting Gstreamer based gstrmsframe enabled...\n", __FILE__, __LINE__);
 
 	return sockfd;
 }
@@ -398,7 +398,7 @@ int set_bufferParams ( int in_streamId_Video )
  */
 void *start_Video_Streaming( void *vargp )
 {
-	if(FrameDebug) DEBUG("%s(%d): Entering gstemsframe start streaming thread...\n",
+	if(FrameDebug) DEBUG("%s(%d): Entering gstrmsframe start streaming thread...\n",
 		__FILE__, __LINE__);
 
 l1: 	GstElement *souphttpsrc = NULL, *pipeline = NULL, *appsink = NULL;
@@ -455,7 +455,7 @@ l1: 	GstElement *souphttpsrc = NULL, *pipeline = NULL, *appsink = NULL;
                         appName_Video, format, dotimestamp, framerate );
 #endif
 
-	if(FrameDebug) INFO("%s(%d): gstemsframe Start request URL is: %s\n",__FILE__, __LINE__,startrequest);
+	if(FrameDebug) INFO("%s(%d): gstrmsframe Start request URL is: %s\n",__FILE__, __LINE__,startrequest);
 	g_object_set( G_OBJECT( souphttpsrc ), "location", startrequest, NULL );
 	g_object_set( G_OBJECT( souphttpsrc ), "is-live", TRUE, NULL );
 	g_object_set( G_OBJECT( souphttpsrc ), "blocksize", MAX_NAL_SIZE, NULL );
@@ -463,7 +463,7 @@ l1: 	GstElement *souphttpsrc = NULL, *pipeline = NULL, *appsink = NULL;
 	if(FrameDebug) DEBUG("%s(%d): gst_element_set_state\n",__FILE__, __LINE__);
 
         /* ToDo : If stream Id that is used is different than assumed (4) after startstream request,
-		  then get stream Id which is used by cam_stream server for EMS */
+		  then get stream Id which is used by cam_stream server for RMS */
         /*char getrequest[GST_ARRAYMAXSIZE] = { 0 };
 	char getresponse[GST_ARRAYMAXSIZE];
         getresponse[0] = '\0';
@@ -477,7 +477,7 @@ l1: 	GstElement *souphttpsrc = NULL, *pipeline = NULL, *appsink = NULL;
 
 	g_main_loop_run( loop );
 
-	if(FrameDebug) INFO("%s(%d): Exited from gstemsframe loop\n",__FILE__, __LINE__);
+	if(FrameDebug) INFO("%s(%d): Exited from gstrmsframe loop\n",__FILE__, __LINE__);
 	gst_element_set_state( appsink, GST_STATE_READY );
 	gst_element_set_state( souphttpsrc, GST_STATE_READY );
 	gst_element_set_state( appsink, GST_STATE_NULL );
@@ -521,7 +521,7 @@ l1: 	GstElement *souphttpsrc = NULL, *pipeline = NULL, *appsink = NULL;
  */
 void *start_Audio_Streaming( void *vargp )
 {
-	if(FrameDebug) DEBUG("%s(%d): Entering gstemsframe start audio streaming thread...\n",
+	if(FrameDebug) DEBUG("%s(%d): Entering gstrmsframe start audio streaming thread...\n",
 		__FILE__, __LINE__);
 
 	GstElement *souphttpsrc = NULL, *pipeline = NULL, *appsink = NULL;
@@ -560,7 +560,7 @@ void *start_Audio_Streaming( void *vargp )
                         "http://127.0.0.1:8085/startaudiostream&keyvalue=%d&format=%d&dotimestamp=%d&",
                         streamId_Audio, format, dotimestamp );
 
-	if(FrameDebug) INFO("%s(%d): gstemsframe Audio Start request URL is: %s\n",__FILE__, __LINE__,startrequest);
+	if(FrameDebug) INFO("%s(%d): gstrmsframe Audio Start request URL is: %s\n",__FILE__, __LINE__,startrequest);
 
 	g_object_set( G_OBJECT( souphttpsrc ), "location", startrequest, NULL );
 	g_object_set( G_OBJECT( souphttpsrc ), "is-live", TRUE, NULL );
@@ -571,7 +571,7 @@ void *start_Audio_Streaming( void *vargp )
 
 	g_main_loop_run( loop );
 
-	if(FrameDebug) INFO("%s(%d): Exited from gstemsframe Audio loop\n",__FILE__, __LINE__);
+	if(FrameDebug) INFO("%s(%d): Exited from gstrmsframe Audio loop\n",__FILE__, __LINE__);
 
 	gst_element_set_state( appsink, GST_STATE_READY );
 	gst_element_set_state( souphttpsrc, GST_STATE_READY );
@@ -618,7 +618,7 @@ int gst_TerminateFrame ( char *in_appName_Video, char *in_appName_Audio )
 {
 	gstTerminateFrame = 1;
 
-	if(FrameDebug) DEBUG("%s(%d): Entering Gstreamer based emsframe Disable...\n", __FILE__, __LINE__);
+	if(FrameDebug) DEBUG("%s(%d): Entering Gstreamer based rmsframe Disable...\n", __FILE__, __LINE__);
 
 	stop_Video_Streaming( in_appName_Video );
 

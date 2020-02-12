@@ -8,9 +8,10 @@
 # ============================================================================
 #
 
-SUMMARY = "This recipes is used to compile and install ems component"
+SUMMARY = "This recipes is used to compile and install usrsctplib component"
 
-LICENSE = "CLOSED"
+LICENSE = "BSD-3-Clause"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=6421ff5d2990e8986919dcec742b538c"
 
 SRCREV = "74af99458ee1e6be5f6f12d5f2d89a7dc68c666a"
 

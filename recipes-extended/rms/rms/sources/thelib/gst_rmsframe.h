@@ -1,5 +1,5 @@
-#ifndef __GST_EMSFRAME_H__
-#define __GST_EMSFRAME_H__
+#ifndef __GST_RMSFRAME_H__
+#define __GST_RMSFRAME_H__
 
 #include <stdlib.h>
 #include <stdint.h>
@@ -23,14 +23,14 @@
 #include "RFCConfigAPI.h"
 #include "RFCCommon.h"
 
-#define RFC_EMS 		"rfcVariable.ini"
+#define RFC_RMS 		"rfcVariable.ini"
 #define GST_FLAG		"RFC_ENABLE_RDKC_GST"
 #define TIMESTAMP_SIZE 		8
 #define RDKC_FAILURE		-1
 #define RDKC_SUCCESS 		0
 #define MAX_NAL_SIZE 		65536
-#define GST_EMS_APPNAME_VIDEO 	"ems_video_1"
-#define GST_EMS_APPNAME_AUDIO 	"ems_audio_1"
+#define GST_RMS_APPNAME_VIDEO 	"rms_video_1"
+#define GST_RMS_APPNAME_AUDIO 	"rms_audio_1"
 
 typedef struct GST_FrameInfo
 {

@@ -98,7 +98,7 @@ index adb1b1c..7db3491 100644
  #include <sys/stat.h>
  
 +#ifdef RPI_BUILD
-+#include "api3rdparty/gst_emsframe.h"
++#include "api3rdparty/gst_rmsframe.h"
 +#endif
 +
  #define DUMP_G711 0
@@ -165,7 +165,7 @@ index adb1b1c..7db3491 100644
  	FINEST("API initialized with: %s", STR(config.ToString()));
  
 +#ifdef RPI_BUILD
-+	//is_gst_enabled = IsGSTEnabledInRFC( (char*)RFC_EMS, (char*)GST_FLAG );
++	//is_gst_enabled = IsGSTEnabledInRFC( (char*)RFC_RMS, (char*)GST_FLAG );
 +	is_gst_enabled = RDKC_SUCCESS;
 +#endif/* RPI_BUILD */
 +
@@ -182,13 +182,13 @@ index adb1b1c..7db3491 100644
 +	else //GST is enabled in RFC
 +        {
 +#ifdef RPI_BUILD
-+                _streamFd = gst_InitFrame ( GST_EMS_APPNAME_VIDEO, GST_EMS_APPNAME_AUDIO );
++                _streamFd = gst_InitFrame ( GST_RMS_APPNAME_VIDEO, GST_RMS_APPNAME_AUDIO );
 +                if(_streamFd < 0)
 +                {
 +                        INFO("GST Frame Init FAILED!\n");
 +                        return false;
 +                }
-+                INFO("gst_InitFrame SUCCESS: AppNameVideo=%s, AppNameAudio=%s\n", GST_EMS_APPNAME_VIDEO, GST_EMS_APPNAME_AUDIO);
++                INFO("gst_InitFrame SUCCESS: AppNameVideo=%s, AppNameAudio=%s\n", GST_RMS_APPNAME_VIDEO, GST_RMS_APPNAME_AUDIO);
 +#endif
 +        }
 +
@@ -240,8 +240,8 @@ index adb1b1c..7db3491 100644
 +	else
 +	{
 +#ifdef RPI_BUILD
-+                INFO("Invoking gst_TerminateFrame AppNameVideo=%s, AppNameAudio=%s\n", GST_EMS_APPNAME_VIDEO, GST_EMS_APPNAME_AUDIO);
-+                gst_TerminateFrame( GST_EMS_APPNAME_VIDEO, GST_EMS_APPNAME_AUDIO );
++                INFO("Invoking gst_TerminateFrame AppNameVideo=%s, AppNameAudio=%s\n", GST_RMS_APPNAME_VIDEO, GST_RMS_APPNAME_AUDIO);
++                gst_TerminateFrame( GST_RMS_APPNAME_VIDEO, GST_RMS_APPNAME_AUDIO );
 +#endif
 +        }
 +

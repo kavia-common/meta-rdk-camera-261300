@@ -8,11 +8,12 @@
 # ============================================================================
 #
 
-SUMMARY = "This recipes is used to compile and install ems component"
+SUMMARY = "This recipes is used to compile and install rms component"
 
-LICENSE = "CLOSED"
+LICENSE = "Apache-2.0"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=d44c2a6e9343315acae75e4bb8d4d86d"
 
-SRC_URI = "git://${RDK_GIT}/rdk/components/cpc/ems/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=ems \
+SRC_URI = "git://${RDK_GIT}/rdk/components/cpc/ems/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=rms \
 	   file://CMakeLists.txt \
 	   file://sources \
 	   file://common.patch \
@@ -20,8 +21,8 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/cpc/ems/generic;protocol=${RDK_GIT_PR
 	   file://rdkcmediaserver.patch \
 	  "
 
-SRCREV_ems = "${AUTOREV}"
-SRCREV_FORMAT = "ems"
+SRCREV_rms = "${AUTOREV}"
+SRCREV_FORMAT = "rms"
 
 DEPENDS = "openssl luadev tinyxml usrsctplib httpclients-utility plugins"
 
@@ -43,8 +44,8 @@ cp ${WORKDIR}/sources/v4l2dumper/CMakeLists.txt ${S}/sources/v4l2dumper/
 }
 
 do_configure_prepend_rpi() {
-cp ${WORKDIR}/sources/thelib/gst_emsframe.h ${S}/sources/thelib/include/api3rdparty/
-cp ${WORKDIR}/sources/thelib/gst_emsframe.cpp ${S}/sources/thelib/src/api3rdparty/
+cp ${WORKDIR}/sources/thelib/gst_rmsframe.h ${S}/sources/thelib/include/api3rdparty/
+cp ${WORKDIR}/sources/thelib/gst_rmsframe.cpp ${S}/sources/thelib/src/api3rdparty/
 }
 
 inherit cmake coverity
