@@ -23,7 +23,7 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/cpc/ems/generic;protocol=${RDK_GIT_PR
 SRCREV_ems = "${AUTOREV}"
 SRCREV_FORMAT = "ems"
 
-DEPENDS = "openssl luadev tinyxml usrsctplib httpclients-utility"
+DEPENDS = "openssl luadev tinyxml usrsctplib httpclients-utility plugins"
 
 S = "${WORKDIR}/git"
 
