@@ -12,7 +12,7 @@
 SUMMARY = "Test Development Kit for RDKC stack"
 SECTION = "console/utils"
 
-LICENSE = "CLOSED"
+LICENSE = "Apache-2.0"
 
 SRCREV_tdkc = "${AUTOREV}"
 PV = "${RDK_RELEASE}+git${SRCPV}"
