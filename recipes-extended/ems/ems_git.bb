@@ -17,7 +17,7 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/cpc/ems/generic;protocol=${RDK_GIT_PR
 	   file://sources \
 	   file://common.patch \
 	   file://thelib.patch \
-	   file://crtmpserver.patch \
+	   file://rdkcmediaserver.patch \
 	  "
 
 SRCREV_ems = "${AUTOREV}"
@@ -34,8 +34,8 @@ cp ${WORKDIR}/sources/common/CMakeLists.txt ${S}/sources/common/
 cp ${WORKDIR}/sources/thelib/CMakeLists.txt ${S}/sources/thelib/
 cp ${WORKDIR}/sources/applications/CMakeLists.txt ${S}/sources/applications/
 cp ${WORKDIR}/sources/applications/lminterface/CMakeLists.txt ${S}/sources/applications/lminterface/
-cp ${WORKDIR}/sources/applications/evorouter/CMakeLists.txt ${S}/sources/applications/evorouter/
-cp ${WORKDIR}/sources/crtmpserver/CMakeLists.txt ${S}/sources/crtmpserver/
+cp ${WORKDIR}/sources/applications/rdkcrouter/CMakeLists.txt ${S}/sources/applications/rdkcrouter/
+cp ${WORKDIR}/sources/rdkcmediaserver/CMakeLists.txt ${S}/sources/rdkcmediaserver/
 cp ${WORKDIR}/sources/tests/CMakeLists.txt ${S}/sources/tests/
 cp ${WORKDIR}/sources/hlstool/CMakeLists.txt ${S}/sources/hlstool/
 cp ${WORKDIR}/sources/mp4writer/CMakeLists.txt ${S}/sources/mp4writer/
@@ -59,6 +59,6 @@ ALLOW_EMPTY_${PN} = "1"
 TARGET_CFLAGS_append_rpi += "-DRPI_BUILD"
 
 do_install_append() {
-    cp -r ${S}/builders/make2/CCdist/evostream/config ${D}${bindir}/evo/config
+    cp -r ${S}/builders/make2/CCdist/rms/config ${D}${bindir}/rms/config
 }
 

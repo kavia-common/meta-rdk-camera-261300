@@ -1,9 +1,14 @@
-From 704548c546582e6723ac824f10b92bccbd8e3624 Mon Sep 17 00:00:00 2001
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: Simon_Chung3@comcast.com
+
+From 66f358a647814d5064c7c653af00cf2cedc8e700 Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Thu, 30 Jan 2020 11:21:32 +0000
+Date: Fri, 20 Mar 2020 11:13:44 +0000
 Subject: [PATCH] common
 
-Change-Id: I5192ee60d7cf12c6cdc38049cd7ade440d710285
+Change-Id: I378340da69eaf87708ec3ee67ffcaa74bd72932d
 ---
  sources/common/include/utils/misc/linkedlist.h      | 4 ++--
  sources/common/include/utils/misc/socketaddress.h   | 4 ++++
@@ -12,10 +17,10 @@ Change-Id: I5192ee60d7cf12c6cdc38049cd7ade440d710285
  4 files changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/sources/common/include/utils/misc/linkedlist.h b/sources/common/include/utils/misc/linkedlist.h
-index 565a386..484b06d 100644
+index 1e27aa5..a7b6600 100644
 --- a/sources/common/include/utils/misc/linkedlist.h
 +++ b/sources/common/include/utils/misc/linkedlist.h
-@@ -67,7 +67,7 @@ public:
+@@ -62,7 +62,7 @@ public:
  	inline LinkedListNode<K, V> * AddHead(const K &key, const V &value) {
  		if (MAP_HAS1(_allNodes, key)) {
  #ifndef ANDROID
@@ -24,7 +29,7 @@ index 565a386..484b06d 100644
  #endif
  			return NULL;
  		}
-@@ -87,7 +87,7 @@ public:
+@@ -82,7 +82,7 @@ public:
  	inline LinkedListNode<K, V> * AddTail(const K &key, const V &value) {
  		if (MAP_HAS1(_allNodes, key)) {
  #ifndef ANDROID
@@ -34,10 +39,10 @@ index 565a386..484b06d 100644
  			return NULL;
  		}
 diff --git a/sources/common/include/utils/misc/socketaddress.h b/sources/common/include/utils/misc/socketaddress.h
-index 7accee5..5d06071 100644
+index 4c1c709..8672b52 100644
 --- a/sources/common/include/utils/misc/socketaddress.h
 +++ b/sources/common/include/utils/misc/socketaddress.h
-@@ -29,6 +29,10 @@
+@@ -24,6 +24,10 @@
  #ifndef _SOCKETADDRESS_H
  #define _SOCKETADDRESS_H
  
@@ -49,7 +54,7 @@ index 7accee5..5d06071 100644
    struct sockaddr sa;
    struct sockaddr_in s4;
 diff --git a/sources/common/src/utils/logging/apiloglocation.cpp b/sources/common/src/utils/logging/apiloglocation.cpp
-index 7dce094..fd0014e 100644
+index 0716190..18e79d9 100644
 --- a/sources/common/src/utils/logging/apiloglocation.cpp
 +++ b/sources/common/src/utils/logging/apiloglocation.cpp
 @@ -21,6 +21,7 @@
@@ -58,14 +63,14 @@ index 7dce094..fd0014e 100644
  #include "utils/logging/apiloglocation.h"
 +#include "utils/logging/logging.h"
  
- #define LOG_TAG "LOG.RDK.EVO"
+ #define LOG_TAG "LOG.RDK.RMS"
  
 diff --git a/sources/common/src/utils/misc/socketaddress.cpp b/sources/common/src/utils/misc/socketaddress.cpp
-index 30e21c9..84c1420 100644
+index 48a8281..1e04b9e 100644
 --- a/sources/common/src/utils/misc/socketaddress.cpp
 +++ b/sources/common/src/utils/misc/socketaddress.cpp
-@@ -26,6 +26,7 @@
- **/
+@@ -21,6 +21,7 @@
+ 
  
  #include "utils/misc/socketaddress.h"
 +#include "utils/misc/format.h"

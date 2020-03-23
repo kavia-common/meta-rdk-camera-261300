@@ -1,18 +1,23 @@
-From e4ea9bbeac8b37c579ead60b798a7113a91db421 Mon Sep 17 00:00:00 2001
-From: Simon Chung <simon.c.chung@accenture.com>
-Date: Thu, 30 Jan 2020 11:24:26 +0000
-Subject: [PATCH] crtmpserver
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: Simon_Chung3@comcast.com
 
-Change-Id: I5a6549edc5551aaac231d9a78c3df9dbdb6e6c3c
+From 0f1c87f51fefb0f9d2fabb1bc5aeadc71617486b Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.c.chung@accenture.com>
+Date: Fri, 20 Mar 2020 11:32:11 +0000
+Subject: [PATCH] rdkcmediaserver
+
+Change-Id: I5d522279778957a011f9b25dffca44a929d80605
 ---
- sources/crtmpserver/src/crtmpserver.cpp | 8 ++++++++
+ sources/rdkcmediaserver/src/rdkcmediaserver.cpp | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/sources/crtmpserver/src/crtmpserver.cpp b/sources/crtmpserver/src/crtmpserver.cpp
-index 74af061..3dd63b0 100644
---- a/sources/crtmpserver/src/crtmpserver.cpp
-+++ b/sources/crtmpserver/src/crtmpserver.cpp
-@@ -147,7 +147,9 @@ int startEvostreamms(int argc, const char **argv) {
+diff --git a/sources/rdkcmediaserver/src/rdkcmediaserver.cpp b/sources/rdkcmediaserver/src/rdkcmediaserver.cpp
+index ab687fc..330ee9e 100644
+--- a/sources/rdkcmediaserver/src/rdkcmediaserver.cpp
++++ b/sources/rdkcmediaserver/src/rdkcmediaserver.cpp
+@@ -141,7 +141,9 @@ int startRDKCMS(int argc, const char **argv) {
  #endif
  	//1. Pick up the startup parameters and hold them inside the running status
  	if (argc < 2) {
@@ -22,7 +27,7 @@ index 74af061..3dd63b0 100644
  		return -1;
  	}
  
-@@ -170,7 +172,9 @@ int startEvostreamms(int argc, const char **argv) {
+@@ -164,7 +166,9 @@ int startRDKCMS(int argc, const char **argv) {
  	}
  
  	if (configFile == "") {
@@ -32,7 +37,7 @@ index 74af061..3dd63b0 100644
  		return -1;
  	}
  
-@@ -650,6 +654,7 @@ void QuitSignalHandler(void) {
+@@ -644,6 +648,7 @@ void QuitSignalHandler(void) {
  }
  
  void PrintHelp() {
@@ -40,7 +45,7 @@ index 74af061..3dd63b0 100644
  	PRINTOUT("Usage: \n%s [OPTIONS] [config_file_path]\n\n", STR(gRs.commandLine["program"]));
  	PRINTOUT("OPTIONS:\n");
  	PRINTOUT("    --help\n");
-@@ -670,12 +675,15 @@ void PrintHelp() {
+@@ -664,12 +669,15 @@ void PrintHelp() {
  	PRINTOUT("    --pid=<pid_file>\n");
  	PRINTOUT("      Create PID file.\n");
  	PRINTOUT("      Works only if --daemon option is specified\n\n");

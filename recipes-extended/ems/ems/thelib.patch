@@ -1,19 +1,24 @@
-From be6feba28ea1ba1773df503ce3976e2d191c6314 Mon Sep 17 00:00:00 2001
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: Simon_Chung3@comcast.com
+
+From c1cf72c108d8ded4b0e8c5bb0c952ce12792b6b2 Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Thu, 30 Jan 2020 11:27:48 +0000
+Date: Fri, 20 Mar 2020 11:20:38 +0000
 Subject: [PATCH] thelib
 
-Change-Id: I14966e3c086675f83a145551441f2644b7c97457
+Change-Id: Ib5185871f0c8f6c0b518cfb1e82934067fec03bb
 ---
  .../thelib/include/api3rdparty/apiprotocol.h  |   2 +
- .../protocols/wrtc/wrtcappprotocolhandler.h   |  14 +-
+ .../protocols/wrtc/wrtcappprotocolhandler.h   |  17 +-
  .../thelib/include/streaming/xmlelements.h    |   2 +
  .../thelib/src/api3rdparty/apiprotocol.cpp    | 108 ++++++++++-
  .../src/api3rdparty/apiprotocolhandler.cpp    |   2 +
  .../rawmedia/streaming/innetrawstream.cpp     |   2 +
  .../protocols/wrtc/wrtcappprotocolhandler.cpp | 171 ++++++++++++++++++
  .../src/streaming/streamcapabilities.cpp      |   4 +-
- 8 files changed, 300 insertions(+), 5 deletions(-)
+ 8 files changed, 303 insertions(+), 5 deletions(-)
 
 diff --git a/sources/thelib/include/api3rdparty/apiprotocol.h b/sources/thelib/include/api3rdparty/apiprotocol.h
 index d6cda30..f136efa 100644
@@ -36,12 +41,12 @@ index d6cda30..f136efa 100644
  
  #endif	/* _APIPROTOCOL_H */
 diff --git a/sources/thelib/include/protocols/wrtc/wrtcappprotocolhandler.h b/sources/thelib/include/protocols/wrtc/wrtcappprotocolhandler.h
-index 145b3e4..375a3ed 100644
+index 4c31265..570fd44 100644
 --- a/sources/thelib/include/protocols/wrtc/wrtcappprotocolhandler.h
 +++ b/sources/thelib/include/protocols/wrtc/wrtcappprotocolhandler.h
-@@ -41,8 +41,11 @@ extern "C" {
- #endif
+@@ -42,8 +42,11 @@ extern "C" {
  
+ #ifdef RDKC
  #include "sysUtils.h"
 -#ifdef USE_MFRLIB
 +
@@ -52,11 +57,14 @@ index 145b3e4..375a3ed 100644
  #else
  #include "sc_model.h"
  #endif
-@@ -51,6 +54,15 @@ extern "C" {
+@@ -53,6 +56,18 @@ extern "C" {
  }
  #endif
  
 +#ifdef RPI_BUILD
++#define RDKC_FAILURE            -1
++#define RDKC_SUCCESS            0
++
 +#define FW_NAME_MAX_LENGTH      256
 +#define CAM_MAC_MAX_LENGTH      512
 +#define VER_NUM_MAX_LENGTH      128
@@ -69,10 +77,10 @@ index 145b3e4..375a3ed 100644
  	string deviceMAC;
  	string versionNo;
 diff --git a/sources/thelib/include/streaming/xmlelements.h b/sources/thelib/include/streaming/xmlelements.h
-index 1064f6f..29ddfd6 100644
+index 0391455..415092c 100644
 --- a/sources/thelib/include/streaming/xmlelements.h
 +++ b/sources/thelib/include/streaming/xmlelements.h
-@@ -32,6 +32,8 @@
+@@ -27,6 +27,8 @@
  #include "common.h"
  #endif
  
@@ -82,7 +90,7 @@ index 1064f6f..29ddfd6 100644
   * XmlElemets class is responsible for representing each xml element on the
   * manifest file. This class gets intantiated for each xml element/field and
 diff --git a/sources/thelib/src/api3rdparty/apiprotocol.cpp b/sources/thelib/src/api3rdparty/apiprotocol.cpp
-index c8ee38a..eef4691 100644
+index adb1b1c..7db3491 100644
 --- a/sources/thelib/src/api3rdparty/apiprotocol.cpp
 +++ b/sources/thelib/src/api3rdparty/apiprotocol.cpp
 @@ -26,6 +26,10 @@
@@ -312,10 +320,10 @@ index a782801..7e3374d 100644
  	
  }
 diff --git a/sources/thelib/src/protocols/rawmedia/streaming/innetrawstream.cpp b/sources/thelib/src/protocols/rawmedia/streaming/innetrawstream.cpp
-index 4f52fb8..1ef61ee 100644
+index 2eb3399..0a13be6 100644
 --- a/sources/thelib/src/protocols/rawmedia/streaming/innetrawstream.cpp
 +++ b/sources/thelib/src/protocols/rawmedia/streaming/innetrawstream.cpp
-@@ -273,9 +273,11 @@ void InNetRawStream::SetAudioConfig(uint64_t type, uint8_t *pConfigData, uint32_
+@@ -268,9 +268,11 @@ void InNetRawStream::SetAudioConfig(uint64_t type, uint8_t *pConfigData, uint32_
  		case CODEC_AUDIO_AAC:
  			_streamCaps.AddTrackAudioAAC(pConfigData, dataLength, true, this);
  			break;
@@ -328,7 +336,7 @@ index 4f52fb8..1ef61ee 100644
  			FATAL("Invalid audio codec type!");
  			break;
 diff --git a/sources/thelib/src/protocols/wrtc/wrtcappprotocolhandler.cpp b/sources/thelib/src/protocols/wrtc/wrtcappprotocolhandler.cpp
-index a31cb80..6443e61 100644
+index 5fec795..b1cf035 100644
 --- a/sources/thelib/src/protocols/wrtc/wrtcappprotocolhandler.cpp
 +++ b/sources/thelib/src/protocols/wrtc/wrtcappprotocolhandler.cpp
 @@ -29,6 +29,8 @@
@@ -340,7 +348,7 @@ index a31cb80..6443e61 100644
  map<uint32_t, BaseProtocol *> WrtcAppProtocolHandler::_instances;
  
  WrtcAppProtocolHandler::WrtcAppProtocolHandler(Variant &configuration)
-@@ -326,5 +328,174 @@ rtConnection WrtcAppProtocolHandler::GetRtSendMessageTag() {
+@@ -334,5 +336,174 @@ rtConnection WrtcAppProtocolHandler::GetRtSendMessageTag() {
  }
  #endif
  
@@ -516,10 +524,10 @@ index a31cb80..6443e61 100644
  #endif // HAS_PROTOCOL_WEBRTC
  
 diff --git a/sources/thelib/src/streaming/streamcapabilities.cpp b/sources/thelib/src/streaming/streamcapabilities.cpp
-index 20c8a40..3c4ae09 100644
+index fbe3d28..553f3ed 100644
 --- a/sources/thelib/src/streaming/streamcapabilities.cpp
 +++ b/sources/thelib/src/streaming/streamcapabilities.cpp
-@@ -36,7 +36,7 @@
+@@ -31,7 +31,7 @@
  
  #define CHECK_BA_LIMITS(name,length) \
  if(ba.AvailableBits()<length) { \
@@ -528,7 +536,7 @@ index 20c8a40..3c4ae09 100644
  		(uint32_t)length, ba.AvailableBits()); \
  	return false; \
  }
-@@ -51,7 +51,7 @@ if(ba.AvailableBits()<length) { \
+@@ -46,7 +46,7 @@ if(ba.AvailableBits()<length) { \
  { \
  	uint64_t ___value___=0; \
  	if(!ba.ReadExpGolomb(___value___)) { \

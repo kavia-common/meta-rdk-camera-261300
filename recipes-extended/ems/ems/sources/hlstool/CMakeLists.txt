@@ -10,12 +10,12 @@ INCLUDE_DIRECTORIES(
                         ${CMAKE_SOURCE_DIR}/sources/common/include
                         ${CMAKE_SOURCE_DIR}/sources/thelib/include
                         ${CMAKE_SOURCE_DIR}/sources/hlstool/include
-                        ${CMAKE_SOURCE_DIR}/sources/applications/evorouter/include )
+                        ${CMAKE_SOURCE_DIR}/sources/applications/rdkcrouter/include )
 
 ADD_EXECUTABLE(${PROJECT_NAME} ${SOURCES})
 
 TARGET_LINK_LIBRARIES(${PROJECT_NAME}
-	evorouter
+	rdkcrouter
 	thelib
 	common
 	tinyxml

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 2.6)
 find_package(Threads)
-PROJECT(evostreamms)
+PROJECT(rdkcmediaserver)
 
 #prepare the include directories
 INCLUDE_DIRECTORIES( 
@@ -16,7 +16,7 @@ ELSE(${LIB_TYPE} MATCHES "STATIC")
 ENDIF(${LIB_TYPE} MATCHES "STATIC")
 
 
-ADD_EXECUTABLE(${PROJECT_NAME} ${SOURCES_ROOT}/crtmpserver/src/crtmpserver.cpp)
+ADD_EXECUTABLE(${PROJECT_NAME} ${SOURCES_ROOT}/rdkcmediaserver/src/rdkcmediaserver.cpp)
 
 TARGET_LINK_LIBRARIES(${PROJECT_NAME}
 	${APPS_LIBS}
@@ -28,8 +28,8 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME}
 	crypto
 	dl
 	usrsctplib
-	evorouter
+	rdkcrouter
 )
 
-INSTALL(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin/evo/bin)
+INSTALL(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin/rms/bin)
 
