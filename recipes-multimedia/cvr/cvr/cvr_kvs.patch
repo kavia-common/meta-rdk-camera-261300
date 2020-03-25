@@ -1,20 +1,25 @@
-From 36fb4ba5cbfddcf0ba7eef022d4ab0c0cb67e5ea Mon Sep 17 00:00:00 2001
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: Simon_Chung3@comcast.com
+
+From 3b097153a4a3fcd1e7ce04538d2c4b2ccea980f7 Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Thu, 30 Jan 2020 10:52:02 +0000
+Date: Thu, 26 Mar 2020 10:29:52 +0000
 Subject: [PATCH] cvr_kvs
 
-Change-Id: Iccfbca20a9f3bc8976de5494df349f381382d987
+Change-Id: I8b00b0c2a637d92b42762f5b1b5b563e7ae58156
 ---
- kvs/core/cvr_daemon.cpp     | 5 ++++-
- kvs/core/cvr_daemon.h       | 6 +++++-
- kvs/upload/cvrUploadAPI.cpp | 6 ++++++
- kvs/upload/kvsupload.cpp    | 9 +++++++++
+ kvs/clipupload/core/cvr_daemon.cpp     | 5 ++++-
+ kvs/clipupload/core/cvr_daemon.h       | 6 +++++-
+ kvs/clipupload/upload/cvrUploadAPI.cpp | 6 ++++++
+ kvs/clipupload/upload/kvsupload.cpp    | 9 +++++++++
  4 files changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/kvs/core/cvr_daemon.cpp b/kvs/core/cvr_daemon.cpp
+diff --git a/kvs/clipupload/core/cvr_daemon.cpp b/kvs/clipupload/core/cvr_daemon.cpp
 index d9741de..bafacde 100644
---- a/kvs/core/cvr_daemon.cpp
-+++ b/kvs/core/cvr_daemon.cpp
+--- a/kvs/clipupload/core/cvr_daemon.cpp
++++ b/kvs/clipupload/core/cvr_daemon.cpp
 @@ -32,7 +32,7 @@ extern "C"{
  #define CVR_RESOLUTION                 "resolution"
  #endif
@@ -46,10 +51,10 @@ index d9741de..bafacde 100644
 +#endif
  	return 0;
  }
-diff --git a/kvs/core/cvr_daemon.h b/kvs/core/cvr_daemon.h
+diff --git a/kvs/clipupload/core/cvr_daemon.h b/kvs/clipupload/core/cvr_daemon.h
 index 1263af1..3cb0b41 100644
---- a/kvs/core/cvr_daemon.h
-+++ b/kvs/core/cvr_daemon.h
+--- a/kvs/clipupload/core/cvr_daemon.h
++++ b/kvs/clipupload/core/cvr_daemon.h
 @@ -60,10 +60,11 @@ extern "C"
  #endif
  
@@ -84,10 +89,10 @@ index 1263af1..3cb0b41 100644
  };
  #endif
 +#endif
-diff --git a/kvs/upload/cvrUploadAPI.cpp b/kvs/upload/cvrUploadAPI.cpp
+diff --git a/kvs/clipupload/upload/cvrUploadAPI.cpp b/kvs/clipupload/upload/cvrUploadAPI.cpp
 index b018b54..5e5245d 100644
---- a/kvs/upload/cvrUploadAPI.cpp
-+++ b/kvs/upload/cvrUploadAPI.cpp
+--- a/kvs/clipupload/upload/cvrUploadAPI.cpp
++++ b/kvs/clipupload/upload/cvrUploadAPI.cpp
 @@ -35,7 +35,9 @@
  #include "rtConnection.h"
  #include "rtLog.h"
@@ -128,10 +133,10 @@ index b018b54..5e5245d 100644
  }
  
  /**
-diff --git a/kvs/upload/kvsupload.cpp b/kvs/upload/kvsupload.cpp
-index d528515..331d721 100644
---- a/kvs/upload/kvsupload.cpp
-+++ b/kvs/upload/kvsupload.cpp
+diff --git a/kvs/clipupload/upload/kvsupload.cpp b/kvs/clipupload/upload/kvsupload.cpp
+index 6ea0901..c608fd0 100644
+--- a/kvs/clipupload/upload/kvsupload.cpp
++++ b/kvs/clipupload/upload/kvsupload.cpp
 @@ -24,21 +24,29 @@
  #include <stdlib.h>
  #include <string.h>

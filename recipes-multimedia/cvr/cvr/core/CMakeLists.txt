@@ -9,7 +9,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(PKG_gstreamer1 REQUIRED gstreamer-1.0)
 
 include_directories(${PKG_gstreamer1_INCLUDE_DIRS})
-include_directories("../upload")
+include_directories("../legacy/upload")
 
 ADD_DEFINITIONS(-DXFINITY_SUPPORT)
 ADD_DEFINITIONS(-D_SUPPORT_OBJECT_DETECTION_IV_)

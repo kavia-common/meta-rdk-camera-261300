@@ -1,18 +1,23 @@
-From 3f28572a9c4e55ef2b17c69330ef83ffb83911d3 Mon Sep 17 00:00:00 2001
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: Simon_Chung3@comcast.com
+
+From 0c5de4311791f8d1b4475795736eaef30d1f3591 Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Thu, 30 Jan 2020 10:49:21 +0000
+Date: Thu, 26 Mar 2020 10:22:15 +0000
 Subject: [PATCH] cvr_core
 
-Change-Id: I42d2816229aa87f29116a8b957c5def7f14d8fa5
+Change-Id: I0c3d551b306850c8fdee4abc4eecc6e2697f51e6
 ---
- core/cvr_daemon.cpp |  4 ++++
- core/cvr_daemon.h   | 14 +++++++++++++-
+ legacy/core/cvr_daemon.cpp |  4 ++++
+ legacy/core/cvr_daemon.h   | 14 +++++++++++++-
  2 files changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/core/cvr_daemon.cpp b/core/cvr_daemon.cpp
+diff --git a/legacy/core/cvr_daemon.cpp b/legacy/core/cvr_daemon.cpp
 index de186c5..ab07156 100644
---- a/core/cvr_daemon.cpp
-+++ b/core/cvr_daemon.cpp
+--- a/legacy/core/cvr_daemon.cpp
++++ b/legacy/core/cvr_daemon.cpp
 @@ -33,6 +33,7 @@ extern "C"{
  #define CVR_RESOLUTION 		"resolution"
  #endif
@@ -44,10 +49,10 @@ index de186c5..ab07156 100644
 +#endif
  	return 0;
  }
-diff --git a/core/cvr_daemon.h b/core/cvr_daemon.h
+diff --git a/legacy/core/cvr_daemon.h b/legacy/core/cvr_daemon.h
 index 9b6871b..e401bd9 100644
---- a/core/cvr_daemon.h
-+++ b/core/cvr_daemon.h
+--- a/legacy/core/cvr_daemon.h
++++ b/legacy/core/cvr_daemon.h
 @@ -44,10 +44,11 @@
  #include <list>
  #include <thread>

@@ -1,20 +1,25 @@
-From ead69c23247d09cf7fd1b3b379551dfca2bdc41c Mon Sep 17 00:00:00 2001
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: Simon_Chung3@comcast.com
+
+From c9615e640c1cee38ee407ecaea1d6b57d3509dbd Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Thu, 30 Jan 2020 10:42:30 +0000
+Date: Thu, 26 Mar 2020 10:33:42 +0000
 Subject: [PATCH] cvr_upload
 
-Change-Id: Ib3ec5f7ed5b14d8a2e6f08baa984c8d1420b66fd
+Change-Id: I0a649e3a8606eade332f12173444d4b1e5bd8787
 ---
- upload/cvrUpload.cpp    | 54 +++++++++++++++++++++++++++++++++++++++++
- upload/cvrUploadAPI.cpp |  3 +++
- upload/cvrUploadAPI.h   |  2 ++
- upload/cvrupload.h      | 19 ++++++++++++---
+ legacy/upload/cvrUpload.cpp    | 54 ++++++++++++++++++++++++++++++++++
+ legacy/upload/cvrUploadAPI.cpp |  3 ++
+ legacy/upload/cvrUploadAPI.h   |  2 ++
+ legacy/upload/cvrupload.h      | 19 ++++++++++--
  4 files changed, 75 insertions(+), 3 deletions(-)
 
-diff --git a/upload/cvrUpload.cpp b/upload/cvrUpload.cpp
+diff --git a/legacy/upload/cvrUpload.cpp b/legacy/upload/cvrUpload.cpp
 index 0a6884c..1b4db82 100644
---- a/upload/cvrUpload.cpp
-+++ b/upload/cvrUpload.cpp
+--- a/legacy/upload/cvrUpload.cpp
++++ b/legacy/upload/cvrUpload.cpp
 @@ -19,6 +19,16 @@
  ##########################################################################
  **/
@@ -229,10 +234,10 @@ index 0a6884c..1b4db82 100644
  			RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s(%d) Data has been sent %s and cvr time:%d secs\n",__FILE__, __LINE__, cvr_serv_conf->file_name, (current_time - start_upload_time)			);
  			notify_smt_TN(CVR_UPLOAD_OK, p_file_name);
  			ret = CVR_UPLOAD_OK;
-diff --git a/upload/cvrUploadAPI.cpp b/upload/cvrUploadAPI.cpp
+diff --git a/legacy/upload/cvrUploadAPI.cpp b/legacy/upload/cvrUploadAPI.cpp
 index 6b347b0..ed3b776 100644
---- a/upload/cvrUploadAPI.cpp
-+++ b/upload/cvrUploadAPI.cpp
+--- a/legacy/upload/cvrUploadAPI.cpp
++++ b/legacy/upload/cvrUploadAPI.cpp
 @@ -141,12 +141,15 @@ static void * CvrUploadThread(void* args)
                  //Uploading  data to the server.
                  ret = upload_cvr_clips(upload_params.fpath, upload_params.starttime, upload_params.endtime, upload_params.event_type, upload_params.event_datetime, upload_params.m_fpath, upload_params.motion_level_idx, upload_params.str_od_data, upload_params.va_engine_version, upload_params.smartTnEnabled);
@@ -249,10 +254,10 @@ index 6b347b0..ed3b776 100644
                          uploadfailcount = 0; //reset upon success
                  }
                  else {
-diff --git a/upload/cvrUploadAPI.h b/upload/cvrUploadAPI.h
+diff --git a/legacy/upload/cvrUploadAPI.h b/legacy/upload/cvrUploadAPI.h
 index ba80aa8..2d67889 100644
---- a/upload/cvrUploadAPI.h
-+++ b/upload/cvrUploadAPI.h
+--- a/legacy/upload/cvrUploadAPI.h
++++ b/legacy/upload/cvrUploadAPI.h
 @@ -25,7 +25,9 @@
  extern "C" {
  #endif
@@ -263,10 +268,10 @@ index ba80aa8..2d67889 100644
  
  	/* initialise cvr upload */
          int cvr_upload_init();
-diff --git a/upload/cvrupload.h b/upload/cvrupload.h
+diff --git a/legacy/upload/cvrupload.h b/legacy/upload/cvrupload.h
 index 1f80f75..c2cb74a 100644
---- a/upload/cvrupload.h
-+++ b/upload/cvrupload.h
+--- a/legacy/upload/cvrupload.h
++++ b/legacy/upload/cvrupload.h
 @@ -21,7 +21,6 @@
  #ifndef _CVR_UPLOAD_H_
  #define _CVR_UPLOAD_H_

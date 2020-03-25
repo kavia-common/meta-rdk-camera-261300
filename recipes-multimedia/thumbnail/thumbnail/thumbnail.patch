@@ -1,9 +1,14 @@
-From 2ca68dc7ff78d28caf0804357e27d16f7e35377e Mon Sep 17 00:00:00 2001
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: Simon_Chung3@comcast.com
+
+From 140c68ec0f40e7562283b2e188a87484729242cd Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Wed, 12 Feb 2020 10:49:44 +0000
+Date: Wed, 25 Mar 2020 12:25:45 +0000
 Subject: [PATCH] thumbnail
 
-Change-Id: Ic152a60ea8d96276c504b03d3e4ce527fe6d1191
+Change-Id: Ia9b26d7f6a5e42836c7421704dff33b72cbd31d5
 ---
  smart_thumbnail/smart_thumbnail.cpp          | 16 +++++----
  smart_thumbnail_cvr_lite/smart_thumbnail.cpp | 19 +++++++----
@@ -91,7 +96,7 @@ index 4f9442c..aa50aa3 100644
  
  #if 0
 diff --git a/smart_thumbnail_cvr_lite/smart_thumbnail.cpp b/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
-index cdc62e7..f9e738e 100644
+index 6cea4d9..1786ec3 100644
 --- a/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
 +++ b/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
 @@ -187,7 +187,7 @@ STH_STATUS SmartThumbnail::init()
@@ -165,12 +170,12 @@ index cdc62e7..f9e738e 100644
  	    cv::Size cropSize = getCropSize(unionBox, sTnWidth, sTnHeight);
  	    cv::Point2f allignedCenter =  alignCentroid(orgCenter, lHresRGBMat, cropSize);
 +#ifndef RPI_BUILD
- 	    getRectSubPix(lHresRGBMat, cropSize, allignedCenter, croppedObj); 
+ 	    getRectSubPix(lHresRGBMat, cropSize, allignedCenter, croppedObj);
 +#endif
+ 	    relativeBBox = getRelativeBoundingBox(unionBox, cropSize, allignedCenter);
  
  #if 0
- 	    // create cropped object
-@@ -394,7 +397,9 @@ STH_STATUS SmartThumbnail::createPayload()
+@@ -395,7 +398,9 @@ STH_STATUS SmartThumbnail::createPayload()
  	    payload.objFrame = resizedRGBMat.clone();
  #endif
              RDK_LOG( RDK_LOG_INFO,"LOG.RDK.SMARTTHUMBNAIL","%s(%d):Resized the cropped object frame.\n", __FILE__, __LINE__);

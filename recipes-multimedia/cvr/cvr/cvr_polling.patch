@@ -1,9 +1,14 @@
-From cc525553117642273fbc249a3241c96cd9ca2c75 Mon Sep 17 00:00:00 2001
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: Simon_Chung3@comcast.com
+
+From 1f4674caba614d25c2d14dab49d35dad1fb1f06f Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Thu, 30 Jan 2020 10:53:52 +0000
+Date: Thu, 26 Mar 2020 10:08:51 +0000
 Subject: [PATCH] cvr_polling
 
-Change-Id: I43c150e5d02eec81c5e3dead2364aa86771af454
+Change-Id: I42b1a9e98ccaf238015d8fa15ebb159507d8fa7c
 ---
  polling/xfinity_polling_config.cpp |  6 +++++-
  polling/xfinity_polling_config.h   | 13 +++++++++----

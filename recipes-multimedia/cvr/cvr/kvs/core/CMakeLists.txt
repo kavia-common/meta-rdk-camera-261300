@@ -3,7 +3,7 @@ PROJECT(cvr_daemon_kvs)
 
 FILE(GLOB_RECURSE SOURCES "${KVS_CORE_ROOT}/cvr_daemon.cpp" )
 
-include_directories("../upload")
+include_directories("../../../legacy/upload")
 
 ADD_DEFINITIONS(-DXFINITY_SUPPORT)
 ADD_DEFINITIONS(-DRPI_BUILD)

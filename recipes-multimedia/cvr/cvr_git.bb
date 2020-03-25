@@ -33,12 +33,12 @@ S = "${WORKDIR}/git"
 do_configure_prepend() {
 
 cp ${WORKDIR}/CMakeLists.txt ${S}
-cp ${WORKDIR}/upload/CMakeLists.txt ${S}/upload/
+cp ${WORKDIR}/upload/CMakeLists.txt ${S}/legacy/upload/
 cp ${WORKDIR}/polling/CMakeLists.txt ${S}/polling/
-cp ${WORKDIR}/core/CMakeLists.txt ${S}/core/
-cp ${WORKDIR}/kvs/CMakeLists.txt ${S}/kvs/
-cp ${WORKDIR}/kvs/upload/CMakeLists.txt ${S}/kvs/upload/
-cp ${WORKDIR}/kvs/core/CMakeLists.txt ${S}/kvs/core/
+cp ${WORKDIR}/core/CMakeLists.txt ${S}/legacy/core/
+cp ${WORKDIR}/kvs/CMakeLists.txt ${S}/kvs/clipupload
+cp ${WORKDIR}/kvs/upload/CMakeLists.txt ${S}/kvs/clipupload/upload/
+cp ${WORKDIR}/kvs/core/CMakeLists.txt ${S}/kvs/clipupload/core/
 
 }
 
