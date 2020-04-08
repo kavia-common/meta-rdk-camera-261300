@@ -3,21 +3,21 @@ License: Apache 2.0
 Upstream-Status: Pending
 Signed-off-by: Simon_Chung3@comcast.com
 
-From 140c68ec0f40e7562283b2e188a87484729242cd Mon Sep 17 00:00:00 2001
+From 46316ca4bb5786454ca3af53e5d093af050d2946 Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Wed, 25 Mar 2020 12:25:45 +0000
+Date: Wed, 8 Apr 2020 15:50:30 +0100
 Subject: [PATCH] thumbnail
 
-Change-Id: Ia9b26d7f6a5e42836c7421704dff33b72cbd31d5
+Change-Id: If8113aaa7aeec32e1b37a58e65ccb05e2758b6bc
 ---
  smart_thumbnail/smart_thumbnail.cpp          | 16 +++++----
- smart_thumbnail_cvr_lite/smart_thumbnail.cpp | 19 +++++++----
+ smart_thumbnail_cvr_lite/smart_thumbnail.cpp | 23 ++++++++-----
  src/thumbnailUpload.cpp                      | 36 ++++++++++++++------
  src/thumbnailUpload.h                        |  2 ++
- 4 files changed, 50 insertions(+), 23 deletions(-)
+ 4 files changed, 52 insertions(+), 25 deletions(-)
 
 diff --git a/smart_thumbnail/smart_thumbnail.cpp b/smart_thumbnail/smart_thumbnail.cpp
-index 4f9442c..aa50aa3 100644
+index d42d405..5e9de9c 100644
 --- a/smart_thumbnail/smart_thumbnail.cpp
 +++ b/smart_thumbnail/smart_thumbnail.cpp
 @@ -157,6 +157,7 @@ STH_STATUS SmartThumbnail::init()
@@ -96,7 +96,7 @@ index 4f9442c..aa50aa3 100644
  
  #if 0
 diff --git a/smart_thumbnail_cvr_lite/smart_thumbnail.cpp b/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
-index 6cea4d9..1786ec3 100644
+index 4b41be4..78a231b 100644
 --- a/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
 +++ b/smart_thumbnail_cvr_lite/smart_thumbnail.cpp
 @@ -187,7 +187,7 @@ STH_STATUS SmartThumbnail::init()
@@ -153,7 +153,25 @@ index 6cea4d9..1786ec3 100644
      while (retry) {
  	if (STH_SUCCESS != readEventConfig(eventsCfg)) {
       	    RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error reading EVENTS Config.\n", __FILE__, __LINE__);
-@@ -363,9 +363,10 @@ STH_STATUS SmartThumbnail::createPayload()
+@@ -350,7 +350,7 @@ int SmartThumbnail::getQuietInterval()
+ 		RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error allocating memory. Use existing quiet interval %d\n", __FILE__, __LINE__, quiet_interval);
+ 		return quiet_interval;
+ 	}
+-
++#ifndef RPI_BUILD
+ 	if (STH_SUCCESS != polling_config_init()) {
+ 		RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error initializing polling config. Use existing quiet interval %d\n", __FILE__, __LINE__, quiet_interval);
+ 		if (eventsCfg) {
+@@ -358,7 +358,7 @@ int SmartThumbnail::getQuietInterval()
+ 		}
+ 		return quiet_interval;
+ 	}
+-
++#endif
+ 	if (STH_SUCCESS != readEventConfig(eventsCfg)) {
+ 		RDK_LOG(RDK_LOG_ERROR,"LOG.RDK.SMARTTHUMBNAIL","%s(%d): Error reading EVENTS Config. Use existing quiet interval %d\n", __FILE__, __LINE__, quiet_interval);
+ 		return quiet_interval;
+@@ -421,9 +421,10 @@ STH_STATUS SmartThumbnail::createPayload()
  
  	    // matrix to store color image
  	    lHresRGBMat = cv::Mat(hres_y_height, hres_y_width, CV_8UC4);
@@ -165,7 +183,7 @@ index 6cea4d9..1786ec3 100644
  	    unionBox.x = smartThInst -> ofData.boundingBoxXOrd;
  	    unionBox.y = smartThInst -> ofData.boundingBoxYOrd;
  	    unionBox.width = smartThInst -> ofData.boundingBoxWidth;
-@@ -376,7 +377,9 @@ STH_STATUS SmartThumbnail::createPayload()
+@@ -434,7 +435,9 @@ STH_STATUS SmartThumbnail::createPayload()
  	    cv::Point2f orgCenter = getActualCentroid(unionBox);
  	    cv::Size cropSize = getCropSize(unionBox, sTnWidth, sTnHeight);
  	    cv::Point2f allignedCenter =  alignCentroid(orgCenter, lHresRGBMat, cropSize);
@@ -175,7 +193,7 @@ index 6cea4d9..1786ec3 100644
  	    relativeBBox = getRelativeBoundingBox(unionBox, cropSize, allignedCenter);
  
  #if 0
-@@ -395,7 +398,9 @@ STH_STATUS SmartThumbnail::createPayload()
+@@ -453,7 +456,9 @@ STH_STATUS SmartThumbnail::createPayload()
  	    payload.objFrame = resizedRGBMat.clone();
  #endif
              RDK_LOG( RDK_LOG_INFO,"LOG.RDK.SMARTTHUMBNAIL","%s(%d):Resized the cropped object frame.\n", __FILE__, __LINE__);
