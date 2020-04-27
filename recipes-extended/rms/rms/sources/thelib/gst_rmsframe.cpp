@@ -19,7 +19,7 @@
 
 #include "api3rdparty/gst_rmsframe.h"
 
-#ifdef RPI_BUILD
+#ifdef RMS_PLATFORM_RPI
 #include <netinet/in.h>
 #include "utils/logging/logging.h"
 #endif
@@ -451,7 +451,7 @@ l1: 	GstElement *souphttpsrc = NULL, *pipeline = NULL, *appsink = NULL;
 	StreamStartednStopped = 0;
 	g_signal_connect( appsink, "new-sample", G_CALLBACK( on_new_sample ),	NULL ); /* This API is called when frame is captured */
 
-#ifdef RPI_BUILD
+#ifdef RMS_PLATFORM_RPI
         /* Stream params with flags */
         int do_timestamp = 1;        /* timestamp required for Video */
         int framerate = 30;         /* Video framerate */
@@ -673,7 +673,7 @@ void stop_Video_Streaming( char *in_appName_Video )
 
 	stopresponse[0] = '\0';
 
-#ifdef RPI_BUILD
+#ifdef RMS_PLATFORM_RPI
 	sprintf( stoprequest,"http://127.0.0.1:8080/stopstream");
 #else
 	sprintf( stoprequest,"http://127.0.0.1:8085/stopstream&appname=%s&", in_appName_Video );

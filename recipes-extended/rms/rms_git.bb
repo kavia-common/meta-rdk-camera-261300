@@ -13,12 +13,10 @@ SUMMARY = "This recipes is used to compile and install rms component"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=d44c2a6e9343315acae75e4bb8d4d86d"
 
-SRC_URI = "git://${RDK_GIT}/rdk/components/cpc/ems/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=rms \
+SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/rms;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=rms \
 	   file://CMakeLists.txt \
 	   file://sources \
-	   file://common.patch \
-	   file://thelib.patch \
-	   file://rdkcmediaserver.patch \
+	   file://rms.patch;apply=no \
 	  "
 
 SRCREV_rms = "${AUTOREV}"
@@ -27,6 +25,8 @@ SRCREV_FORMAT = "rms"
 DEPENDS = "openssl luadev tinyxml usrsctplib httpclients-utility plugins"
 
 S = "${WORKDIR}/git"
+
+TARGET_CFLAGS_append = "-fpermissive"
 
 do_configure_prepend() {
 
@@ -48,6 +48,16 @@ cp ${WORKDIR}/sources/thelib/gst_rmsframe.h ${S}/sources/thelib/include/api3rdpa
 cp ${WORKDIR}/sources/thelib/gst_rmsframe.cpp ${S}/sources/thelib/src/api3rdparty/
 }
 
+do_rms_patches() {
+    cd ${S}
+    if [ ! -e patch_applied ]; then
+        patch -p1 < ${WORKDIR}/rms.patch
+        touch patch_applied
+    fi
+}
+
+addtask rms_patches after do_unpack before do_compile
+
 inherit cmake coverity
 
 INSANE_SKIP_${PN}-dev += "dev-elf"
@@ -57,9 +67,9 @@ FILES_${PN} += "/usr/*"
 
 ALLOW_EMPTY_${PN} = "1"
 
-TARGET_CFLAGS_append_rpi += "-DRPI_BUILD"
+TARGET_CFLAGS_append_rpi += "-DRMS_PLATFORM_RPI"
 
 do_install_append() {
-    cp -r ${S}/builders/make2/CCdist/rms/config ${D}${bindir}/rms/config
+    cp -r ${S}/builders/make2/CCdist/rms/config ${D}${prefix}/local/rms/config
 }
 

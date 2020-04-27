@@ -1,0 +1,38 @@
+Source: RDK Management
+License: Apache 2.0
+Upstream-Status: Pending
+Signed-off-by: savidha_elumalai@comcast.com
+
+From: SAVIDHA E <e.savidha@ltts.com>
+Date: Mon, 27 Apr 2020
+Subject: [PATCH] common
+
+--- git/sources/thelib/src/protocols/wrtc/wrtcsigprotocol.cpp	2020-05-28 10:43:58.000659348 +0000
++++ git1/sources/thelib/src/protocols/wrtc/wrtcsigprotocol.cpp	2020-05-28 10:48:45.862680140 +0000
+@@ -52,7 +52,7 @@
+ 	if (_counter >= (MAX_HEARTBEAT_CHECK-1)) {
+ 		if (_wrtcSigProtocol) {
+ 			// Send a message to the RRS to see if it receives it (debugging RDKC-2375)
+-			char * fmt = (char *)"5:1+::{\"name\":\"HBTimeout\",\"args\":[\"Heartbeat Time-out\",{\"RMS\":true}]}";
++			char * fmt = (char *)"5:1+::{\"name\":\"HBTimeout\",\"args\":[\"Heartbeat Time-out\",{\"EMS\":true}]}";
+ 			string hbto(fmt);
+ 			_wrtcSigProtocol->SendData(hbto, (char *)"Heartbeat Timeout");
+ 			INFO("Sending HBTimeout message to RRS");
+@@ -513,7 +513,7 @@
+ 				_pWrtc->SetClientId(clientId);
+ 			}
+ 			string rmsId = "";
+-			if (GetJsonString(msg, "rmsid", rmsId)) {
++			if (GetJsonString(msg, "emsid", rmsId)) {
+ 				INFO("RDKCMS Client ID:%s", STR(rmsId));
+ 				_pWrtc->SetRMSClientId(rmsId);
+ 			}
+@@ -892,7 +892,7 @@
+ 	_rrsRoomIndex = (uint64_t)getutctime();  // generate unique and incremental index parameter
+
+ 	// This is our Join Room string
+-	char * fmt = (char *)"5:1+::{\"name\":\"join\",\"args\":[\"%s\",{\"index\":%"PRIu64",\"RMS\":true,\"rmsToken\":\"%s\",\"capabilities\":\"%s\"}]}";
++	char * fmt = (char *)"5:1+::{\"name\":\"join\",\"args\":[\"%s\",{\"index\":%"PRIu64",\"EMS\":true,\"emsToken\":\"%s\",\"capabilities\":\"%s\"}]}";
+ 	string join = format(fmt, STR(_roomId), _rrsRoomIndex, STR(_rmsToken), STR(capabilities));
+
+ 	INFO("RDKCMS joining the RRS with index parameter as %"PRIu64"", _rrsRoomIndex);
