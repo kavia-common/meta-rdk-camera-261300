@@ -10,7 +10,8 @@
 
 SUMMARY = "This recipes is used to compile and install lua-dev component"
 
-LICENSE = "CLOSED"
+LICENSE = "MIT"
+LIC_FILES_CHKSUM = "file://lua.h;md5=4d005694d896524f5b8e62d4480de5bb"
 
 SRCREV = "297965244f074a93ceb23d6794439065d328a73e"
 

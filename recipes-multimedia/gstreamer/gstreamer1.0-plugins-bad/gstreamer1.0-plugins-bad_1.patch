@@ -1,3 +1,12 @@
+#----------------------------------------
+#Date: Aug 27, 2019 6:15 AM
+#From: I3c3bbe8fecbeeb657526b0203f52401cb7066e11
+#Subject: error in gstreamer plugins after supported gstreamer1.1.0g,
+#Source: RDK Management
+#License: LGPL-2.0
+#Upstream-Status: Merged
+#Signed-off-by: pnandy200 <pavan_nandyala3@comcast.com>
+#------------------------------------------
 --- gst-plugins-bad-1.10.4/ext/hls/gsthlsdemux.h	2019-08-16 13:59:10.328298662 +0000
 +++ gst-plugins-bad-1.10.4-modified/ext/hls/gsthlsdemux.h	2019-08-16 13:58:16.997698905 +0000
 @@ -101,7 +101,7 @@

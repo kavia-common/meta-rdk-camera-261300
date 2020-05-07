@@ -10,7 +10,8 @@
 
 SUMMARY = "This recipes is used to compile and install Tinyxml component"
 
-LICENSE = "CLOSED"
+LICENSE = "zlib"
+LIC_FILES_CHKSUM = "file://README.md;md5=9d53471f67b11fd14c7846a8ce806f7f"
 
 SRCREV = "e44849ee8106f4db09a1155b6ea8f54ed5ab468f"
 
