@@ -11,7 +11,7 @@
 SUMMARY = "This recipes is used to compile and install plugins component"
 
 LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=f7a36ed7bd638832a5aaab129f310f7a"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=64bddbc0a1bc6bc95e12a876435dd135"
 
 SRC_URI = "git://${RDK_GIT}/rdk/components/generic/plugins/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=plugins \
            file://CMakeLists.txt \

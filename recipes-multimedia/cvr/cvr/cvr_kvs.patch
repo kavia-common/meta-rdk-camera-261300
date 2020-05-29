@@ -3,33 +3,32 @@ License: Apache 2.0
 Upstream-Status: Pending
 Signed-off-by: Simon_Chung3@comcast.com
 
-From 6910bb10221e23fbf170f8cab3d360cb705a616f Mon Sep 17 00:00:00 2001
+From 9a8a6e79cf3cedc229850adba7ac56f4aa9122a0 Mon Sep 17 00:00:00 2001
 From: Simon Chung <simon.c.chung@accenture.com>
-Date: Wed, 8 Apr 2020 11:51:34 +0100
+Date: Thu, 4 Jun 2020 11:49:34 +0100
 Subject: [PATCH] cvr_kvs
 
-Change-Id: I1539d7af9e161b98a3ac5bb993c04c135a28e715
+Change-Id: I771628a8204b54d3dd88815a01b4fa1a9411d457
 ---
- kvs/clipupload/core/cvr_daemon.cpp     | 5 ++++-
+ kvs/clipupload/core/cvr_daemon.cpp     | 4 ++++
  kvs/clipupload/core/cvr_daemon.h       | 6 +++++-
  kvs/clipupload/upload/cvrUploadAPI.cpp | 6 ++++++
  kvs/clipupload/upload/kvsupload.cpp    | 9 +++++++++
- 4 files changed, 24 insertions(+), 2 deletions(-)
+ 4 files changed, 24 insertions(+), 1 deletion(-)
 
 diff --git a/kvs/clipupload/core/cvr_daemon.cpp b/kvs/clipupload/core/cvr_daemon.cpp
-index e39982a..b21e4ed 100644
+index 93585d9..d7b473c 100644
 --- a/kvs/clipupload/core/cvr_daemon.cpp
 +++ b/kvs/clipupload/core/cvr_daemon.cpp
-@@ -32,7 +32,7 @@ extern "C"{
+@@ -35,6 +35,7 @@ extern "C"{
  #define CVR_RESOLUTION                 "resolution"
  #endif
  
--
 +#ifndef RPI_BUILD
  int CVR::cvr_audio_status = CVR_AUDIO_UNKNOWN;
  vai_result_t CVR::vai_result_recved_rtmsg;
  vai_result_t CVR::vai_result_recved;
-@@ -2216,12 +2216,14 @@ void CVR::reload_config(int dummy)
+@@ -2253,12 +2254,14 @@ void CVR::reload_config(int dummy)
          CVR::reload_cvr_flag = 1;
          CVR::reload_cvr_config = 1;
  }
@@ -44,7 +43,7 @@ index e39982a..b21e4ed 100644
  
  #ifdef XFINITY_SUPPORT
          CloudRecorderConf CloudRecorderInfo;
-@@ -2264,5 +2266,6 @@ int main(int argc, char *argv[])
+@@ -2301,5 +2304,6 @@ int main(int argc, char *argv[])
  error_exit:
  	cvr_object.cvr_close(argv);
          RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVR","%s(%d): %s exit! - sigterm flag - %d \n", __FILE__, __LINE__, argv[0],CVR::term_flag);
@@ -52,7 +51,7 @@ index e39982a..b21e4ed 100644
  	return 0;
  }
 diff --git a/kvs/clipupload/core/cvr_daemon.h b/kvs/clipupload/core/cvr_daemon.h
-index 8f0cbf4..349266f 100644
+index a788051..8489275 100644
 --- a/kvs/clipupload/core/cvr_daemon.h
 +++ b/kvs/clipupload/core/cvr_daemon.h
 @@ -60,11 +60,12 @@ extern "C"
@@ -85,13 +84,13 @@ index 8f0cbf4..349266f 100644
  typedef enum cvr_clip_status
  {
  	CVR_CLIP_GEN_START = 0,
-@@ -332,3 +335,4 @@ class CVR {
+@@ -334,3 +337,4 @@ class CVR {
  
  };
  #endif
 +#endif
 diff --git a/kvs/clipupload/upload/cvrUploadAPI.cpp b/kvs/clipupload/upload/cvrUploadAPI.cpp
-index b018b54..5e5245d 100644
+index 89c59d1..d473024 100644
 --- a/kvs/clipupload/upload/cvrUploadAPI.cpp
 +++ b/kvs/clipupload/upload/cvrUploadAPI.cpp
 @@ -35,7 +35,9 @@
@@ -102,34 +101,36 @@ index b018b54..5e5245d 100644
  #include "event_config.h"   //EventType
 +#endif
  #include "kvsupload.h"
- 
- #define MAXSIZE			512
-@@ -208,6 +210,7 @@ static void PushMsg_kvs(cvr_upload_params_t msg)
+ #include "HttpClient.h"
+ #include "cJSON.h"
+@@ -295,6 +297,7 @@ static void PushMsg_kvs(cvr_upload_params_t msg)
   */
  static void * kvsUpload(void* args)
  {
 +#ifndef RPI_BUILD
-         cvr_upload_params_t upload_params;
- 	memset(&upload_params, 0, sizeof(cvr_upload_params_t));
-         pid_t pid = 0;
-@@ -307,11 +310,13 @@ static void * kvsUpload(void* args)
-                         } else if ( 0 == ret ) { //success
-                                 cvr_upload_retry = false;
-                                 RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s(%d): kvs_stream_play : upload success : %s\n", __FILE__, __LINE__, p_file_name);
-+                                #ifndef RPI_BUILD
-                                 if( upload_params.event_type == EVENT_TYPE_MOTION) {
- 					RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s(%d): kvs Upload Successful with Motion\n", __FUNCTION__, __LINE__);
- 				} else {
- 					RDK_LOG( RDK_LOG_INFO,"LOG.RDK.CVRUPLOAD","%s(%d): kvs Upload Successful without Motion\n", __FUNCTION__, __LINE__);
- 				}
-+                                #endif
-                         	notify_smt_TN(CVR_UPLOAD_OK, p_file_name);
-                         } else if ( 1 == ret ) { //content change
-                                 cvr_upload_retry = true;
-@@ -344,6 +349,7 @@ static void * kvsUpload(void* args)
-                         unlink(upload_params.fpath);
+     cvr_upload_params_t upload_params;
+     memset(&upload_params, 0, sizeof(cvr_upload_params_t));
+     pid_t pid = 0;
+@@ -416,6 +419,7 @@ static void * kvsUpload(void* args)
+             } else if ( 0 == ret ) { //success
+                 cvr_upload_retry = false;
+                 RDK_LOG( RDK_LOG_DEBUG,"LOG.RDK.CVRUPLOAD","%s(%d): kvs_stream_play : upload success : %s\n", __FILE__, __LINE__, p_file_name);
++                #ifndef RPI_BUILD
+                 if( upload_params.event_type == EVENT_TYPE_MOTION) {
+                     if(isstatuploadenabled) {
+                         kvsmotionCount++;
+@@ -428,6 +432,7 @@ static void * kvsUpload(void* args)
+                 if(isstatuploadenabled) {
+                     kvsnumClipPushSuccess++;
                  }
++                #endif
+                 notify_smt_TN(CVR_UPLOAD_OK, p_file_name);
+             } else if ( 1 == ret ) { //content change
+                 cvr_upload_retry = true;
+@@ -485,6 +490,7 @@ static void * kvsUpload(void* args)
+             clock_gettime(CLOCK_REALTIME, &cvrstatstartTime);
          }
+     }
 +#endif
  }
  
@@ -175,5 +176,5 @@ index 6ea0901..c608fd0 100644
 +#endif
  /************************************************* Wrapper api's end *************************************/
 -- 
-2.22.0
+2.26.2
 
