@@ -27,6 +27,8 @@ SRCREV_FORMAT = "thumbnail"
 
 S = "${WORKDIR}/git"
 
+TARGET_CFLAGS_append = "-fpermissive"
+
 do_configure_prepend() {
 
 cp ${WORKDIR}/CMakeLists.txt ${S}
