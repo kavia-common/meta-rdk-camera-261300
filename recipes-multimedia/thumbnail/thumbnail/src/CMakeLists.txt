@@ -37,6 +37,7 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME}
                       rdkloggers
                       configmgr
                       pthread
+                      secure_wrapper
                      )
 
 INSTALL(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin)

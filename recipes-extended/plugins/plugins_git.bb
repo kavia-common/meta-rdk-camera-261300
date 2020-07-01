@@ -15,7 +15,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=64bddbc0a1bc6bc95e12a876435dd135"
 
 SRC_URI = "git://${RDK_GIT}/rdk/components/generic/plugins/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=plugins \
            file://CMakeLists.txt \
-           file://plugins.patch \
           "
            
 SRCREV_plugins = "${AUTOREV}"
@@ -36,3 +35,5 @@ inherit cmake coverity
 FILES_${PN} += "/usr/*"
 
 ALLOW_EMPTY_${PN} = "1"
+
+TARGET_CFLAGS_append_rpi += "-DPLUGINS_PLATFORM_RPI"

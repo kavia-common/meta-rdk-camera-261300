@@ -11,7 +11,7 @@
 SUMMARY = "This recipes is used to compile and install rms component"
 
 LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=d44c2a6e9343315acae75e4bb8d4d86d"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=ae6150f078ea1c81960d0595a46a293a"
 
 SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/rms;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=rms \
 	   file://CMakeLists.txt \
@@ -25,8 +25,6 @@ SRCREV_FORMAT = "rms"
 DEPENDS = "openssl luadev tinyxml usrsctplib httpclients-utility plugins"
 
 S = "${WORKDIR}/git"
-
-TARGET_CFLAGS_append = "-fpermissive"
 
 do_configure_prepend() {
 

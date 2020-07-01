@@ -20,7 +20,8 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/thumbnail/generic;protoc
            file://src \
            file://thumbnail.patch \
           "
-DEPENDS = "configmgr httpclients-utility rdk-logger opencv rtmessage"
+DEPENDS = "configmgr httpclients-utility rdk-logger opencv rtmessage libsyswrapper"
+RDEPENDS_${PN} += "libsyswrapper"
 
 SRCREV_thumbnail= "${AUTOREV}"
 SRCREV_FORMAT = "thumbnail"

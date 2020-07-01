@@ -21,7 +21,8 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/generic/webpa-camera/generic;protocol
 SRCREV_webpacamera = "${AUTOREV}"
 SRCREV_webpa = "${AUTOREV}"
 
-DEPENDS = "rtmessage libparodus nopoll wdmp-c configmgr breakpad-wrapper"
+DEPENDS = "rtmessage libparodus nopoll wdmp-c configmgr breakpad-wrapper libsyswrapper"
+RDEPENDS_${PN} += "libsyswrapper"
 
 S = "${WORKDIR}/git"
 
