@@ -18,9 +18,8 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/thumbnail/generic;protoc
            file://smart_thumbnail \
            file://smart_thumbnail_cvr_lite \
            file://src \
-           file://thumbnail.patch \
           "
-DEPENDS = "configmgr httpclients-utility rdk-logger opencv rtmessage libsyswrapper"
+DEPENDS = "configmgr httpclients-utility rdk-logger opencv rtmessage libsyswrapper plugins"
 RDEPENDS_${PN} += "libsyswrapper"
 
 SRCREV_thumbnail= "${AUTOREV}"
@@ -48,4 +47,4 @@ FILES_${PN} += "/usr/*"
 
 ALLOW_EMPTY_${PN} = "1"
 
-
+TARGET_CFLAGS_append_rpi += "-DTHUMBNAIL_PLATFORM_RPI"

@@ -26,7 +26,6 @@ FILE(GLOB_RECURSE SOURCES "${THUMBNAIL_ROOT}/*.cpp" )
 
 INCLUDE_DIRECTORIES( "${THUMBNAIL_ROOT}/include" )
 
-ADD_DEFINITIONS(-DRPI_BUILD)
 ADD_DEFINITIONS(-DUSE_FILE_UPLOAD)
 
 ADD_EXECUTABLE(${PROJECT_NAME} ${SOURCES})
@@ -40,6 +39,8 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME}
                       pthread
                       opencv_core
                       opencv_imgcodecs
+		      opencv_imgproc
+		      plugins
                      )
 
 INSTALL(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin)
