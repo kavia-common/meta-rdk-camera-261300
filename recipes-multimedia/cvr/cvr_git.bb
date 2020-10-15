@@ -19,15 +19,11 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/generic/cvr/generic;protocol=${RDK_GI
            file://polling \
            file://core \
            file://kvs \
-           file://cvr_upload.patch \
-           file://cvr_polling.patch \
-           file://cvr_core.patch \
-           file://cvr_kvs.patch \
           "
 SRCREV_cvr = "${AUTOREV}"
 SRCREV_FORMAT = "cvr"
 
-DEPENDS = "plugins configmgr libsyswrapper"
+DEPENDS = "plugins configmgr libsyswrapper httpclients-utility"
 RDEPENDS_${PN} += "libsyswrapper"
 
 S = "${WORKDIR}/git"
@@ -45,6 +41,8 @@ cp ${WORKDIR}/kvs/core/CMakeLists.txt ${S}/kvs/clipupload/core/
 }
 
 inherit cmake coverity
+
+TARGET_CFLAGS_append_rpi += "-DCVR_PLATFORM_RPI"
 
 INSANE_SKIP_${PN}-dev += "dev-elf"
 
