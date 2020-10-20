@@ -23,7 +23,7 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/generic/cvr/generic;protocol=${RDK_GI
 SRCREV_cvr = "${AUTOREV}"
 SRCREV_FORMAT = "cvr"
 
-DEPENDS = "plugins configmgr libsyswrapper httpclients-utility"
+DEPENDS = "plugins configmgr libsyswrapper httpclients-utility kvs"
 RDEPENDS_${PN} += "libsyswrapper"
 
 S = "${WORKDIR}/git"
