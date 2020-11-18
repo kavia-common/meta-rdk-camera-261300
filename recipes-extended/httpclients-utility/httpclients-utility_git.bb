@@ -19,6 +19,7 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/httpClients/generic;prot
            file://httpclient \
            file://RFCConfig \
            file://dynamicLogging \
+       file://misc \
 	  "
 
 SRCREV_utility = "${AUTOREV}"
@@ -36,6 +37,7 @@ cp ${WORKDIR}/httpclient/CMakeLists.txt ${S}/httpclient/
 cp ${WORKDIR}/RFCConfig/CMakeLists.txt ${S}/RFCConfig/
 cp ${WORKDIR}/dynamicLogging/CMakeLists.txt ${S}/dynamicLogging/
 cp ${WORKDIR}/dynamicLogging/util/CMakeLists.txt ${S}/dynamicLogging/util/
+cp ${WORKDIR}/misc/CMakeLists.txt ${S}/misc/
 
 }
 
