@@ -19,7 +19,7 @@ SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/thumbnail/generic;protoc
            file://smart_thumbnail_cvr_lite \
            file://src \
           "
-DEPENDS = "configmgr httpclients-utility rdk-logger opencv rtmessage libsyswrapper plugins"
+DEPENDS = "configmgr httpclients-utility rdk-logger opencv rtmessage libsyswrapper plugins mongoose"
 RDEPENDS_${PN} += "libsyswrapper"
 
 SRCREV_thumbnail= "${AUTOREV}"
@@ -28,6 +28,11 @@ SRCREV_FORMAT = "thumbnail"
 S = "${WORKDIR}/git"
 
 TARGET_CFLAGS_append = "-fpermissive"
+
+TARGET_CFLAGS_append_dunfell = " \
+    -I${STAGING_INCDIR} \
+    -I${STAGING_INCDIR}/opencv4 \
+"
 
 do_configure_prepend() {
 
