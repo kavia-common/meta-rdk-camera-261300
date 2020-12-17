@@ -20,6 +20,7 @@ SRCREV_mediastreamer = "${AUTOREV}"
 SRCREV_FORMAT = "mediastreamer"
 
 DEPENDS = "mongoose gstreamer1.0 gstreamer1.0-plugins-base rdk-logger"
+RDEPENDS_${PN} += "mongoose"
 
 S = "${WORKDIR}/git"
 
