@@ -37,6 +37,7 @@ TARGET_LINK_LIBRARIES(${PROJECT_NAME}
                         trower-base64
                         wdmp-c
                         dataProvider
-			breakpadwrapper )
+			breakpadwrapper
+			rfcapi )
 
 INSTALL(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin)
