@@ -41,6 +41,7 @@ IF(${LIB_TYPE} MATCHES "SHARED")
 		crypto
 		pthread
 		rdkloggers
+		curl
 		)
 
 	INSTALL(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION ${RDKCMEDIASERVER_ROOT})
