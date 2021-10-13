@@ -3,7 +3,7 @@ SUMMARY = "This recipes is used to compile and install ledmgr for camera compone
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/ledmgr/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=ledmgr \
+SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/ledmgr;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=ledmgr \
            file://CMakeLists.txt \
           "
 

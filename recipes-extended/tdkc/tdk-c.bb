@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 SRCREV_tdkc = "${AUTOREV}"
 PV = "${RDK_RELEASE}+git${SRCPV}"
 
-SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/tdkc/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};destsuffix=git;name=tdkc"
+SRC_URI = "${CMF_GIT_ROOT}/rdkc/tools/tdkc;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git;name=tdkc"
 
 S = "${WORKDIR}/git"
 

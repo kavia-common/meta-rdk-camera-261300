@@ -3,7 +3,7 @@ SUMMARY = "This recipes is used to compile and install cvr  component"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=227fbf780b00d64b7b6c38c36b170b12"
 
-SRC_URI = "git://${RDK_GIT}/rdk/components/generic/cvr/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=cvr \
+SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/cvr;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=cvr \
            file://CMakeLists.txt \
            file://upload \
            file://polling \

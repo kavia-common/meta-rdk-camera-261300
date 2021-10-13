@@ -3,7 +3,7 @@ SUMMARY = "This recipes is used to compile and install configmgr component"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/configMgr/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=configmgr \
+SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/configMgr;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=configmgr \
            file://CMakeLists.txt \
           "
 

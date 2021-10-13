@@ -3,7 +3,7 @@ SUMMARY = "This recipes is used to compile and install thumbnail component"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-SRC_URI = "git://${RDK_GIT}/rdk/components/generic/rdkc/thumbnail/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=thumbnail \
+SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/thumbnail;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=thumbnail \
            file://CMakeLists.txt \
            file://smart_thumbnail \
            file://smart_thumbnail_cvr_lite \
