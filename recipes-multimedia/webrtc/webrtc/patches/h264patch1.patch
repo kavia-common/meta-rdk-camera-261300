@@ -1,0 +1,24 @@
+Date: Tue Feb 22, 2022 9:15 PM
+From: b885f096ba82ec4564fa1d09ebe2bcb06f9beb70 Jan 31, 2022 19:48:59
+Subject: REFPLTCAM-167: Bring up openwebrtc-m72 component in RDK-C.
+Reason for change: Adding H264 video formate.
+Source: COMCAST
+License: BSD-3-Clause
+Upstream-Status: Pending
+Signed-off-by: Shaik.Ebrahim <shaik_ebrahim@comcast.com>
+
+diff --git a/pc/jsepsessiondescription.cc b/pc/jsepsessiondescription.cc
+index 13d0743..4aa0cf0 100644
+--- a/pc/jsepsessiondescription.cc
++++ b/pc/jsepsessiondescription.cc
+@@ -92,8 +92,8 @@ void UpdateConnectionAddress(
+ 
+ }  // namespace
+ 
+-const int JsepSessionDescription::kDefaultVideoCodecId = 100;
+-const char JsepSessionDescription::kDefaultVideoCodecName[] = "VP8";
++const int JsepSessionDescription::kDefaultVideoCodecId = 127;
++const char JsepSessionDescription::kDefaultVideoCodecName[] = "H264";
+ 
+ // TODO(steveanton): Remove this default implementation once Chromium has been
+ // updated.

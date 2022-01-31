@@ -1,0 +1,48 @@
+Date: Tue Feb 22, 2022 9:15 PM
+From: b885f096ba82ec4564fa1d09ebe2bcb06f9beb70 Jan 31, 2022 19:48:59
+Subject: REFPLTCAM-167: Bring up openwebrtc-m72 component in RDK-C.
+Reason for change: For cross compilation adding custom RDK compilers.
+Source: COMCAST
+License: BSD-3-Clause
+Upstream-Status: Pending
+Signed-off-by: Shaik.Ebrahim <shaik_ebrahim@comcast.com>
+
+diff --git a/build/toolchain/linux/BUILD.gn b/build/toolchain/linux/BUILD.gn
+index 1b0f22059..2fd6309dc 100644
+--- a/build/toolchain/linux/BUILD.gn
++++ b/build/toolchain/linux/BUILD.gn
+@@ -6,7 +6,7 @@ import("//build/config/sysroot.gni")
+ import("//build/toolchain/gcc_toolchain.gni")
+ 
+ clang_toolchain("clang_arm") {
+-  toolprefix = "arm-linux-gnueabihf-"
++  toolprefix = "arm-rdk--linux-gnueabi-"
+   toolchain_args = {
+     current_cpu = "arm"
+     current_os = "linux"
+@@ -40,7 +40,7 @@ gcc_toolchain("arm64") {
+ }
+ 
+ gcc_toolchain("arm") {
+-  toolprefix = "arm-linux-gnueabihf-"
++  toolprefix = "arm-rdk-linux-gnueabi-"
+ 
+   cc = "${toolprefix}gcc"
+   cxx = "${toolprefix}g++"
+diff --git a/build/toolchain/wrapper_utils.pyc b/build/toolchain/wrapper_utils.pyc
+index b97f4432d..59bf02032 100644
+Binary files a/build/toolchain/wrapper_utils.pyc and b/build/toolchain/wrapper_utils.pyc differ
+diff --git a/rtc_base/physicalsocketserver.cc b/rtc_base/physicalsocketserver.cc
+index 4ad2857c0..5321731a4 100644
+--- a/rtc_base/physicalsocketserver.cc
++++ b/rtc_base/physicalsocketserver.cc
+@@ -70,7 +70,7 @@ typedef void* SockOptArg;
+ 
+ int64_t GetSocketRecvTimestamp(int socket) {
+   struct timeval tv_ioctl;
+-  int ret = ioctl(socket, SIOCGSTAMP, &tv_ioctl);
++  int ret = ioctl(socket, SIOCGSTAMP_OLD, &tv_ioctl);
+   if (ret != 0)
+     return -1;
+   int64_t timestamp =
+
