@@ -24,9 +24,10 @@ cp ${WORKDIR}/CMakeLists.txt ${S}
 cp ${WORKDIR}/upload/CMakeLists.txt ${S}/legacy/upload/
 cp ${WORKDIR}/polling/CMakeLists.txt ${S}/polling/
 cp ${WORKDIR}/core/CMakeLists.txt ${S}/legacy/core/
-cp ${WORKDIR}/kvs/CMakeLists.txt ${S}/kvs/clipupload
-cp ${WORKDIR}/kvs/upload/CMakeLists.txt ${S}/kvs/clipupload/upload/
-cp ${WORKDIR}/kvs/core/CMakeLists.txt ${S}/kvs/clipupload/core/
+cp ${WORKDIR}/kvs/clipupload/CMakeLists.txt ${S}/kvs/clipupload
+cp ${WORKDIR}/kvs/clipupload/upload/CMakeLists.txt ${S}/kvs/clipupload/upload/
+cp ${WORKDIR}/kvs/clipupload/core/CMakeLists.txt ${S}/kvs/clipupload/core/
+cp ${WORKDIR}/kvs/frameupload/CMakeLists.txt ${S}/kvs/frameupload/
 
 }
 
@@ -34,8 +35,12 @@ inherit cmake coverity
 
 TARGET_CFLAGS_append_rpi += "-DCVR_PLATFORM_RPI"
 
+TARGET_CFLAGS += "-fpermissive"
+
 INSANE_SKIP_${PN}-dev += "dev-elf"
 
 FILES_${PN} += "/usr/*"
 
 ALLOW_EMPTY_${PN} = "1"
+
+INSANE_SKIP_${PN} += "build-deps"

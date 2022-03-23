@@ -31,11 +31,6 @@ cp ${WORKDIR}/sources/mp4writer/CMakeLists.txt ${S}/sources/mp4writer/
 cp ${WORKDIR}/sources/v4l2dumper/CMakeLists.txt ${S}/sources/v4l2dumper/
 }
 
-do_configure_prepend_rpi() {
-cp ${WORKDIR}/sources/thelib/gst_rmsframe.h ${S}/sources/thelib/include/api3rdparty/
-cp ${WORKDIR}/sources/thelib/gst_rmsframe.cpp ${S}/sources/thelib/src/api3rdparty/
-}
-
 do_rms_patches() {
     cd ${S}
     if [ ! -e patch_applied ]; then

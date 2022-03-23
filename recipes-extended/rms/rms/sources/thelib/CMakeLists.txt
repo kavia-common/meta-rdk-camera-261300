@@ -83,9 +83,9 @@ IF(${LIB_TYPE} MATCHES "SHARED")
 		RFCConfig
 		)
 
-if (ENABLE_CMK_RMS_STREAM_WITH_PIPEWIRE)
+if (ENABLE_CMK_PIPEWIRE)
         TARGET_LINK_LIBRARIES(${PROJECT_NAME}
-                pipewire-0.3
+                pwstream
                 )
 endif()
 
