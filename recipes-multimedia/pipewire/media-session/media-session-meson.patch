@@ -1,0 +1,101 @@
+Source: RDK Management
+License: MIT
+Upstream-Status: Pending
+Signed-off-by: savidha_elumalai@comcast.com
+
+From: SAVIDHA E <e.savidha@ltts.com>
+Date: Fri, 06 May 2020
+Subject: [PATCH] common
+
+diff --git a/meson.build b/meson.build
+index e5f836293..a1868b22d 100644
+--- a/meson.build
++++ b/meson.build
+@@ -1,7 +1,7 @@
+ project('media-session', ['c'],
+   version : '0.4.1',
+   license : [ 'MIT', 'LGPL-2.1-or-later', 'GPL-2.0-only' ],
+-  meson_version : '>= 0.56.0',
++  meson_version : '>= 0.49.0',
+   default_options : [ 'warning_level=3',
+                       'c_std=gnu99',
+                       'b_pie=true',
+@@ -113,8 +113,8 @@ endif
+ 
+ conf_uninstalled = configuration_data()
+ conf_uninstalled.set('MESON', '')
+-conf_uninstalled.set('MESON_SOURCE_ROOT', meson.project_source_root())
+-conf_uninstalled.set('MESON_BUILD_ROOT', meson.project_build_root())
++conf_uninstalled.set('MESON_SOURCE_ROOT', meson.source_root())
++conf_uninstalled.set('MESON_BUILD_ROOT', meson.build_root())
+ 
+ ms_uninstalled = configure_file(
+   input : 'media-session-uninstalled.sh',
+@@ -131,7 +131,7 @@ media_session_uninstalled = custom_target('media-session-uninstalled',
+ 
+ run_target('media-session-uninstalled',
+            command : [media_session_uninstalled,
+-                      '-b@0@'.format(meson.project_build_root()),
++                      '-b@0@'.format(meson.build_root()),
+                       '-v@0@'.format(media_session_version)]
+ )
+ 
+diff --git a/meson_options.txt b/meson_options.txt
+index d25b03aea..7f06177ff 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -3,29 +3,29 @@ option('docdir',
+        description : 'Directory for installing documentation to (defaults to pipewire_datadir/doc/meson.project_name() )')
+ option('docs',
+        description: 'Build documentation',
+-       type: 'feature',
+-       value: 'disabled')
++       type: 'boolean',
++       value: 'false')
+ option('tests',
+        description: 'Build tests',
+-       type: 'feature',
+-       value: 'enabled',
++       type: 'boolean',
++       value: 'true',
+        yield : true)
+ option('installed_tests',
+        description: 'Install manual and automated test executables',
+-       type: 'feature',
+-       value: 'disabled')
++       type: 'boolean',
++       value: 'false')
+ option('systemd',
+        description: 'Enable systemd integration',
+-       type: 'feature',
+-       value: 'auto')
++       type: 'boolean',
++       value: 'true')
+ option('systemd-system-service',
+        description: 'Install systemd system service file',
+-       type: 'feature',
+-       value: 'disabled')
++       type: 'boolean',
++       value: 'false')
+ option('systemd-user-service',
+        description: 'Install systemd user service file (ignored without systemd)',
+-       type: 'feature',
+-       value: 'enabled')
++       type: 'boolean',
++       value: 'true')
+ option('systemd-user-unit-dir',
+        type : 'string',
+        description : 'Directory for user systemd units (defaults to /usr/lib/systemd/user)')
+diff --git a/systemd/meson.build b/systemd/meson.build
+index 89ad2f6dc..e8fca8c74 100644
+--- a/systemd/meson.build
++++ b/systemd/meson.build
+@@ -1,6 +1,6 @@
+-if not get_option('systemd-system-service').disabled()
++if not get_option('systemd-system-service')
+   subdir('system')
+ endif
+-if not get_option('systemd-user-service').disabled()
++if not get_option('systemd-user-service')
+   subdir('user')
+ endif
