@@ -8,6 +8,7 @@ SRCREV = "e49b2a0cca1d600756df3bdbc327da0768bc134c"
 SRC_URI = "git://github.com/rdkcteam/openwebrtc-m72;protocol=https;name=webrtc \
            file://patches \
            file://patches/0001_openwebrtc.patch \
+           file://patches/0002_openwebrtc_time_out_issue.patch \
            file://patches/72_camera.patch \
            file://patches/72_Server.patch \
            file://patches/h264patch1.patch \

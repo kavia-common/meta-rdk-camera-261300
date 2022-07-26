@@ -1,0 +1,45 @@
+Date: Tue July 26, 2022 12:17 PM
+From: dfd94a8bb07ea6970da6a20e8c19b409c7a4f78e Jan 31, 2022 19:48:59
+Subject: REFPLTCAM-218:Live streaming stops abruptly after playing 15 or more seconds of time in the mobile app.
+Reason for change: To continue live streaming.
+Source: COMCAST
+License: BSD-3-Clause
+Upstream-Status: Pending
+Signed-off-by: Shaik.Ebrahim <shaik_ebrahim@comcast.com>
+
+diff --git a/BUILD.gn b/BUILD.gn
+index 249094bdd..c380e6018 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -143,7 +143,9 @@ config("common_inherited_config") {
+     ]
+   }
+   if (is_linux) {
+-    defines += [ "WEBRTC_LINUX" ]
++    defines += [ "WEBRTC_LINUX",
++                 "RTC_PLATFORM_RPI", 
++    ]
+   }
+   if (is_mac) {
+     defines += [ "WEBRTC_MAC" ]
+diff --git a/examples/peerconnection/server/peer_channel.cc b/examples/peerconnection/server/peer_channel.cc
+index b23b7e04e..6d2f45206 100644
+--- a/examples/peerconnection/server/peer_channel.cc
++++ b/examples/peerconnection/server/peer_channel.cc
+@@ -284,6 +284,7 @@ void PeerChannel::OnClosing(DataSocket* ds) {
+ void PeerChannel::CheckForTimeout() {
+   for (Members::iterator i = members_.begin(); i != members_.end(); ++i) {
+     ChannelMember* m = (*i);
++#ifndef RTC_PLATFORM_RPI
+     if (m->TimedOut()) {
+       printf("Timeout: %s\n", m->name().c_str());
+       m->set_disconnected();
+@@ -295,6 +296,7 @@ void PeerChannel::CheckForTimeout() {
+       if (i == members_.end())
+         break;
+     }
++#endif
+   }
+ }
+
+ 
