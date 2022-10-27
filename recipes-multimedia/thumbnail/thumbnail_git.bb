@@ -9,7 +9,7 @@ SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/thumbnail;protocol=${CMF_G
            file://smart_thumbnail_cvr_lite \
            file://src \
           "
-DEPENDS = "configmgr httpclients-utility rdk-logger opencv rtmessage libsyswrapper plugins mongoose"
+DEPENDS = "configmgr httpclients-utility rdk-logger opencv rbus libsyswrapper plugins mongoose"
 RDEPENDS_${PN} += "libsyswrapper"
 
 SRCREV_thumbnail= "${AUTOREV}"

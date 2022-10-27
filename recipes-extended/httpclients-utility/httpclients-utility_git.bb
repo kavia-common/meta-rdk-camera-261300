@@ -15,9 +15,12 @@ SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/httpClients;protocol=${CMF
 SRCREV_utility = "${AUTOREV}"
 SRCREV_FORMAT = "utility"
 
-DEPENDS = "curl rdk-logger rtmessage"
+DEPENDS = "curl rdk-logger rbus"
 
 S = "${WORKDIR}/git"
+
+CFLAGS += "-I${STAGING_INCDIR}/rtmessage"
+CXXFLAGS += "-I${STAGING_INCDIR}/rtmessage"
 
 do_configure_prepend() {
 
