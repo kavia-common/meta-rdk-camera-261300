@@ -3,7 +3,6 @@ From: dfd94a8bb07ea6970da6a20e8c19b409c7a4f78e Jan 31, 2022 19:48:59
 Subject: REFPLTCAM-218:Live streaming stops abruptly after playing 15 or more seconds of time in the mobile app.
 Reason for change: To continue live streaming.
 Source: COMCAST
-License: BSD-3-Clause
 Upstream-Status: Pending
 Signed-off-by: Shaik.Ebrahim <shaik_ebrahim@comcast.com>
 

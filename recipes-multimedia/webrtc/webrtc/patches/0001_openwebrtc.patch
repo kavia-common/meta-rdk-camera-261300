@@ -3,7 +3,6 @@ From: b885f096ba82ec4564fa1d09ebe2bcb06f9beb70 Jan 31, 2022 19:48:59
 Subject: REFPLTCAM-167: Bring up openwebrtc-m72 component in RDK-C.
 Reason for change: For cross compilation adding custom RDK compilers.
 Source: COMCAST
-License: BSD-3-Clause
 Upstream-Status: Pending
 Signed-off-by: Shaik.Ebrahim <shaik_ebrahim@comcast.com>
 
