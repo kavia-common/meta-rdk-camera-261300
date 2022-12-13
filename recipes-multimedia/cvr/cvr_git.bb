@@ -13,10 +13,13 @@ SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/cvr;protocol=${CMF_GIT_PRO
 SRCREV_cvr = "${AUTOREV}"
 SRCREV_FORMAT = "cvr"
 
-DEPENDS = "plugins configmgr libsyswrapper httpclients-utility kvs"
+DEPENDS = "plugins configmgr libsyswrapper httpclients-utility kvs rbus"
 RDEPENDS_${PN} += "libsyswrapper"
 
 S = "${WORKDIR}/git"
+
+CFLAGS += "-I${STAGING_INCDIR}/rtmessage"
+CXXFLAGS += "-I${STAGING_INCDIR}/rtmessage"
 
 do_configure_prepend() {
 
