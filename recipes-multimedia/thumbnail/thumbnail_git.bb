@@ -22,6 +22,7 @@ TARGET_CFLAGS_append = "-fpermissive"
 TARGET_CFLAGS_append_dunfell = " \
     -I${STAGING_INCDIR} \
     -I${STAGING_INCDIR}/opencv4 \
+    -I${STAGING_INCDIR}/rtmessage \
 "
 
 do_configure_prepend() {
