@@ -1,0 +1,138 @@
+Source: RDK Management
+Upstream-Status: Pending
+Signed-off-by: MukeshkumarK <mukeshkumar.k1@ltts.com>
+
+From: MUKESH KUMAR K <mukeshkumar.k1@ltts.com>
+Date: Fri, 06 Jan 2023
+Subject: [PATCH] common
+
+diff --git a/lib/wp/meson.build b/lib/wp/meson.build
+index 9c7a90c3..1475e97b 100644
+--- a/lib/wp/meson.build
++++ b/lib/wp/meson.build
+@@ -113,7 +113,7 @@ wp_lib = library('wireplumber-' + wireplumber_api_version,
+   ],
+   install: true,
+   include_directories: wp_lib_include_dir,
+-  dependencies : [gobject_dep, gmodule_dep, gio_dep, pipewire_dep, libintl_dep],
++  dependencies : [gobject_dep, gmodule_dep, gio_dep, pipewire_dep],# libintl_dep],
+   soversion: wireplumber_so_version,
+   version: meson.project_version(),
+ )
+diff --git a/meson.build b/meson.build
+index d67f559f..6d6eedfa 100644
+--- a/meson.build
++++ b/meson.build
+@@ -1,7 +1,7 @@
+ project('wireplumber', ['c'],
+   version : '0.4.11',
+   license : 'MIT',
+-  meson_version : '>= 0.59.0',
++  meson_version : '>= 0.53.2',
+   default_options : [
+     'warning_level=1',
+     'buildtype=debugoptimized',
+@@ -42,7 +42,7 @@ spa_dep = dependency('libspa-0.2', version: '>= 0.2')
+ pipewire_dep = dependency('libpipewire-0.3', version: '>= 0.3.52')
+ mathlib = cc.find_library('m')
+ threads_dep = dependency('threads')
+-libintl_dep = dependency('intl')
++#libintl_dep = dependency('intl')
+ 
+ system_lua = get_option('system-lua')
+ if system_lua
+@@ -131,8 +131,8 @@ endif
+ 
+ conf_uninstalled = configuration_data()
+ conf_uninstalled.set('MESON', '')
+-conf_uninstalled.set('MESON_SOURCE_ROOT', meson.project_source_root())
+-conf_uninstalled.set('MESON_BUILD_ROOT', meson.project_build_root())
++conf_uninstalled.set('MESON_SOURCE_ROOT', meson.source_root())
++conf_uninstalled.set('MESON_BUILD_ROOT', meson.build_root())
+ 
+ wp_uninstalled = configure_file(
+   input : 'wp-uninstalled.sh',
+diff --git a/meson_options.txt b/meson_options.txt
+index 163757cc..3857a13e 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -2,7 +2,7 @@ option('introspection', type : 'feature', value : 'auto',
+        description : 'Generate gobject-introspection bindings')
+ option('doc', type : 'feature', value : 'auto',
+        description: 'Enable documentation.')
+-option('system-lua', type : 'boolean', value : 'false',
++option('system-lua', type : 'boolean', value : 'true',
+        description : 'Use lua from the system instead of the bundled one')
+ option('system-lua-version',
+        type: 'string', value : 'auto',
+diff --git a/modules/meson.build b/modules/meson.build
+index 4930bfae..34738c4b 100644
+--- a/modules/meson.build
++++ b/modules/meson.build
+@@ -134,7 +134,7 @@ shared_library(
+   c_args : [common_c_args, '-DG_LOG_DOMAIN="m-lua-scripting"'],
+   install : true,
+   install_dir : wireplumber_module_dir,
+-  dependencies : [wp_dep, pipewire_dep, wplua_dep, libintl_dep],
++  dependencies : [wp_dep, pipewire_dep, wplua_dep],# libintl_dep],
+ )
+ 
+ shared_library(
+diff --git a/src/config/bluetooth.lua.d/50-bluez-config.lua b/src/config/bluetooth.lua.d/50-bluez-config.lua
+index d5727d31..a983b3ac 100644
+--- a/src/config/bluetooth.lua.d/50-bluez-config.lua
++++ b/src/config/bluetooth.lua.d/50-bluez-config.lua
+@@ -43,7 +43,7 @@ bluez_monitor.properties = {
+   -- pipewire and wireplumber).
+   -- This requires access to the D-Bus user session; disable if you are running
+   -- a system-wide instance of wireplumber.
+-  ["with-logind"] = true,
++  ["with-logind"] = false,
+ }
+ 
+ bluez_monitor.rules = {
+diff --git a/src/config/main.lua.d/50-alsa-config.lua b/src/config/main.lua.d/50-alsa-config.lua
+index 059191c9..a345b2fd 100644
+--- a/src/config/main.lua.d/50-alsa-config.lua
++++ b/src/config/main.lua.d/50-alsa-config.lua
+@@ -10,7 +10,7 @@ alsa_monitor.properties = {
+   -- Reserve devices via org.freedesktop.ReserveDevice1 on D-Bus
+   -- Disable if you are running a system-wide instance, which
+   -- doesn't have access to the D-Bus user session
+-  ["alsa.reserve"] = true,
++  ["alsa.reserve"] = false,
+   --["alsa.reserve.priority"] = -20,
+   --["alsa.reserve.application-name"] = "WirePlumber",
+ 
+diff --git a/src/config/main.lua.d/50-default-access-config.lua b/src/config/main.lua.d/50-default-access-config.lua
+index 4ad3d57a..39d9a193 100644
+--- a/src/config/main.lua.d/50-default-access-config.lua
++++ b/src/config/main.lua.d/50-default-access-config.lua
+@@ -4,7 +4,7 @@ default_access.properties = {
+   -- Enable the use of the flatpak portal integration.
+   -- Disable if you are running a system-wide instance, which
+   -- doesn't have access to the D-Bus user session
+-  ["enable-flatpak-portal"] = true,
++  ["enable-flatpak-portal"] = false,
+ }
+ 
+ default_access.rules = {
+diff --git a/tests/meson.build b/tests/meson.build
+index 0e065682..a9ee435c 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -43,11 +43,11 @@ common_test_env = environment({
+ })
+ 
+ spa_plugindir = spa_dep.get_variable(
+-  pkgconfig: 'plugindir', internal: 'plugindir', default_value: '')
++  pkgconfig: 'plugindir')#, internal: 'plugindir', default_value: '')
+ pipewire_moduledir = pipewire_dep.get_variable(
+-  pkgconfig: 'moduledir', internal: 'moduledir', default_value: '')
++  pkgconfig: 'moduledir')#, internal: 'moduledir', default_value: '')
+ pipewire_confdatadir = pipewire_dep.get_variable(
+-  pkgconfig: 'confdatadir', internal: 'confdatadir', default_value: '')
++  pkgconfig: 'confdatadir')#, internal: 'confdatadir', default_value: '')
+ 
+ if spa_plugindir != ''
+   common_test_env.set('SPA_PLUGIN_DIR', spa_plugindir)
