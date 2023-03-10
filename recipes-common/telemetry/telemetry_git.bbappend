@@ -1,0 +1,3 @@
+LDFLAGS_remove = " \
+        -lbreakpadwrapper \
+        "
