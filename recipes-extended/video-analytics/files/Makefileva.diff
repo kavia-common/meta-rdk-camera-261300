@@ -1,0 +1,501 @@
+diff --git a/imagetools/Makefile b/imagetools/Makefile
+index b8a21c3..a0fa249 100755
+--- a/imagetools/Makefile
++++ b/imagetools/Makefile
+@@ -16,38 +16,46 @@
+ # SPDX-License-Identifier: Apache-2.0
+ ##########################################################################
+ 
+-#SUPPORT_MXML = yes
+-#USE_LIBXML := yes
+-include ${RDK_SOURCE_PATH}/AppsRule.mak
+-export PKG_CONFIG_PATH=$(RDK_PROJECT_ROOT_PATH)/opensource/lib/pkgconfig
++export PKG_CONFIG_PATH=$(STAGING_DIR_TARGET)/opensource/lib/pkgconfig
+ 
+ ENABLE_DIRECT_FRAME_READ := true
+ 
+ #Includes
+ INCPATH += $(RDK_SOURCE_PATH)/include
+-INCPATH += $(RDK_PROJECT_ROOT_PATH)/opensource/include
+-INCPATH += $(RDK_PROJECT_ROOT_PATH)/configMgr/include
+-INCPATH  += -I$(RDK_PROJECT_ROOT_PATH)/utility/misc/include
+-INCPATH += ${RDK_PROJECT_ROOT_PATH}/rdklogger/include
++INCPATH += $(STAGING_DIR_TARGET)/usr/include
++INCPATH += $(STAGING_DIR_TARGET)/opensource/include
++
++LDFLAGS += -L$(STAGING_DIR_TARGET)/usr/lib/
++LDFLAGS += -L$(STAGING_DIR_TARGET)/sdk/fsroot/src/amba/prebuild/third-party/armv8-a/mxml/usr/lib/
++LDFLAGS += -lmxml
++LDFLAGS += -lpthread -ldl
++LDFLAGS += -lrdkloggers -lconfigmanager -llog4c
+ 
+ ifeq ($(ENABLE_XSTREAMER), true)
+ $(info( '*************XSTREAMER ENABLED**************')
+ CFLAGS   += -D_HAS_XSTREAM_
+-INCPATH  += $(RDK_PROJECT_ROOT_PATH)/camera-hal/streamer
+-INCPATH  += $(RDK_PROJECT_ROOT_PATH)/camera-hal/streamer/xBroker
+-INCPATH  += $(RDK_PROJECT_ROOT_PATH)/camera-hal/streamer/xBroker/xConsumer
++INCPATH += $(STAGING_DIR_TARGET)/usr/include/streamer
++
++ifeq ($(XCAM_MODEL), XHB1)
++INCPATH += $(STAGING_DIR_TARGET)/usr/include/amba/include/arch_s5l
++endif
+ 
+-LDFLAGS  = -L$(RDK_PROJECT_ROOT_PATH)/sdk/fsroot/src/vendor/img/fs/shadow_root/usr/lib -lstreamerconsumer
++ifeq ($(XCAM_MODEL), XHC3)
++INCPATH += $(STAGING_DIR_TARGET)/usr/include/amba/include/arch_s2l
++endif
++
++INCPATH += $(STAGING_DIR_TARGET)/usr/include/amba/
++LDFLAGS += -lstreamerconsumer
+ 
+ ifeq ($(ENABLE_DIRECT_FRAME_READ), true)
+ $(info( '*************DIRECT READ FRAME ENABLED**************')
+ CFLAGS   += -D_DIRECT_FRAME_READ_
+-LDFLAGS  += -Wl,-rpath-link=$(RDK_PROJECT_ROOT_PATH)/sdk/fsroot/src/vendor/img/fs/shadow_root/usr/lib
++LDFLAGS  += -Wl,-rpath-link=$(STAGING_DIR_TARGET)/sdk/fsroot/src/vendor/img/fs/shadow_root/usr/lib
+ endif
+ 
+-#LDFLAGS  += -L$(RDK_PROJECT_ROOT_PATH)/opensource/lib -lcurl -lz
+-LDFLAGS  += -Wl,-rpath-link=$(RDK_PROJECT_ROOT_PATH)/opensource/lib
++LDFLAGS  += -Wl,-rpath-link=$(STAGING_DIR_TARGET)/opensource/lib
+ else
++# plugins NA for dbc
+ INCPATH += $(RDK_PROJECT_ROOT_PATH)/plugins
+ INCPATH += $(RDK_PROJECT_ROOT_PATH)/plugins/soc
+ LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/plugins/soc -lhalrtc
+@@ -71,60 +79,45 @@ endif
+ CFLAGS += $(addprefix -I, $(INCPATH))
+ CFLAGS += -g -fPIC -Wall
+ CFLAGS += `pkg-config --cflags opencv`
+-CFLAGS  += "-lrt"
+-CFLAGS += -DBREAKPAD
+-CFLAGS += -I$(RDK_PROJECT_ROOT_PATH)/breakpadwrap/
+-
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/breakpadwrap -lbreakpadwrap
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/configMgr/config/src -lconfigmanager
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/rdklogger/src/.libs/ -lrdkloggers
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/opensource/lib -llog4c
+-LDFLAGS += -L${PROJ_ROOT}/vendor/img/fs/shadow_root/usr/lib -lmxml
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/utility/misc/src/ -lmiscutils
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/video-analytics/imagetools/
+-ifeq ($(XCAM_MODEL), XHC3)
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/sdk/ -Wl,--no-as-needed -ldl -lpthread -Wl,-rpath-link=$(RDK_PROJECT_ROOT_PATH)/sdk/fsroot/ramdisk/usr/lib -L$(RDK_PROJECT_ROOT_PATH)/sdk/fsroot/ramdisk/usr/lib -L$(RDK_PROJECT_ROOT_PATH)/sdk/toolchain/linaro-armv7ahf-2019.02-gcc7.4/arm-linux-gnueabihf/libc/usr/lib -L$(RDK_PROJECT_ROOT_PATH)/utility/RFCConfig/src -lrfcconfig -pthread -fpermissive -fPIC
+-else
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/sdk/ -Wl,--no-as-needed -ldl -lpthread -Wl,-rpath-link=$(RDK_PROJECT_ROOT_PATH)/sdk/fsroot/ramdisk/usr/lib -L$(RDK_PROJECT_ROOT_PATH)/sdk/fsroot/ramdisk/usr/lib -L$(RDK_PROJECT_ROOT_PATH)/sdk/toolchain/linaro-armv7ahf-2014.12-gcc4.9/arm-linux-gnueabihf/libc/usr/lib -L$(RDK_PROJECT_ROOT_PATH)/utility/RFCConfig/src -lrfcconfig -pthread -fpermissive -fPIC
+-endif
+-
++CFLAGS += "-lrt"
++
++# TODO: Yocto [Start]
++# LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/video-analytics/imagetools/
++# ifeq ($(XCAM_MODEL), XHC3)
++# LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/sdk/toolchain/linaro-armv7ahf-2019.02-gcc7.4/arm-linux-gnueabihf/libc/usr/lib
++# else
++# LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/sdk/toolchain/linaro-armv7ahf-2014.12-gcc4.9/arm-linux-gnueabihf/libc/usr/lib
++# endif
++# TODO: Yocto [End]
++
++LDFLAGS += -lmiscutils -lrfcconfig
++LDFLAGS += -fpermissive -fPIC
+ LDFLAGS += `pkg-config --libs opencv`
+-LDFLAGS += -lpthread
+ LDFLAGS += -Wl,-unresolved-symbols=ignore-in-shared-libs
+ 
+ RM = rm -f
+ 
+ RELEASE_TARGET = libimagetools.so
+-DEBUG_TARGET = libimagetools_debug.so
+ TARGET =rdkc_snapshooter 
+ SRC = RdkCVAImageTools.cpp
+-TARGET_SRC=main.cpp 
++TARGET_SRC=main.cpp
++
+ RELEASE_LIB_OBJS = $(RELEASE_LIB_SRC:.cpp=.o)
+ OBJS_IMGTOOLS = $(SRC:.cpp=.o)
+ OBJ_TARGET = $(TARGET_SRC:.cpp=.o)
+-all: $(RELEASE_TARGET) $(DEBUG_TARGET) $(TARGET)install
++all: $(RELEASE_TARGET) $(TARGET)
+ 
+ $(RELEASE_TARGET): $(OBJS_IMGTOOLS)
+ 	$(CXX) $(LDFLAGS) $(CFLAGS) $^ -shared -o $(@)
+-	$(STRIP) $(RELEASE_TARGET)
+-
+-$(DEBUG_TARGET): $(OBJS_IMGTOOLS)
+-	$(CXX) $(LDFLAGS) $(CFLAGS) $^ -shared -o $(@)
+ 
+ $(TARGET): $(OBJ_TARGET)
+-	$(CXX) $(CFLAGS) -o $(@) $^ $(LIBS) $(LDFLAGS) -limagetools
+-	$(STRIP) $(TARGET)
++	$(CXX) $(CFLAGS) -o $(@) $^ $(LIBS) -L. $(LDFLAGS) -limagetools
++
+ %.o:%.cpp
+ 	$(CXX) -c $< $(CFLAGS)  -o $@
+ 
+-install:
+-	$(PLATFORM_BREAKPAD_BINARY) $(DEBUG_TARGET) > $(RELEASE_TARGET).sym
+-	sed -i "1s/$(DEBUG_TARGET)/$(RELEASE_TARGET)/" $(RELEASE_TARGET).sym
+-	mv -f $(RELEASE_TARGET).sym  $(PLATFORM_SYMBOL_PATH)
+-	echo "Debug symbol created for $(RELEASE_TARGET)"
+-
+ clean:
+-	-${RM} ${RELEASE_TARGET} $(DEBUG_TARGET) ${OBJS_IMGTOOLS}
++	-${RM} ${RELEASE_TARGET} ${OBJS_IMGTOOLS}
+ 
+ .PHONY: all clean
+ 
+diff --git a/src/Makefile b/src/Makefile
+index 1bfdba8..6575ec1 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -18,21 +18,25 @@
+ 
+ # include ${RDK_SOURCE_PATH}/AppsRule.mak
+ 
+-export PKG_CONFIG_PATH=$(RDK_PROJECT_ROOT_PATH)/opensource/lib/pkgconfig
++export PKG_CONFIG_PATH=$(STAGING_DIR_TARGET)/opensource/lib/pkgconfig
+ 
+-CFLAGS  += -I${RDK_PROJECT_ROOT_PATH}/rdklogger/include
+-LIBFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/rdklogger/src/.libs/ -lrdkloggers
+-LIBFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/opensource/lib -llog4c
++#Includes
++INCPATH += $(STAGING_DIR_TARGET)/usr/include
++
++LDFLAGS += -L$(STAGING_DIR_TARGET)/usr/lib/
++LDFLAGS += -lrdkloggers -lconfigmanager -llog4c
++LDFLAGS += -L$(STAGING_DIR_TARGET)/usr/include/XCV/build
++LDFLAGS += -lbgs
+ 
+ #video-analytics Includes
++INCPATH += $(RDK_SOURCE_PATH)/
+ INCPATH += $(RDK_SOURCE_PATH)/include
+-INCPATH += $(RDK_SOURCE_PATH)/XCV
+-INCPATH += $(RDK_SOURCE_PATH)/XCV/thirdparty
+-INCPATH += $(RDK_SOURCE_PATH)/XCV/components/objValidation
+-INCPATH += $(RDK_SOURCE_PATH)/XCV/components/utils
+-INCPATH += $(RDK_PROJECT_ROOT_PATH)/opensource/include
+-INCPATH += $(RDK_PROJECT_ROOT_PATH)/configMgr/include
+-INCPATH += $(RDK_PROJECT_ROOT_PATH)/sdk/fsroot/src/amba/prebuild/third-party/armv7-a-hf/iva/include
++INCPATH += $(STAGING_DIR_TARGET)/usr/include/XCV
++INCPATH += $(STAGING_DIR_TARGET)/usr/include/XCV/thirdparty
++INCPATH += $(STAGING_DIR_TARGET)/usr/include/XCV/components/objValidation
++INCPATH += $(STAGING_DIR_TARGET)/usr/include/XCV/components/utils
++INCPATH += $(STAGING_DIR_TARGET)/opensource/include
++# INCPATH += $(RDK_PROJECT_ROOT_PATH)/sdk/fsroot/src/amba/prebuild/third-party/armv7-a-hf/iva/include
+ 
+ CFLAGS += $(addprefix -I, $(INCPATH))
+ CFLAGS += -g -fPIC -Wall
+@@ -54,44 +58,31 @@ endif
+ CFLAGS += `pkg-config --cflags opencv`
+ CFLAGS += -D_ROI_ENABLED_
+ 
++
+ ifeq ($(ENABLE_OBJ_DETECTION), true)
+ CFLAGS += -D_OBJ_DETECTION_
+ endif
+ 
+-
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/configMgr/config/src -lconfigmanager
+-LDFLAGS += -L$(RDK_PROJECT_ROOT_PATH)/video-analytics/XCV/build -lbgs
+ LDFLAGS += `pkg-config --libs opencv`
+ LDFLAGS += -lpthread
+ 
+ RM = rm -f
+ RELEASE_TARGET = libvideoanalytics.so
+-DEBUG_TARGET = libvideoanalytics_debug.so
+ 
+ SRCS_VA = RdkCVAManager.cpp RdkCVideoAnalytics.cpp
+ 
+ OBJS_VA = $(SRCS_VA:.cpp=.o)
+ 
+-all: $(RELEASE_TARGET) $(DEBUG_TARGET) install
++all: $(RELEASE_TARGET)
+ 
+ $(RELEASE_TARGET): $(OBJS_VA)
+ 	$(CXX) -shared $(LDFLAGS) $^ -o $@ -lrt
+-	$(STRIP) $(RELEASE_TARGET)
+-
+-$(DEBUG_TARGET): $(OBJS_VA)
+-	$(CXX) -shared $(LDFLAGS) $^ -o $@ -lrt
+ 
+ %.o:%.cpp
+ 	$(CXX) -std=c++11 -c $< $(CFLAGS)  -o $@
+ 
+-install:
+-	$(PLATFORM_BREAKPAD_BINARY) $(DEBUG_TARGET) > $(RELEASE_TARGET).sym
+-	sed -i "1s/$(DEBUG_TARGET)/$(RELEASE_TARGET)/" $(RELEASE_TARGET).sym
+-	mv -f $(RELEASE_TARGET).sym  $(PLATFORM_SYMBOL_PATH)
+-	echo "Debug symbol created for $(RELEASE_TARGET)"
+-
+ clean:
+-	-${RM} ${RELEASE_TARGET} ${DEBUG_TARGET} ${OBJS_VA}
++	-${RM} ${RELEASE_TARGET} ${OBJS_VA}
+ 
+ .PHONY: all clean
+ 
+diff --git a/test-harness/Phase_II/src/Makefile b/test-harness/Phase_II/src/Makefile
+index 34775d9..dd8c19e 100644
+--- a/test-harness/Phase_II/src/Makefile
++++ b/test-harness/Phase_II/src/Makefile
+@@ -19,7 +19,10 @@
+ INCLUDE_DIR := ./..
+ BUILD_ROOT_DIR  := $(RDK_PROJECT_ROOT_PATH)
+ 
+-export PKG_CONFIG_PATH=$(BUILD_ROOT_DIR)/opensource/lib/pkgconfig
++export PKG_CONFIG_PATH=$(STAGING_DIR_TARGET)/opensource/lib/pkgconfig
++CFLAGS	+=  `pkg-config --cflags opencv`
++LDFLAGS += `pkg-config --libs opencv`
++
+ 
+ #test-harness Includes
+ INCPATH += $(INCLUDE_DIR)/include
+@@ -32,21 +35,20 @@ SRCS_TH = RdkCTestHarness.cpp RdkCTestHarnessPhaseII.cpp socket_client.cpp
+ #CFLAGS += -DJSON_TEST_HARNESS_CHANGES
+ CFLAGS += -DTEST_HARNESS_SOCKET
+ 
+-INCPATH += $(BUILD_ROOT_DIR)/configMgr/include
+-INCPATH += $(BUILD_ROOT_DIR)/sdk/fsroot/src/amba/prebuild/third-party/armv7-a-hf/iva/include
+-INCPATH += $(BUILD_ROOT_DIR)/sdk/fsroot/src/amba/include/arch_s2l
+-INCPATH += $(BUILD_ROOT_DIR)/sdk/fsroot/src/amba/include
+-INCPATH += $(BUILD_ROOT_DIR)/opensource/include
+-INCPATH += $(BUILD_ROOT_DIR)/rdklogger/include
+-INCPATH += $(BUILD_ROOT_DIR)/video-analytics/include
++INCPATH += $(STAGING_DIR_TARGET)/usr/include
++INCPATH += $(STAGING_DIR_TARGET)/opensource/include
++INCPATH += ../../../include
+ 
+-LDFLAGS += -L$(BUILD_ROOT_DIR)/configMgr/config/src -lconfigmanager
+-LDFLAGS += -L$(BUILD_ROOT_DIR)/rdklogger/src/.libs -lrdkloggers -llog4c
++# INCPATH += $(BUILD_ROOT_DIR)/sdk/fsroot/src/amba/prebuild/third-party/armv7-a-hf/iva/include
++# INCPATH += $(BUILD_ROOT_DIR)/sdk/fsroot/src/amba/include/arch_s2l
++# INCPATH += $(BUILD_ROOT_DIR)/sdk/fsroot/src/amba/include
++# INCPATH += $(BUILD_ROOT_DIR)/video-analytics/include
++
++LDFLAGS += -lconfigmanager
++LDFLAGS += -lrdkloggers -llog4c
+ #LDFLAGS += -L$(BUILD_ROOT_DIR)/opensource/lib -lcurl
+-LDFLAGS += `pkg-config --libs opencv`
+ 
+ CFLAGS += $(addprefix -I, $(INCPATH))
+-CFLAGS += `pkg-config --cflags opencv`
+ CFLAGS += -fPIC -Wall
+ CFLAGS += -std=c++11
+ ##CXX = $(BUILD_ROOT_DIR)/sdk/toolchain/arm-linux-gnueabihf/bin/arm-linux-gnueabihf-g++ -ggdb `pkg-config --cflags --libs opencv`
+diff --git a/xvision/Makefile b/xvision/Makefile
+index 8cdcdc3..7933063 100755
+--- a/xvision/Makefile
++++ b/xvision/Makefile
+@@ -16,20 +16,20 @@
+ # SPDX-License-Identifier: Apache-2.0
+ ##########################################################################
+ 
+-#CFLAGS += -DENABLE_TEST_HARNESS
+-PROJ_INSTALL := ${RDK_SDROOT}
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include
++CFLAGS  += -I$(STAGING_DIR_TARGET)/opensource/include
++
+ ifeq ($(XCAM_MODEL), XHB1)
+ CFLAGS += -DOSI
+ CFLAGS += -DXHB1
+ USE_DEWARP = yes
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/amba/include/arch_s5l
+ else
+ ifeq ($(XCAM_MODEL), XHC3)
+ CFLAGS += -DOSI
+ CFLAGS += -DXHC3
+ USE_DEWARP = yes
+-else
+-SUPPORT_MXML = yes
+-USE_RDKCSTREAM = yes
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/amba/include/arch_s2l
+ endif
+ endif
+ 
+@@ -37,25 +37,53 @@ ifeq ($(XCAM_MODEL), SCHC2)
+ USE_DEWARP = yes
+ endif
+ 
+-# Add dependent libraries
+-USE_OPENCV = yes
+-USE_CONFIGMGR = yes
+-USE_RFCCONFIG = yes
+-USE_RBUS = yes
++# TODO Yocto
+ USE_BREAKPAD = yes
+-USE_TELEMETRY_2 = yes
++
+ ENABLE_DIRECT_FRAME_READ := true
+ 
+ ifneq ($(ENABLE_XSTREAMER), true)
+ USE_PLUGINS = yes
+ else
+-USE_CONSUMER = yes
+-USE_SYSUTILS = yes
++# USE_CONSUMER = yes
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/streamer
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/amba/
++
++# USE_SYSUTILS = yes
+ endif
+ 
+-USE_CONFIGUTILS = yes
++# USE_CONFIGUTILS = yes
++LIBFLAGS = -lmiscutils
++
++# SUPPORT_MXML = yes
++LIBFLAGS += -L$(STAGING_DIR_TARGET)/usr/lib/
++LIBFLAGS += -L$(STAGING_DIR_TARGET)/sdk/fsroot/src/amba/prebuild/third-party/armv8-a/mxml/usr/lib/
++LIBFLAGS += -lmxml
++
++# USE_OPENCV = yes
++export PKG_CONFIG_PATH=$(STAGING_DIR_TARGET)/opensource/lib/pkgconfig
++CFLAGS	+=  `pkg-config --cflags opencv`
++LIBFLAGS += `pkg-config --libs opencv`
++
++# USE_CONFIGMGR = yes
++LIBFLAGS += -lconfigmanager
++
++# USE_RTMESSAGE = yes
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/rtmessage
++LIBFLAGS += -lrtMessage -lcjson
++LIBFLAGS += -lresolv -lrt
++
++# USE_RFCCONFIG = yes
++LIBFLAGS += -lrfcconfig
++
++# USE_RBUS
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/rtMessage
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/rbus
++LIBFLAGS += -lmsgpackc -lrbus
++
++# USE_TELEMETRY
++LIBFLAGS += -ltelemetry_msgsender -lt2utils
+ 
+-include ${RDK_PROJECT_ROOT_PATH}/utility/AppsRule.mak
+ LIBS = $(LIBFLAGS)
+ CFLAGS  += -I./include
+ CFLAGS  += -g -std=c++14 -fPIC -Wall -Wextra
+@@ -64,20 +92,19 @@ ifeq ($(TEST_HARNESS), yes)
+ $(info '************* TH ENABLED ********************')
+ CFLAGS += -DENABLE_TEST_HARNESS
+ # CFLAGS for Test Harness
+-CFLAGS  += -I$(RDK_PROJECT_ROOT_PATH)/video-analytics/test-harness/Phase_II/include
+-LIBS    += -L$(RDK_PROJECT_ROOT_PATH)/video-analytics/test-harness/Phase_II/src -ltestharness
++CFLAGS  += -I$(RDK_SOURCE_PATH)/test-harness/Phase_II/include
++LIBS    += -L$(RDK_SOURCE_PATH)/test-harness/Phase_II/src -ltestharness
+ endif
+ 
+ ifeq ($(XCAM_MODEL), SCHC2)
+ CFLAGS += -DXCAM2
+ endif
+ 
+-CFLAGS  += -I$(RDK_PROJECT_ROOT_PATH)/video-analytics/include
+-CFLAGS  += -I$(RDK_PROJECT_ROOT_PATH)/video-analytics/XCV
+-CFLAGS  += -I$(RDK_PROJECT_ROOT_PATH)/video-analytics/XCV/thirdparty
+-CFLAGS  += -I$(RDK_PROJECT_ROOT_PATH)/video-analytics/XCV/components/objValidation
+-CFLAGS  += -I$(RDK_PROJECT_ROOT_PATH)/video-analytics/xvision
+-CFLAGS  += -I$(RDK_PROJECT_ROOT_PATH)/utility/dynamicLogging/util
++CFLAGS  += -I$(RDK_SOURCE_PATH)/include
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/XCV
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/XCV/thirdparty
++CFLAGS  += -I$(STAGING_DIR_TARGET)/usr/include/XCV/components/objValidation
++CFLAGS  += -I$(RDK_SOURCE_PATH)/xvision
+ 
+ ifeq ($(XCAM_MODEL), SCHC2)
+ CFLAGS += -DXCAM2
+@@ -90,7 +117,7 @@ CFLAGS  += -D_HAS_XSTREAM_
+ ifeq ($(ENABLE_DIRECT_FRAME_READ), true)
+ $(info( '*************DIRECT READ FRAME ENABLED**************')
+ CFLAGS   += -D_DIRECT_FRAME_READ_
+-LDFLAGS  = -Wl,-rpath-link=$(PROJ_ROOT)/vendor/img/fs/shadow_root/usr/lib
++LDFLAGS += -Wl,-rpath-link=$(STAGING_DIR_TARGET)/sdk/fsroot/src/vendor/img/fs/shadow_root/usr/lib
+ endif
+ endif
+ 
+@@ -100,13 +127,21 @@ endif
+ 
+ CFLAGS += -DRTMSG -D_ROI_ENABLED_
+ 
++LDFLAGS += -L$(STAGING_DIR_TARGET)/lib/
++LDFLAGS += -L$(STAGING_DIR_TARGET)/sdk/toolchain/linaro-aarch64-2017.08-gcc7.1/aarch64-linux-gnu/libc/lib/ -Wl,-Bdynamic
++LDFLAGS += -lpthread -ldl
++LDFLAGS += -lrdkloggers
++LDFLAGS += -lsysutils
++LDFLAGS += -lstreamerconsumer
++LDFLAGS += -lsccomm
++
+ # Linking path for RDKC
+-LIBS    += -L$(RDK_PROJECT_ROOT_PATH)/video-analytics/XCV/build -lbgs
+-LIBS    += -L$(RDK_PROJECT_ROOT_PATH)/opensource/lib -llog4c -lopencv_videoio -lopencv_imgcodecs -lopencv_imgproc -lopencv_photo -lopencv_video
+-LIBS    += -L$(RDK_PROJECT_ROOT_PATH)/opensource/lib -lssl -lcrypto -lopencv_core -lopencv_calib3d -lopencv_features2d -lopencv_flann -lopencv_objdetect -lopencv_highgui -lopencv_ml
+-LIBS    += -L$(RDK_PROJECT_ROOT_PATH)/utility/dynamicLogging/util -lrdkdynamiclog
+-LIBS    += -L$(RDK_PROJECT_ROOT_PATH)/video-analytics/src -lvideoanalytics
+-LIBS    += -L$(RDK_PROJECT_ROOT_PATH)/video-analytics/xvision
++LIBS    += -L$(STAGING_DIR_TARGET)/usr/include/XCV/build -lbgs
++LIBS    += -llog4c -lopencv_videoio -lopencv_imgcodecs -lopencv_imgproc -lopencv_photo -lopencv_video
++LIBS    +=  -lssl -lcrypto -lopencv_core -lopencv_calib3d -lopencv_features2d -lopencv_flann -lopencv_objdetect -lopencv_highgui -lopencv_ml
++LIBS    += -lrdkdynamiclog
++LIBS    += -L$(RDK_SOURCE_PATH)/src -lvideoanalytics
++LIBS    += -L$(RDK_SOURCE_PATH)/xvision
+ 
+ #-Wl,
+ SRC_XCV+= libAnalytics_Comcast.cpp
+@@ -123,50 +158,25 @@ OBJ_IAV	= $(SRC_IA:.cpp=.o)
+ OBJ_XCV  = $(SRC_XCV:.cpp=.o)
+ OBJ_XVISION  = $(SRC_XVISION:.cpp=.o)
+ OBJ_XVINTER = $(SRC_XVINTER:.cpp=.o)
+-INSTPROGS += libAnalytics_Comcast.so
+-
+-RELEASE_TARGET = xvisiond
+-DEBUG_TARGET = xvisiond_debug
+-
+-all:  libAnalytics_Comcast.so libAnalytics_Comcast_debug.so $(RELEASE_TARGET) $(DEBUG_TARGET) install
++INSTPROGS += $(RELEASE_TARGET_LIBANALYTICS)
+ 
+-libAnalytics_Comcast.so: $(OBJ_XCV) $(OBJ_XVINTER) $(OBJ_IAV)
+-	$(CXX) $(CFLAGS) $(LDFLAGS) $^ -shared -o $(@)
+-	$(STRIP) libAnalytics_Comcast.so
++all:  $(RELEASE_TARGET_LIBANALYTICS) $(RELEASE_TARGET_XVD)
+ 
+-libAnalytics_Comcast_debug.so: $(OBJ_XCV) $(OBJ_XVINTER) $(OBJ_IAV)
++$(RELEASE_TARGET_LIBANALYTICS): $(OBJ_XCV) $(OBJ_XVINTER) $(OBJ_IAV)
+ 	$(CXX) $(CFLAGS) $(LDFLAGS) $^ -shared -o $(@)
+ 
+ ifeq ($(TEST_HARNESS), yes)
+-$(RELEASE_TARGET): $(OBJ_XVINTER) $(OBJ_IAV) $(OBJ_XVISION) $(OBJ_TH)
++$(RELEASE_TARGET_XVD): $(OBJ_XVINTER) $(OBJ_IAV) $(OBJ_XVISION) $(OBJ_TH)
++	$(CXX) $(CFLAGS) -o $(@) $^ $(LIBS) $(LDFLAGS) -lAnalytics_Comcast_TH
+ else
+-$(RELEASE_TARGET): $(OBJ_XVINTER) $(OBJ_IAV) $(OBJ_XVISION)
+-endif
++$(RELEASE_TARGET_XVD): $(OBJ_XVINTER) $(OBJ_IAV) $(OBJ_XVISION)
+ 	$(CXX) $(CFLAGS) -o $(@) $^ $(LIBS) $(LDFLAGS) -lAnalytics_Comcast
+-	$(STRIP) $(RELEASE_TARGET)
+-
+-ifeq ($(TEST_HARNESS), yes)
+-$(DEBUG_TARGET): $(OBJ_XVINTER) $(OBJ_IAV) $(OBJ_XVISION) $(OBJ_TH)
+-else
+-$(DEBUG_TARGET): $(OBJ_XVINTER) $(OBJ_IAV) $(OBJ_XVISION)
+ endif
+-	$(CXX) $(CFLAGS) -o $(@) $^ $(LIBS) $(LDFLAGS) -lAnalytics_Comcast
+-
+-install:
+-	$(PLATFORM_BREAKPAD_BINARY) $(DEBUG_TARGET) > $(RELEASE_TARGET).sym
+-	sed -i "1s/$(DEBUG_TARGET)/$(RELEASE_TARGET)/" $(RELEASE_TARGET).sym
+-	mv -f $(RELEASE_TARGET).sym  $(PLATFORM_SYMBOL_PATH)
+-	echo "Debug symbol created for $(RELEASE_TARGET)"
+-
+-	$(PLATFORM_BREAKPAD_BINARY) libAnalytics_Comcast_debug.so > libAnalytics_Comcast.so.sym
+-	sed -i "1s/libAnalytics_Comcast_debug.so/libAnalytics_Comcast.so/" libAnalytics_Comcast.so.sym
+-	mv -f libAnalytics_Comcast.so.sym  $(PLATFORM_SYMBOL_PATH)
+-	echo "Debug symbol created for libAnalytics_Comcast.so"
+ 
+ %.o:%.cpp
+ 	$(CXX) -c $< $(CFLAGS)  -o $@
+ 
+ clean:
+-	$(RM) -rf $(OBJ_IAV) $(OBJ_XCV) $(OBJ_XVISION) $(OBJ_XVINTER) *~ $(INSTPROGS) $(RELEASE_TARGET) $(DEBUG_TARGET)
+-	$(RM) -rf $(OBJ_IAV) $(OBJ_XCV) $(OBJ_XVISION) $(OBJ_XVINTER) $(OBJ_TH) *~ $(INSTPROGS) $(RELEASE_TARGET)
++	$(RM) -rf $(OBJ_IAV) $(OBJ_XCV) $(OBJ_XVISION) $(OBJ_XVINTER) *~ $(INSTPROGS) $(RELEASE_TARGET_XVD)
++	$(RM) -rf $(OBJ_IAV) $(OBJ_XCV) $(OBJ_XVISION) $(OBJ_XVINTER) $(OBJ_TH) *~ $(INSTPROGS) $(RELEASE_TARGET_XVD)
+ 
