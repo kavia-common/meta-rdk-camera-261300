@@ -26,9 +26,9 @@ FILE(GLOB_RECURSE SOURCES
         "src/*.c"
      )
 
-INCLUDE_DIRECTORIES( "include" )
-
-INCLUDE_DIRECTORIES( "${PROJECT_ROOT}/sysUtils/include" )
+INCLUDE_DIRECTORIES( "include"
+                      ${STAGING_DIR_TARGET}/usr/include/
+                      ${PROJECT_ROOT}/sysUtils/include )
 
 ADD_LIBRARY(${PROJECT_NAME} ${LIB_TYPE} ${SOURCES} )
 
