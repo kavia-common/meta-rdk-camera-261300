@@ -10,7 +10,6 @@ SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/httpClients;protocol=${CMF
 	   file://RFCConfig \
 	   file://dynamicLogging \
 	   file://misc \
-	   file://xPKIUtils \
 	  "
 
 SRCREV_utility = "${AUTOREV}"
@@ -33,7 +32,6 @@ cp ${WORKDIR}/RFCConfig/CMakeLists.txt ${S}/RFCConfig/
 cp ${WORKDIR}/dynamicLogging/CMakeLists.txt ${S}/dynamicLogging/
 cp ${WORKDIR}/dynamicLogging/util/CMakeLists.txt ${S}/dynamicLogging/util/
 cp ${WORKDIR}/misc/CMakeLists.txt ${S}/misc/
-cp ${WORKDIR}/xPKIUtils/CMakeLists.txt ${S}/xPKIUtils/
 
 }
 
