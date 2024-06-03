@@ -8,16 +8,6 @@ SRC_URI += "${RDK_GENERIC_ROOT_GIT}/streamerhal/generic;protocol=${RDK_GIT_PROTO
 SRC_URI += "${RDK_GENERIC_ROOT_GIT}/sensorhal/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};destsuffix=git/sensor;name=camera-halsensor"
 SRC_URI += "${RDK_GENERIC_ROOT_GIT}/camera/ledmgr/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};destsuffix=git/led;name=camera-halled"
 
-SRC_URI += "file://CMakeLists.txt"
-SRC_URI += "file://xaudio"
-SRC_URI += "file://streamer-s5l"
-SRC_URI += "file://xConsumer"
-SRC_URI += "file://xProducer"
-SRC_URI += "file://xConsumer_sample"
-SRC_URI += "file://sensorhal"
-SRC_URI += "file://ledhal"
-SRC_URI += " file://smartrc"
-
 SRCREV_camera-hal = "${AUTOREV}"
 SRCREV_camera-halstreamer = "${AUTOREV}"
 SRCREV_camera-halstreamer-soc = "${AUTOREV}"
@@ -35,17 +25,6 @@ export RDK_PROJECT_ROOT_PATH="${S}"
 CXXFLAGS  += " -fstack-protector -Wno-error -O3 -fPIC -Wno-error=int-to-pointer-cast -Wno-error=pointer-to-int-cast -fno-aggressive-loop-optimizations -fno-strict-aliasing "
 
 CFLAGS  += " -fstack-protector -Wno-error -O3 -fPIC -Wno-error=int-to-pointer-cast -Wno-error=pointer-to-int-cast -fno-aggressive-loop-optimizations -fno-strict-aliasing "
-
-do_configure_prepend() {
-    cp ${WORKDIR}/CMakeLists.txt ${S}
-    cp ${WORKDIR}/xaudio/CMakeLists.txt ${S}/streamer/xaudio/
-    cp ${WORKDIR}/streamer-s5l/CMakeLists.txt ${S}/streamer/soc/
-    cp ${WORKDIR}/xConsumer/CMakeLists.txt ${S}/streamer/xBroker/xConsumer/
-    cp ${WORKDIR}/xProducer/CMakeLists.txt ${S}/streamer/xBroker/xProducer/
-    cp ${WORKDIR}/xConsumer_sample/CMakeLists.txt ${S}/streamer/xBroker/xConsumer/sample/
-    cp ${WORKDIR}/sensorhal/CMakeLists.txt ${S}/sensor/soc/
-    cp ${WORKDIR}/ledhal/CMakeLists.txt ${S}/led/soc/
-}
 
 do_install_append() {
 
