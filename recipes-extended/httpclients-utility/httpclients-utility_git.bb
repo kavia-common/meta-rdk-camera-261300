@@ -16,7 +16,7 @@ SRC_URI = "${CMF_GIT_ROOT}/rdkc/components/opensource/httpClients;protocol=${CMF
 SRCREV_utility = "${AUTOREV}"
 SRCREV_FORMAT = "utility"
 
-DEPENDS = "curl rdk-logger rbus"
+DEPENDS = "curl rdk-logger rbus libsyswrapper"
 
 S = "${WORKDIR}/git"
 
